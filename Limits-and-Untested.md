@@ -1,0 +1,76 @@
+# Limits and untested
+
+## Never send
+
+| Command | Why | Source |
+|---|---|---|
+| `CVZRL` (any form) | resets every channel level to factory defaults | Denon sheet |
+| `MSQUICK<n> MEMORY`, `Z2QUICK<n> MEMORY` | overwrites a quick select slot | Denon sheet |
+| `GET /goform/formiPhoneAppTuner.xml` | takes port 8080 down for ~60 s | measured (twice) |
+
+Denon Control's Telnet encoder refuses any line containing `CVZRL`, `MEMORY` or `formiPhoneApp`, and
+any line break, as a last line of defence.
+
+## Not accepted over the network (tested state)
+
+Dynamic EQ, Dynamic Volume, MultEQ, reference level, Cinema EQ, loudness management, dynamic
+compression and ECO: no echo, value unchanged (details in [[Device-Behaviour]]). The same for
+eight sound details (Headphone EQ, Audyssey LFC, Containment Amount, Neural:X, Dialog Control,
+the Auro-Matic settings) in the eight basic modes and the three upmixers tried,
+and for video processing (`VSVPMGAME`), speaker selection (`PSSP:FL`) and front speakers
+(`PSFRONT SPB`). Denon Control shows these values but offers no control for them.
+
+Also not taken, with no echo and the value unchanged:
+
+- Graphic EQ while a Dirac filter is active (it is taken with Dirac off and MultEQ off).
+- The Auro-3D sound mode (`MSAURO3D`) and the Auro-Matic settings with a 5.1 PCM signal.
+- A main zone channel level as an absolute value (`CVFL 52`); only steps (`CVFL UP`) work.
+- The upmixer and decoder sound modes as `MS` commands (see the sound mode menu on
+  [[Telnet-Protocol]]); Denon Control selects them over Web Control or by stepping.
+
+## Limits
+
+- Commands closer than ~100 ms on one connection lose answers.
+- `CV?` returns nothing; channel levels are known only after the receiver reports them.
+- The serial number is only known after an unsolicited `VIALL` block.
+- AppCommand0300 answers only the parameters it is asked for by name; the names come from the
+  manufacturer app's own requests (see [[HTTP-and-Web-Control]]). Denon Control uses it only to
+  learn whether a sound detail applies right now, and for AirPlay, Spotify Connect and the menu
+  and setup locks, which exist only there.
+- The meaning of most Web Control codes must be taken from the web app's JavaScript.
+- Some commands answer only after more than a second: zone 2 power on, zone 2 source and zone 2
+  quick select (up to 2.15 s), main zone quick select (1.97 s), speaker preset (up to 1.94 s),
+  sound mode (up to 1.21 s) and main zone source (up to 1.2 s). A one-second confirmation window
+  misses them.
+
+## Not tested on hardware
+
+- Models other than the AVC-X3800H and the read-only AVR-X3600H.
+- Any write on a receiver with a calibrated, active Audyssey.
+- Cinema EQ, loudness management and dynamic compression with Dolby or DTS multichannel input.
+- Standby with Network Control "Off in standby" (expected: network down).
+- Whether a wake with `PWON` still hangs UPnP (a wake with `ZMON` did not, twice).
+- Setting the sound details without an echo while a DTS:X or Auro-3D stream plays. Both were
+  only read; with Auro-3D, AppCommand0300 kept the Auro-Matic preset and strength unavailable
+  even in Auro-2D Surround.
+- Headphone EQ with headphones connected.
+- Restorer and Center Spread in the `+DSur` combinations (`Multi In + DSurr` …): not tried.
+- The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.
+- Audio Delay and Bass Sync were set at both ends and one step from the start; Effect Level at
+  its lowest value (1) and one step from 10, Delay Time one step from 0 and from 30. Effect
+  Level 15, Delay Time 300 and the values between were not set.
+- Dimmer `DIM DIM` and `DIM OFF`, and auto standby `STBY30M` and `STBY60M` (only `DIM BRI`,
+  `DIM DAR`, `STBY15M` and `STBYOFF` were sent). Denon Control offers all of them.
+- Quick select slot 5: the protocol sheet allows 1–5, the receivers report 4 slots.
+- Read value sets while the main zone is in standby.
+- Setting a crossover to Full Band (`SSCFR<group> FUL`), and setting a frequency for a group that
+  is at Full Band.
+- Web Control setters other than the sound mode entry and category and the speaker distance;
+  `set_post_config`; Dirac REST write endpoints.
+- AppCommand set commands.
+- HEOS: next and previous on a source with titles, and the duration of a title; replies while
+  the HEOS account is signed out; what a HEOS command does while the main zone plays another
+  input (Denon Control refuses it); whether Bluetooth playback appears in HEOS.
+- RS-232C.
+- HTTP keep-alive timeout; UPnP event renewal over hours.
+- The mapping between Dirac REST slot indices and Telnet `PSDIRAC` slots.

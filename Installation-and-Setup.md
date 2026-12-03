@@ -1,0 +1,79 @@
+# Installation and setup
+
+Denon Control runs on Windows. Both programs are portable single executables: they keep their
+files next to the `.exe` and touch nothing else on the machine.
+
+## Getting the programs
+
+There is no download yet. Build both programs with a Rust toolchain:
+
+```powershell
+cargo build --release -p denon-desktop
+cargo build --release -p denon-cli
+```
+
+This produces `target/release/denon-desktop.exe` (the desktop app) and `target/release/denon.exe`
+(the command line). Copy them into a folder of your choice; each keeps its files next to itself.
+
+## Files next to the program
+
+| File | Written by | Purpose |
+|---|---|---|
+| `config.toml` | setup screen, device menu, or by hand | the receivers: `name`, `host`, optional `mac` and `web_control_url` |
+| `config.toml.<seconds>.bak` | every change the app makes | the previous `config.toml`; never overwritten or deleted |
+| `denon-desktop.log`, `denon.log` | the programs | log; at program start a file above 1 MB is rolled to `*.log.1`, during a run it grows |
+| `denon-desktop.state.toml` | desktop app | the language, whether names from the receiver are shown, the last tab and the tab to open at start, the appearance, and what you hid, added to Home or reordered (per receiver model) |
+
+## First start of the desktop app
+
+1. Start `denon-desktop.exe`. Without a `config.toml` the setup screen opens and
+   searches the local network by itself.
+2. Windows may ask whether the program may use the network. Allow it for private networks: the
+   search sends multicast and receives the receivers' answers. Without the permission the search
+   finds nothing.
+3. The receivers found are listed with check boxes (all checked). **Apply** writes `config.toml`
+   and opens the dashboard.
+4. Nothing found: **Search again** after allowing the firewall request, or open **Enter address
+   yourself** and type the receiver's IP address or host name; it is checked like a found
+   receiver.
+
+The **DE | EN** switch is available on every screen; the choice is stored in
+`denon-desktop.state.toml`. The first start follows the Windows display language.
+
+## Configuration file
+
+```toml
+[[devices]]
+name = "Living room"
+host = "192.0.2.10"
+mac = "AA:BB:CC:DD:EE:FF"   # optional, written by the search
+
+[[devices]]
+name = "Bedroom"
+host = "192.0.2.11"
+```
+
+- Names are matched case-insensitively and must be unique; `all` is reserved.
+- `mac` lets the search recognise a receiver that got a new address and update its entry instead
+  of adding it again.
+- `web_control_url` (optional, for example `https://192.0.2.10:10443`) overrides the Web Control
+  detection (`http://<host>:11080` on the 2022 models, `https://<host>:10443` on older ones). It
+  must name the same host as `host` and carry no path, query or fragment; the search moves it
+  along with the host.
+- When the app edits the file (search, rename, remove) it keeps comments and order, writes a
+  timestamped backup first, validates the result, and refuses the change if the file changed
+  since the dialog opened.
+
+## When the settings cannot be read
+
+An unreadable or invalid `config.toml`, or a configured receiver whose connection cannot even be
+started, shows a plain message; the reason goes to the log. A receiver that is only unreachable
+shows in its tab as connecting or waiting, and the app keeps trying. **Set up again** moves the
+old file aside as a backup and opens the setup screen.
+
+## Receiver settings needed
+
+- The receiver and the PC must be in the same network segment, because the search uses SSDP
+  multicast.
+- For control from standby, set the receiver's **Network Control** to **Always On**; then every
+  port stays open in standby. This costs ~2 W in standby instead of 0.1 W.

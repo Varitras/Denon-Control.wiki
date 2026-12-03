@@ -1,0 +1,230 @@
+# Telnet protocol (port 23)
+
+The receiver's main bus: state, events and control in one ASCII stream. The same command set as
+RS-232C.
+
+## Line format
+
+- Every command and every answer ends with `\r` (no `\n`).
+- Answers are `PREFIXVALUE`: `PWON`, `MV55`, `MV555` (= 55.5), `SITV`, `PSDYNEQ OFF`.
+- Queries end in `?`, often after a space: `PSDYNEQ ?`, `SSINFAISFSV ?`.
+- Volume: `MV55` is 55 on the absolute scale = −25.0 dB (absolute = dB + 80); a half step has three
+  digits, `MV555`.
+
+## Broadcasts and connections
+
+- Every client receives every state line, including changes caused by the remote, the HEOS app,
+  Web Control or another client's HTTP read. A passive connection received ~700 lines in 20 min
+  caused only by other clients.
+- Answers are not paired with requests: some queries answer with a burst of related lines
+  (`MS?` → sound mode, tone, `SYSDA`), and other clients' lines interleave. Parse by prefix into
+  state, never by position.
+- Two connections at once were accepted on the X3800H, both receiving all lines. Older
+  models are reported to allow one only.
+- No heartbeat: a silent connection stayed open 20 min, but nothing is sent while nothing changes.
+  Detect a dead link by polling something cheap such as `PW?`.
+- A set of the value the receiver already has gets no answer at all (tried with mute, source,
+  zone power, tone control and bass). Compare with a known or freshly queried value instead of
+  waiting for an echo.
+- The channel layout (`SSINFAISFOR`) and the video resolution (`SSINFSIGRES`) are reported only
+  when asked. Ask for the layout after the new `OPINFINS` line; asked before it, the receiver
+  gives the old layout. A resolution change within one source sends no line at all.
+
+## Pacing
+
+- First answer after ~30–60 ms.
+- Commands closer than ~100 ms lose answers: 50 back-to-back `PW?` → 42 answered; 10–50 ms gap →
+  44–45; 100 ms gap → 50. The sheet asks for ≥ 50 ms. Denon Control sends
+  one line per 120 ms.
+- Web Control reads in parallel raise the Telnet answer latency (median ~40 → ~92 ms) without
+  losing answers.
+- The limit holds per connection: a query sent on a second connection 30 or 70 ms after another
+  client's query was answered every time. Other clients do not cost a client its commands.
+
+## Echo times
+
+| Command | Echo after |
+|---|---|
+| `MVUP`/`MVDOWN` | 45–110 ms (median ~80 ms) |
+| `PSLFE`, `CV<ch> UP/DOWN`, `DIM`, `STBY` | 25–96 ms |
+| `Z2ON`, `Z2<source>`, `Z2QUICK<n>` | **2.04–2.15 s** |
+| `Z2OFF` | ~0.04–0.06 s |
+| `SI<source>` (main zone) | 0.07–1.2 s |
+| `MSQUICK<n>` (main zone) | 1.97 s (the slot's source first, 1.82 s) |
+| `MS<mode>`, `MSRIGHT`/`MSLEFT`, `MSMOVIE`/`MSMUSIC`/`MSGAME` | 1.04–1.21 s (`MSPURE DIRECT` 0.08 s) |
+| `OPSMLALL ?` (until `OPSMLALL END`) | 1.55–1.7 s |
+| Sound detail, zone 2 setting and device detail sets (`PSDEH`, `Z2CS`, `VSAUDIO` …) | 28–102 ms |
+| `BTTX ON`/`OFF` | 338–388 ms |
+| `SPPR <n>` | **0.97–1.94 s** |
+
+A client that waits one second for confirmations misses the zone 2, sound mode and speaker preset
+echoes, a slow main zone source switch and a main zone quick select. Denon Control waits 3 s for
+those commands, for the menu list and for the speaker setup lists (their `END` line), and 1 s for
+all others.
+
+## Useful queries
+
+| Query | Answer |
+|---|---|
+| `PW?`, `ZM?`, `Z2?` | system power; main zone power; zone 2 power, source and volume |
+| `MV?` | volume plus `MVMAX` (the volume limit) |
+| `MS?` | sound mode, followed by tone and signal lines |
+| `SSINFAISFSV ?`, `SSINFAISFOR ?`, `SSINFSIGRES ?` | sample rate (`441` for 44.1 kHz, `48K`, `96K`, `192`; `NON` without a signal), channel layout (`3/2/.1`), input/output resolution |
+| `SSINFFRM ?` | firmware versions per part, ending `SSINFFRM END` |
+| `SSFUN ?`, `SSSOD ?` | source names (user renames) and source usage (`USE`/`DEL`) |
+| `PSDIRAC ?`, `OPDLS ?` | active Dirac slot; Dirac slot list |
+| `PSLFE ?`, `PSDRC ?`, `ECO?`, `DIM ?`, `STBY?`, `Z2QUICK ?` | LFE, dynamic compression, ECO, dimmer, auto standby, zone 2 quick select |
+| `OPINFINS ?`, `OPINFASP ?` | input and active-speaker digit maps (order undocumented) |
+| `OPSMLALL ?`, `SSSMG ?` | the sound mode menu and its current category (see below) |
+| `VSMONI ?`, `VSAUDIO ?`, `VSVPM ?`, `VSSCH ?`, `SD?`, `BTTX ?`, `SPPR ?`, `PSSP: ?`, `PSFRONT?` | HDMI output, HDMI audio output, video processing, upscaler, input mode, Bluetooth transmitter and output (two lines), speaker preset, speaker selection, front speakers (`PSFRONT?` also sends `SSFRSDST`) |
+| `Z2PSBAS ?`, `Z2PSTRE ?`, `Z2CV?`, `Z2CS?`, `Z2HPF?`, `Z2HDA?`, `Z2STBY?` | zone 2 bass, treble, front left and right level (`Z2CV?` answers both lines), stereo/mono, high-pass filter, HDMI audio, auto standby; all answered with zone 2 off |
+| `PSDEH ?`, `PSDELAY ?`, `PSBSC ?`, `PSGEQ ?`, `PSHEQ ?`, `PSRSTR ?`, `PSLFC ?`, `PSCNTAMT ?`, `PSCES ?`, `PSSPV ?`, `PSNEURAL ?`, `PSDIC ?`, `PSIMAX ?`, `PSIMAXAUD ?`, `PSIMAXHPF ?`, `PSIMAXLPF ?`, `PSIMAXSWO ?`, `PSEFF ?`, `PSDEL ?`, `PSAUROPR ?`, `PSAUROST ?`, `PSAUROMODE ?` | the sound details (see below); `PSRSZ ?` answered nothing |
+
+77 of 122 tried queries answered on the X3800H.
+
+## Set commands verified on the device
+
+Each was set to another value, its echo seen, and restored. Where a cell lists more values than
+were tried, the note says so:
+
+| Function | Command | Values |
+|---|---|---|
+| Zone power | `ZMON`/`ZMOFF`, `Z2ON`/`Z2OFF` | |
+| System power | `PWON`/`PWSTANDBY` | acts on all zones |
+| Volume | `MV<nn>`/`MV<nnn>`, `Z2<nn>`, `MVUP`/`MVDOWN`, `Z2UP`/`Z2DOWN` | main 0.5 dB steps, zone 2 whole dB only |
+| Mute | `MUON`/`MUOFF`, `Z2MUON`/`Z2MUOFF` | |
+| Source | `SI<source>`, `Z2<source>` | zone 2: no TV; `Z2SOURCE` follows the main zone |
+| Sound mode | `MS<mode>` | basic modes only (see [Sound mode menu](#sound-mode-menu)); echo after ~1.1 s, none for the mode already active |
+| Tone | `PSTONE CTRL ON/OFF`, `PSBAS <nn>`, `PSTRE <nn>` | −6 to +6 dB (`44`–`56`) |
+| Subwoofer | `PSSWL <nn>`, `PSSWL2`–`PSSWL4`, `PSSWR ON/OFF` | half steps (`505`) work |
+| Dirac slot | `PSDIRAC <n>`, `PSDIRAC OFF` | not in the sheet, works |
+| Quick select recall | `MSQUICK<n>`, `Z2QUICK<n>` | 1–5 in the sheet; the device info gives `MaxQuickSelect` 4 on the X3800H and X3600H |
+| Sleep timer | `SLP<nnn>`/`SLPOFF`, `Z2SLP<nnn>`/`Z2SLPOFF` | 1–120 min |
+| LFE | `PSLFE <nn>` | `00`–`10` = 0 to −10 dB |
+| Channel level step | `CV<ch> UP`, `CV<ch> DOWN` | 0.5 dB; the answer is the whole level list `CV<ch> <nn>` … `CVEND` |
+| Dimmer | `DIM BRI`, `DIM DIM`, `DIM DAR`, `DIM OFF` | only `BRI` and `DAR` tried |
+| Auto standby | `STBY15M`, `STBY30M`, `STBY60M`, `STBYOFF` | only `15M` and `OFF` tried |
+| Zone 2 tone | `Z2PSBAS <nn>`, `Z2PSTRE <nn>` | `40`–`60` = −10 to +10 dB; works with zone 2 off |
+| Zone 2 level | `Z2CVFL <nn>`, `Z2CVFR <nn>`, `Z2CV<ch> UP`/`DOWN` | `38`–`62` = −12 to +12 dB, whole dB, set directly (unlike the main zone); the echo lists both channels; works with zone 2 off; echo after 50–112 ms |
+| Speaker setup level | `SSLEV<ch> <nn>` | −12 to +12 dB in 0.5 dB; echo plus the mirrored `SSTTL<ch>` line; see [Speaker setup](#speaker-setup) |
+| Speaker distance | `SSSDE<ch> <nnnn>` | raw in the unit of the Web Control distances page |
+| Crossover | `SSCFR<group> <nnn>` | 40, 60, 70, 80, 90, 100, 110, 120, 150, 180, 200, 250 Hz; the answer can also be `FUL` (Full Band, after a speaker preset switch), never set |
+| Tactile transducer | `SSTTRLEV <nn>`, `SSTTRLPF <nnn>` | the answer is the whole `SSTTR` block |
+| Sound details | `PSDEH OFF/LOW/MED/HIGH`, `PSDELAY <nnn>`, `PSBSC <nn>`, `PSGEQ ON/OFF`, `PSSPV ON/OFF`, `PSIMAX AUTO/OFF`, `PSIMAXAUD AUTO/MANUAL`, `PSIMAXHPF <nnn>`, `PSIMAXLPF <nnn>`, `PSIMAXSWO LFE/L+M`, `PSEFF <nn>`, `PSDEL <nnn>`, `PSRSTR OFF/LOW/MED/HI`, `PSCES ON/OFF` | the answer form; Audio Delay 0–500 ms, Bass Sync 0–16, the IMAX filters only the frequencies of their query answer, every value of the range tried; Graphic EQ only with Dirac off and MultEQ off; Effect Level only in Rock Arena, Jazz Club, Video Game and Mono Movie, Delay Time only in Matrix (where AppCommand0300 gives `control=2`); Restorer in Dolby Surround, DTS Neural:X and DTS Virtual:X (AppCommand0300 `control=2` there, 1 in the basic modes); Center Spread only in Dolby Surround, as the manual says, although AppCommand0300 reports `cspread` with `control=0` on the X3800H (the X3600H reports `control=2` there) |
+| Zone 2 settings | `Z2CSST`/`MONO`, `Z2HPFON`/`OFF`, `Z2HDA THR`/`PCM`, `Z2STBY2H`/`4H`/`8H`/`OFF` | works with zone 2 off |
+| HDMI and video | `VSSCHAUTO`/`OFF`, `VSMONIAUTO`/`1`/`2`, `VSAUDIO AMP`/`TV` | |
+| Bluetooth transmitter | `BTTX ON`/`OFF` | the echo is followed by the output mode line (`BTTX SP`) and `OPTXM` lines |
+| Speaker preset | `SPPR 1`/`2` | the receiver then sends the whole speaker setup of that preset (~200–290 lines), including its Dirac state; on the test receiver preset 2 had no Dirac filter. An `OPINF` line came in only one of two switch tests, although the speaker configuration changes; Denon Control reads the speaker map (and an open speaker setup) again after every switch. Denon Control ignores the burst's other setup lines (`SSBEL`, `SSDSS`, `SSLDS`, `SSLFL`, `SSPAA…`, `SSSCO`, `SSSWO`, `SSAUSCHS`, `SSDYNEQ DONE` …) |
+
+The Dialogue Enhancer, Speaker Virtualizer, IMAX, zone 2 HDMI audio and `VS` sets are followed by
+the `MVMAX 98` pair described under [Speaker setup](#speaker-setup).
+
+Commands that are **not** answered in the tested state, and commands that must never be sent, are
+in [[Limits-and-Untested]].
+
+## Sound mode menu
+
+Not in the sheet. `OPSMLALL ?` lists the modes the receiver offers for the current input signal,
+`OPSMLALL <category><nn><active><name>` … `OPSMLALL END`: category `MOV`, `MUS`, `GAM` or `PUR` (the
+remote's four mode buttons), a running number over all categories, `1` for the active entry, and the
+display name (`OPSMLALL MUS091Stereo`). `SSSMG ?` names the current category. `OPSML ?` lists the
+current category only.
+
+- The whole list is sent again, unasked, after every source switch and every sound mode change;
+  `SYSMI <name>` follows, `SSSMG` when the category changed.
+- The list depends on the input format: a 2-channel PCM signal offers Dolby Surround, DTS Neural:X
+  and DTS Virtual:X (Dolby Digital 2.0 the first two only),
+  PCM multichannel offers Multi In + …, Dolby Digital offers Dolby Audio – DD + …, TrueHD and
+  DD+ offer Dolby Audio – Dolby TrueHD / Dolby Digital Plus, Dolby Atmos/DSurr and … + Neural:X.
+  DTS offers DTS Surround and DTS + DSurr / Neural:X / Virtual:X, DTS-HD offers DTS-HD and DTS-HD +
+  DSurr / Neural:X / Virtual:X (+ Neural:X only up to 48 kHz), DTS:X offers DTS:X and DTS:X +
+  Virtual:X.
+  A list name can differ from the `SYSMI` name: Dolby Atmos/DSurr shows as Dolby Audio – TrueHD +
+  DSurr and is reported as `DOLBY AUDIO-TRUEHD+DSUR`, or `DOLBY ATMOS` once the stream carries
+  Atmos.
+- Only the basic modes can be set directly with `MS<token>` (Stereo, Direct, Pure Direct, Multi Ch
+  Stereo, Auro-2D Surround, Mono Movie, Rock Arena, Jazz Club, Matrix, Video Game). `MSMULTI CH IN`
+  recalls the multi-channel variant used last: after Multi In + Virtual:X it set that again. The
+  sheet's upmixer and decoder tokens (`M CH IN+DSUR`, `NEURAL:X`, `DOLBY AUDIO-DD+DSUR`,
+  `DOLBY AUDIO-TRUEHD`, `DOLBY ATMOS` …) were
+  ignored as sets with every signal tried, although the receiver reports them as the active mode.
+  Web Control sets every entry directly (see [[HTTP-and-Web-Control]]); Denon Control uses that
+  first and steps only when it fails.
+- `MSRIGHT` and `MSLEFT` step to the next and previous mode. The steps follow the receiver's own
+  order, not the list: from Multi Ch Stereo in Movie one step went to Rock Arena in Music and skipped
+  Mono Movie. Two steps 150 ms apart gave one echo; send the next step only after the previous echo.
+- `MSMOVIE`, `MSMUSIC`, `MSGAME` and `MSDIRECT` switch to a default mode of that category, which
+  depends on the input signal and not on the modes used before: with Dolby signals Movie and Music
+  land on the plain decoder mode (Dolby Audio – Dolby Digital Plus), with PCM multichannel Movie
+  landed on Multi Ch In, Music on Stereo, Game on Multi In + DSurr. They also switch inside the
+  active category and answer nothing only when the default is already active. When the default has
+  the same token as the current mode, only `SSSMG` and the list come. `MSDIRECT` is also the Direct
+  mode itself.
+- Setting the mode that is already active answers nothing at all.
+
+## Sound details
+
+Dialogue Enhancer, Audio Delay, Bass Sync, Graphic EQ, Headphone EQ, Restorer, Audyssey LFC and
+Containment Amount, Center Spread, Speaker Virtualizer, Neural:X, Dialog Control, the IMAX
+settings, Effect Level, Delay Time and the Auro-Matic settings each answer their query with one
+line in the sheet's format, for example `PSDEH OFF`, `PSDELAY 000`, `PSIMAXHPF 080`.
+
+- Telnet reports a value even when the function does not apply in the current mode. Whether it
+  applies comes from HTTP AppCommand0300 (`GetDialogEnhancer`, `GetSurroundParameter` …): each
+  value carries `control` 0 (not available, empty value), 1 (apparently shown but not
+  adjustable) or 2 (available). In Multi Ch In with Dirac on nearly all were 0.
+- Effect Level answered `PSEFF 00`, although the sheet's range starts at 1.
+- Set in their answer form, Dialogue Enhancer, Audio Delay, Bass Sync, Speaker Virtualizer and
+  the IMAX settings were echoed in STEREO. Effect Level and Delay Time were echoed exactly in the
+  modes where AppCommand0300 gives them `control=2` (Effect Level in Rock Arena, Jazz Club, Video
+  Game, Mono Movie; Delay Time in Matrix). Restorer was echoed in Dolby Surround, DTS Neural:X and
+  DTS Virtual:X (set over Web Control), Center Spread in Dolby Surround only. Graphic EQ was
+  echoed with Dirac off and MultEQ off and ignored with a Dirac slot active;
+  AppCommand0300 gives `eqenable` `control=2` and `control=0` in these two states. Graphic EQ
+  with Dirac on, Headphone EQ, Audyssey LFC, Containment Amount, Neural:X, Dialog Control and the
+  Auro-Matic settings got no echo in STEREO, Multi Ch Stereo, Rock Arena, Jazz Club, Matrix, Video Game, Mono Movie,
+  Auro-2D Surround, Dolby Surround, DTS Neural:X and DTS Virtual:X. The manual ties Neural:X to the
+  DTS:X mode, Dialog Control to a DTS:X signal, Graphic EQ to MultEQ XT32 off, LFC to Audyssey, and
+  Auro-Matic also to Auro-2D Surround, where it was not taken.
+- Restorer sets are followed by the `MVMAX 98` pair too.
+- A sound mode set is followed by the `MVMAX 98` pair too. `VSMONI2` switched the sound mode to
+  Stereo. `MSMULTI CH IN` got no answer after Auro-2D Surround with a multichannel PCM signal (the
+  receiver stayed in Auro-2D Surround).
+- `PSSURLEV` answers (`HEV`) but is not in the sheet.
+
+## Input mode
+
+The `SD` lines are the input mode of the current source: `SDAUTO` came after a switch to NET,
+`SDEARC` after a switch to TV. ARC and eARC are values of it, not a separate state.
+
+## Channel levels
+
+`CV?` returned nothing on the X3800H, although the sheet lists it. `CVZRL`
+resets all channel levels to factory defaults; `CVZRL ?` returned the list once,
+but whether the `?` makes it harmless is unverified, so it must never be sent. A level step
+(`CV<ch> UP`/`DOWN`) answers with the complete list and is the safe way to learn the levels.
+`SSLEV ?` (also sent unasked on a source switch) answers a level list for every channel, but these
+are the speaker setup levels of the Web Control level page, not the `CV` adjustment: on one day
+`CV` was 0 dB everywhere while `SSLEV` read −0.5, −1, −0.5, +0.5 and +1 dB.
+
+## Speaker setup
+
+Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SSSPCSWM STD` …;
+`SBK` can come twice, `NO` and then `2SP`), `SSLEV ?` the setup level of every channel,
+`SSSDE ?` the distance of every channel (`SSSDESL 0040`, then `SSSDESTP 01S` and `SSSDE END`),
+`SSCFR ?` the crossover per speaker group (`FRO`, `CEN`, `SUA`, `SBK`, `FRH`, `TFR`, `TPM`, `FRD`,
+`SUD`, `TPR`, `RHE`, `BKD`, `SHE`, `TPS`, `CHE`) and `SSTTR ?` the tactile transducer.
+
+- The answer form works as a set command and is echoed, even while a Dirac filter locks these
+  values in the receiver's own menu.
+- Each list query (`SSLEV ?`, `SSSDE ?`, `SSCFR ?`, `SSTTR ?`) answers over about 0.4 s and ends
+  with `<family> END`; Denon Control waits for that marker. `SSSPC ?` has none.
+- A distance is raw in the unit the Web Control distances page reports: centimetres for metres
+  and feet, tenths of a millisecond for milliseconds. Telnet does not say which unit is set.
+- A value the receiver does not take (`SSLEVFL 375`, half a step below −12 dB; `SSCFRFRO 050`,
+  not offered) gets no echo and leaves the value unchanged.
+- After every distance or crossover change, a speaker preset switch and most read value sets
+  (see the set table) the receiver sends `MVMAX 98` and its real volume limit 0.3–1.9 s later;
+  changes close together share one such pair. No line before the 98 says which set caused it.
+  Denon Control holds a `MVMAX 98` back for 3 s and drops it when another limit follows, so the
+  volume ceiling never jumps; a limit of 98 that stands alone is taken after the 3 s.
