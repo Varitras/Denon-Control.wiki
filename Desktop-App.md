@@ -6,9 +6,9 @@ tab switch is instant. A control always shows the receiver's reported value, nev
 clicked one: a change is "pending" until the receiver confirms it, and a refused or unconfirmed
 change returns to the real value with a short message.
 
-The header holds the receiver tabs, the **Device menu**, **Customise**, **Settings**, **Allow
-loud** and the language switch **DE | EN**. The language switch changes the language at once and
-is remembered; the first start follows the Windows display language.
+The header holds the receiver tabs, the **Device menu**, **Customise**, **Settings** and **Allow
+loud**. **Settings** → **Language** changes the language at once and is remembered; the first
+start follows the Windows display language.
 
 While a receiver cannot be reached, its tab shows a grey dot (hover over it for the status), its
 last values stay visible but dimmed with the note "Reconnecting…", and nothing is sent until the
@@ -19,9 +19,10 @@ connection returns.
 Home · Listen · Sound · Signal and picture · Zone 2 (receivers with a second zone) · Device.
 Home holds the main zone and the active speakers until you change it (see
 [[Home|Desktop-App#home]]). The window opens on Home, or on the tab chosen under **Settings** →
-**Open at start**; if the receiver lacks that tab, the first tab opens.
+**Open at start**; if the receiver lacks that tab, the first tab opens. It opens at the size and
+place where you closed it (maximized if it was), fitted into the free screen area.
 
-Values that cannot be changed appear as small labelled boxes, not as rows. Controls that do not
+Values that cannot be changed appear as rows with the value only, without a control. Controls that do not
 apply right now are left out: bass and treble while tone control is off, the Audyssey values
 without a calibration (one note instead), sound details the current mode does not offer, and
 zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
@@ -29,7 +30,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 ### Listen
 
 - One line with what arrives: input format, sample rate, channel layout, output resolution
-  (a sample rate or resolution the receiver reports as "no signal" is left out).
+  (a sample rate or resolution the receiver reports as "no signal" is left out). It spans the
+  tab above the sections; **Move down** in its right-click menu puts it below them, **Move up**
+  back.
 - The main zone card (see [[Zone cards|Desktop-App#zone-cards]]), ending with a zone 2 line:
   its switch and, while zone 2 is on, its source and volume.
 - Sound mode and Dirac slot.
@@ -114,10 +117,30 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
 ### Now playing and library
 
-- Now playing (on Listen) shows what plays while a HEOS source plays, with the music source by
-  name. Below it are the playback controls: previous, play/pause, stop, next (previous and next
-  are greyed out for a station), repeat (off, all, one) and shuffle, the position (it moves on
-  every second while playing) and the queue, folded, with up to 50 titles.
+- Now playing (on Listen) has two groups. **Track details** shows the cover, 112 points wide,
+  beside the rows: the title in large bold type without a label, then the artist in normal type,
+  and album, station and music source in dimmer type. A placeholder shows while a cover the
+  receiver names is loading or could not be loaded; when the receiver names no picture there is
+  no cover part at all. Long texts wrap.
+- **Playback** appears while a HEOS source plays. It has a row of six icon buttons: previous,
+  play/pause, stop, next, shuffle and repeat. Shuffle and repeat are in the accent colour while
+  on, and repeat one shows a small "1". Previous and next are greyed out for a station. Below the
+  buttons, a progress bar shows the time played on the left and the time left on the right; it
+  moves on every second while playing. A station shows the time played only, without a bar.
+  **Library…** is below.
+- Covers come from the address the receiver names, which may be the receiver itself or an
+  internet service. Only http and https addresses are loaded, each within 5 seconds and up to
+  2 MB. Covers are kept in memory only and are not saved.
+- In Customise mode the parts of both groups are a plain list with check boxes, so every part
+  can be hidden and moved on its own, and a group as a whole too. The **Cover** part shows a
+  small thumbnail. Shuffle and repeat are no separate parts; they belong to the buttons.
+- The **Queue** card (on Listen, below Now playing) appears while HEOS reports a player, also
+  with an empty queue. It lists every title with its number, artist and album, in a list that
+  shows five titles, scrolls and reads the next 50 titles when you reach its end; ▶ marks the title playing now.
+  A double click plays a title. Drag a title by its handle to move it; its **…** button offers
+  **Play**, **Play next**, **Move to end** and **Remove**. **Save…** asks for a name and saves
+  the queue as a HEOS playlist; **Clear** asks first and stops playback. While a change is on
+  its way the card waits, because the receiver numbers the titles anew after every change.
 - **Library…** in the Now playing card works also while another source plays. Its tabs are
   Favourites, History (Stations, Tracks), Playlists and Sources; a list is read when it is shown
   and on **Refresh**. Clicking an entry plays it; while the main zone plays another source, the
@@ -135,14 +158,14 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 ## Hiding parts
 
 - You can hide a row or a group of rows that belong together (such as volume with its slider,
-  or the Audyssey values), a labelled box, a section or a whole tab. Right-click anywhere on it,
+  or the Audyssey values), a section or a whole tab. Right-click anywhere on it,
   also on its buttons, and choose **Hide**, or press **Customise** in the header. The right-click
   menu also offers **Customise…**. The boxes in the zone 2 line go with that line; sound mode and
   Dirac slot on Listen and on Sound are hidden separately.
 - In Customise mode every row, section and tab has a check box (ticked means shown; a section
   with only one row has one check box, unless that row is hidden). Hidden parts appear faint and
   come back when you tick them again, or right-click them and choose **Show**. A click on a
-  labelled box hides or shows it. **Done** ends the mode; **Default** → **Reset** shows
+  row that only shows a value hides or shows it. **Done** ends the mode; **Default** → **Reset** shows
   everything again.
 - If you hide the tab you are looking at, or everything on it, the window shows another tab and
   remembers that one. While you customise, the tab you are editing stays on screen until
@@ -157,7 +180,7 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 ## Home
 
 - Home is the first tab. At first it holds the main zone and the active speakers. To add more,
-  right-click a row, a labelled box or a section and choose **Add to Home**. Home shows each
+  right-click a row or a section and choose **Add to Home**. Home shows each
   part under the name of its section, and the part also stays where it was. A section brings all
   its rows, also rows the receiver adds later.
 - On Home, or on a row of a section that is on Home, **Remove from Home** takes it off again.
@@ -168,12 +191,12 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
 ## Order
 
-- Right-click a row, a section, a labelled box or a tab and choose **Move up** or **Move down**
-  (**Move left** or **Move right** for labelled boxes and tabs). The entry is greyed out at an
+- Right-click a row, a section or a tab and choose **Move up** or **Move down** (**Move left**
+  or **Move right** for tabs). The entry is greyed out at an
   end; outside Customise mode, hidden neighbours are skipped.
-- In Customise mode, drag a row or section by the dots beside its check box, or drag a labelled
-  box or a tab itself; a line shows where it will land. On Home, parts can be dragged too.
-- Rows stay in their section, labelled boxes among the boxes of their section, sections in their
+- In Customise mode, drag a row or section by the dots beside its check box, or drag a row that
+  only shows a value or a tab itself; a line shows where it will land. On Home, parts can be dragged too.
+- Rows stay in their section (rows that only show a value stay together), sections in their
   tab, tabs in the tab bar. Home stays first and has its own order of sections, while the rows of
   a section look the same everywhere.
 - The order applies to every receiver of the same model, and **Default** → **Reset** clears it
@@ -191,13 +214,34 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   **Back into the card** puts a part back at its usual place. The left column always keeps at
   least one section.
 - Home has its own columns. **Default** → **Reset** clears the columns with the rest.
+- Sections are at most about 460 points wide, so controls stay close to their labels.
+- When the window has room for two sections and a tab has all its sections in the left column,
+  they are spread over both columns in their order, also in Customise mode. A tab with a single
+  large section shows its later parts (for example the speaker grids) as sections of their own on
+  the right. A tab where you put
+  sections in the right column keeps your arrangement. **Settings** → **Appearance** → **Two
+  columns when there is room** switches this off.
+
+### Adding parts to a tab
+
+- In Customise mode the panel **Add parts** beside the tab (below it on a narrow window) lists
+  every part of this receiver model, grouped as "tab › section", with a search field.
+- A click puts a copy on the tab shown; the part stays at its usual place too. On Home the panel
+  adds to Home.
+- Parts already on the tab are greyed out with "present"; parts that do not apply right now carry
+  "(not available right now)" and show up once the receiver offers them.
+- A copy has no check box and no **Hide** (that would hide the original); right-click it and
+  choose **Remove from tab**, which takes off the whole copied section with everything added into
+  it; it is greyed out when the copy is the last thing left to show. Copies can be moved and put into the other column like any part.
+  **Default** → **Reset** removes them.
 
 ## Settings
 
-**Settings** in the header opens a dialog with the choices that are remembered between runs;
-**Close** closes it.
+**Settings** in the header opens a dialog with the choices that are remembered between runs, in
+the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
 
 **General**
+- **Language**: **Deutsch** or **English**; it changes at once.
 - **Show names from the receiver** (on unless you switch it off): names given on the receiver
   title the zone cards and label the quick select buttons (see
   [[Zone cards|Desktop-App#zone-cards]]).
@@ -208,13 +252,20 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 - **As Windows** (follows the Windows light or dark mode), **Light** or **Dark**.
 - **Zoom** from 80 % to 150 % in steps of 10 %; Ctrl + Plus and Ctrl + Minus work too and are
   remembered.
-- **Accent colour** for the highlighted tab and selected entries, picked on a colour wheel
-  (hue around the circle, paler towards the centre) with a **Brightness** slider, or typed into
-  **Hex code** as `#a3a0d8` or `a3a0d8`; an incomplete code gets a red frame and changes nothing.
-  The text on it turns black or white, whichever reads better; **Default colour** brings the
-  blue back.
-- **Density** **Compact**, **Normal** or **Spacious** changes the spacing, not the font size.
-- **Default** resets the appearance.
+- **Two columns when there is room** (on at first) spreads one-column tabs over two columns.
+- **Default** resets the appearance, colours included. The spacing is compact for everyone.
+
+**Colours**
+- At the top a colour wheel (hue around the circle, paler towards the centre) with a
+  **Brightness** slider and **Hex code** (`#a3a0d8` or `a3a0d8`; an incomplete code gets a red
+  frame and changes nothing) edits the colour whose swatch was clicked last; at first the accent.
+- **Accent colour** for the highlighted tab and selected entries; the text on it turns black or
+  white, whichever reads better. **Default colour** brings the blue back.
+- **Status colours**: success, warning and error, the same in both themes.
+- **Base colours** of the light and the dark theme in a table: background, card, card border
+  (also the lines inside a card), field, field border, hover, pressed, text, dimmed text and
+  faint text.
+- **Default colours** brings every colour but the accent back.
 
 ## Device menu
 

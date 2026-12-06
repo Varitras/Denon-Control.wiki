@@ -37,8 +37,8 @@ This produces `target/release/denon-desktop.exe` (the desktop app) and `target/r
    yourself** and type the receiver's IP address or host name; it is checked like a found
    receiver.
 
-The **DE | EN** switch is available on every screen; the choice is stored in
-`denon-desktop.state.toml`. The first start follows the Windows display language.
+The setup and message screens have a **DE | EN** switch; in the dashboard the language is
+chosen under **Settings**. The choice is stored in `denon-desktop.state.toml`. The first start follows the Windows display language.
 
 ## Configuration file
 

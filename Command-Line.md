@@ -41,6 +41,11 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
   `<n>`. Off the HEOS source they are refused unless `--switch-to-net` is given, which switches
   the main zone to NET first. `favourite add` saves the station playing now, `favourite remove
   <n>` removes favourite `<n>`. The receiver must be signed in to a HEOS account.
+- `queue` lists the whole HEOS queue with numbers, on any source. `queue play <n>`, `queue
+  remove <n>`, `queue move <n> <to>` (the title becomes number `<to>`), `queue clear` and
+  `queue save <name>` change it; they are refused off the HEOS source. The numbers change after
+  every move or removal, so list again before the next change. Saving under a name that exists
+  adds a second playlist of that name.
 - `search <source> <text> [--criterion <name>]` searches a HEOS music source, named as the
   receiver lists it without case and spaces (`tunein`, `local music`), and numbers the hits.
   `play search <source> <text> <n>` searches again and plays hit `<n>`: at once, or with

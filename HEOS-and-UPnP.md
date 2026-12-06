@@ -42,6 +42,25 @@
 - The control protocol sheet for the 2022 models says network operation goes through the HEOS
   CLI, not through Telnet `NS` commands.
 - A queue filled with songs from a USB stick (`aid=1`, then `aid=3`) grew from 1 to 2 entries.
+
+### Editing the queue
+
+Measured on the X3800H with a queue of four USB titles:
+
+- `player/play_queue?pid&qid`, `player/remove_from_queue?pid&qid`,
+  `player/move_queue_item?pid&sqid&dqid`, `player/clear_queue?pid` and
+  `player/save_queue?pid&name` answer success and do what the HEOS CLI specification says.
+- The `qid` is the place in the queue: after every move or removal the titles are numbered
+  1, 2, 3 … again, and the playing title's `qid` follows it. A number read before a change
+  must not be used after it.
+- A moved title ends at place `dqid`, upwards and downwards.
+- Playback goes on through a move or removal; clearing stops it.
+- Every change raises `player_queue_changed` 19–56 ms after the reply, sometimes twice.
+  Playing a title raised none. `move_queue_item` first answers "command under process".
+- Saving under a name that exists adds a second playlist of that name. A saved queue appears
+  under Playlists; `browse/delete_playlist?sid=<playlists>&cid` removes it.
+- `player/get_queue` with a range that starts past the end answers success with no entries.
+  Denon Control reads the queue 50 entries at a time.
 - Not measured yet: next and previous, and the duration, on a source with titles.
 
 ### Browsing and search
