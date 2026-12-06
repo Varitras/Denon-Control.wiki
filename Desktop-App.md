@@ -7,7 +7,9 @@ clicked one: a change is "pending" until the receiver confirms it, and a refused
 change returns to the real value with a short message.
 
 The header holds the receiver tabs, the **Device menu**, **Customise**, **Settings** and **Allow
-loud**. **Settings** → **Language** changes the language at once and is remembered; the first
+loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour.
+The header's buttons show a frame only under the pointer. **Allow loud** is in the warning
+colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
 start follows the Windows display language.
 
 While a receiver cannot be reached, its tab shows a grey dot (hover over it for the status), its
@@ -29,8 +31,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 
 ### Listen
 
-- One line with what arrives: input format, sample rate, channel layout, output resolution
-  (a sample rate or resolution the receiver reports as "no signal" is left out). It spans the
+- One line with what arrives: input format, sample rate, channel layout, output resolution,
+  each in a small frame; hover over a value to see what it is (a sample rate or resolution the
+  receiver reports as "no signal" is left out). It spans the
   tab above the sections; **Move down** in its right-click menu puts it below them, **Move up**
   back.
 - The main zone card (see [[Zone cards|Desktop-App#zone-cards]]), ending with a zone 2 line:
@@ -38,7 +41,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 - Sound mode and Dirac slot.
 - Now playing with the playback controls and **Library…** (see
   [[Now playing and library|Desktop-App#now-playing-and-library]]).
-- Side by side in a wide window, stacked in a narrow one.
+- Side by side in a wide window, stacked in a narrow one. On a window wider than two sections,
+  the tab row and the sections stand in the middle.
 
 ### Sound
 
@@ -100,8 +104,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 
 The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
-- Power, volume (slider and steps; main zone 0.5 dB, zone 2 1 dB), mute, source, quick select
-  (as many slots as the receiver names: 4 on the X3800H), sleep timer.
+- Power, volume (slider and steps; main zone 0.5 dB, zone 2 1 dB; the value in large type), mute,
+  source, quick select (as many framed buttons as the receiver names slots: 4 on the X3800H),
+  sleep timer.
 - Volume above 0 dB needs **Allow loud** in the header. It applies until you close the window
   and is never saved.
 - Dragging the volume slider sends at most one command per 100 ms and ends on the value where
@@ -117,14 +122,17 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
 ### Now playing and library
 
-- Now playing (on Listen) has two groups. **Track details** shows the cover, 112 points wide,
+- Now playing (on Listen) has two groups; their headings show only in Customise mode. While
+  nothing plays, the card says "Nothing is playing." above **Library…**.
+  **Track details** shows the cover, 112 points wide,
   beside the rows: the title in large bold type without a label, then the artist in normal type,
   and album, station and music source in dimmer type. A placeholder shows while a cover the
   receiver names is loading or could not be loaded; when the receiver names no picture there is
   no cover part at all. Long texts wrap.
 - **Playback** appears while a HEOS source plays. It has a row of six icon buttons: previous,
-  play/pause, stop, next, shuffle and repeat. Shuffle and repeat are in the accent colour while
-  on, and repeat one shows a small "1". Previous and next are greyed out for a station. Below the
+  play/pause, stop, next, shuffle and repeat. Play/pause is the widest and filled with the accent
+  colour; shuffle and repeat are narrower, show a frame only under the pointer and are in the
+  accent colour while on, and repeat one shows a small "1". Previous and next are greyed out for a station. Below the
   buttons, a progress bar shows the time played on the left and the time left on the right; it
   moves on every second while playing. A station shows the time played only, without a bar.
   **Library…** is below.
@@ -136,7 +144,7 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   small thumbnail. Shuffle and repeat are no separate parts; they belong to the buttons.
 - The **Queue** card (on Listen, below Now playing) appears while HEOS reports a player, also
   with an empty queue. It lists every title with its number, artist and album, in a list that
-  shows five titles, scrolls and reads the next 50 titles when you reach its end; ▶ marks the title playing now.
+  shows five titles, scrolls and reads the next 50 titles when you reach its end; ▶ and a lightly tinted row mark the title playing now.
   A double click plays a title. Drag a title by its handle to move it; its **…** button offers
   **Play**, **Play next**, **Move to end** and **Remove**. **Save…** asks for a name and saves
   the queue as a HEOS playlist; **Clear** asks first and stops playback. While a change is on
@@ -259,7 +267,8 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
 - At the top a colour wheel (hue around the circle, paler towards the centre) with a
   **Brightness** slider and **Hex code** (`#a3a0d8` or `a3a0d8`; an incomplete code gets a red
   frame and changes nothing) edits the colour whose swatch was clicked last; at first the accent.
-- **Accent colour** for the highlighted tab and selected entries; the text on it turns black or
+- **Accent colour** for the chosen tabs' underline, switches, sliders, play/pause and selected
+  entries; the text on it turns black or
   white, whichever reads better. **Default colour** brings the blue back.
 - **Status colours**: success, warning and error, the same in both themes.
 - **Base colours** of the light and the dark theme in a table: background, card, card border
