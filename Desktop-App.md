@@ -109,10 +109,10 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 - Power, volume (slider and steps; main zone 0.5 dB, zone 2 1 dB; the value in large type), mute,
   source, quick select (as many framed buttons as the receiver names slots: 4 on the X3800H),
   sleep timer, each row with a symbol before its label.
-- The other cards have symbols too where one says something (sound mode, Dirac, filter,
-  subwoofer, display brightness, standby, ECO, AirPlay, Spotify, locks, signal values). Rows
-  without a fitting symbol keep its room empty so a card's labels line up; a card with no symbol
-  at all (Audyssey values, channel levels) starts its labels at the edge.
+- The other cards have symbols too: sound mode, Dirac, filters, bass and treble, LFE, subwoofer,
+  the Audyssey values, the surround, IMAX and Auro-Matic settings, display brightness, standby,
+  ECO, AirPlay, Spotify, locks and the signal values. Rows named by data (a channel, a speaker)
+  have none; a card made only of such rows (channel levels) starts its labels at the edge.
 - The source shows a symbol for its kind (TV, Blu-ray, game, network and so on), in the list too.
   The symbol follows the receiver's input, so a renamed source keeps it.
 - Volume above 0 dB needs **Allow loud** in the header. It applies until you close the window
@@ -261,6 +261,11 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
 - **Show names from the receiver** (on unless you switch it off): names given on the receiver
   title the zone cards and label the quick select buttons (see
   [[Zone cards|Desktop-App#zone-cards]]).
+- **Show the volume**: **in dB** (the default) or **0–98 as on the receiver** (0 dB is 80).
+- **Show unavailable settings greyed out** (off at first): settings that do not apply right now,
+  for example zone 2's volume while zone 2 is off, bass and treble while tone control is off, or
+  sound details the current mode does not offer, stay on their tab greyed out with their last
+  value or "–". They can only be read, not changed. Customise mode works on what applies now.
 - **Open at start**: the tab the window opens with: **Last used** (the tab shown last), **Home**
   (the default) or one of the other tabs.
 
