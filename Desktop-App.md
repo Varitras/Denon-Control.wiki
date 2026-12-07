@@ -111,8 +111,10 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   sleep timer, each row with a symbol before its label.
 - The other cards have symbols too: sound mode, Dirac, filters, bass and treble, LFE, subwoofer,
   the Audyssey values, the surround, IMAX and Auro-Matic settings, display brightness, standby,
-  ECO, AirPlay, Spotify, locks and the signal values. Rows named by data (a channel, a speaker)
-  have none; a card made only of such rows (channel levels) starts its labels at the edge.
+  ECO, AirPlay, Spotify, locks, the speaker preset and selection, Bluetooth, video processing,
+  the upscaler and the signal values. A setting without a symbol of its own shows a small point.
+  Rows named by data (a channel, a speaker) have none; a card made only of such rows (channel
+  levels) starts its labels at the edge.
 - The source shows a symbol for its kind (TV, Blu-ray, game, network and so on), in the list too.
   The symbol follows the receiver's input, so a renamed source keeps it.
 - Volume above 0 dB needs **Allow loud** in the header. It applies until you close the window
