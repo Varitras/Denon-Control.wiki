@@ -84,7 +84,10 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   a value the receiver reports as "no signal" is left out.
 - HDMI output, HDMI audio output and upscaler (a choice); video processing and the input mode of
   the current source (Auto, HDMI, digital, analogue, ARC, eARC), shown only.
-- The input signal and active speakers grids, in the receiver's own arrangement.
+- The input signal and active speakers grids, in the receiver's own arrangement. While the
+  receiver is still being read, both stand at their place with a spinner and "Being read from
+  the receiver…", so nothing moves when they fill. A model that has no such grids does not
+  show them.
 
 ### Zone 2
 
