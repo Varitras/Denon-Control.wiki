@@ -109,6 +109,10 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 - Power, volume (slider and steps; main zone 0.5 dB, zone 2 1 dB; the value in large type), mute,
   source, quick select (as many framed buttons as the receiver names slots: 4 on the X3800H),
   sleep timer, each row with a symbol before its label.
+- The other cards have symbols too where one says something (sound mode, Dirac, filter,
+  subwoofer, display brightness, standby, ECO, AirPlay, Spotify, locks, signal values). Rows
+  without a fitting symbol keep its room empty so a card's labels line up; a card with no symbol
+  at all (Audyssey values, channel levels) starts its labels at the edge.
 - The source shows a symbol for its kind (TV, Blu-ray, game, network and so on), in the list too.
   The symbol follows the receiver's input, so a renamed source keeps it.
 - Volume above 0 dB needs **Allow loud** in the header. It applies until you close the window
@@ -264,6 +268,9 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
 - **As Windows** (follows the Windows light or dark mode), **Light** or **Dark**.
 - **Zoom** from 80 % to 150 % in steps of 10 %; Ctrl + Plus and Ctrl + Minus work too and are
   remembered.
+- **Labels**: **Symbols and text** (at first), **Symbols only** or **Text only**. With symbols
+  only, the words show when you hover and stay the names a screen reader reads; text only looks
+  as before the symbols.
 - **Two columns when there is room** (on at first) spreads one-column tabs over two columns.
 - **Default** resets the appearance, colours included. The spacing is compact for everyone.
 
