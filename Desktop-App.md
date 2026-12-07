@@ -7,9 +7,10 @@ clicked one: a change is "pending" until the receiver confirms it, and a refused
 change returns to the real value with a short message.
 
 The header holds the receiver tabs, the **Device menu**, **Customise**, **Settings** and **Allow
-loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour.
-The header's buttons show a frame only under the pointer. **Allow loud** is in the warning
-colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
+loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
+tabs have a symbol before their name. The **Device menu**, **Customise** and **Settings** buttons
+show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
+switch with a loudspeaker symbol, in the warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
 start follows the Windows display language.
 
 While a receiver cannot be reached, its tab shows a grey dot (hover over it for the status), its
@@ -32,7 +33,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 ### Listen
 
 - One line with what arrives: input format, sample rate, channel layout, output resolution,
-  each in a small frame; hover over a value to see what it is (a sample rate or resolution the
+  each in a small frame, most with a small symbol for their kind; hover over a value to see what
+  it is (a sample rate or resolution the
   receiver reports as "no signal" is left out). It spans the
   tab above the sections; **Move down** in its right-click menu puts it below them, **Move up**
   back.
@@ -106,7 +108,9 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
 - Power, volume (slider and steps; main zone 0.5 dB, zone 2 1 dB; the value in large type), mute,
   source, quick select (as many framed buttons as the receiver names slots: 4 on the X3800H),
-  sleep timer.
+  sleep timer, each row with a symbol before its label.
+- The source shows a symbol for its kind (TV, Blu-ray, game, network and so on), in the list too.
+  The symbol follows the receiver's input, so a renamed source keeps it.
 - Volume above 0 dB needs **Allow loud** in the header. It applies until you close the window
   and is never saved.
 - Dragging the volume slider sends at most one command per 100 ms and ends on the value where
