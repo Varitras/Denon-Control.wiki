@@ -10,7 +10,8 @@ The header holds the receiver tabs, the **Device menu**, **Customise**, **Settin
 loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
 tabs have a symbol before their name. The **Device menu**, **Customise** and **Settings** buttons
 show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
-switch with a loudspeaker symbol, in the warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
+switch with a loudspeaker symbol and its name (with **Symbols only**, the symbol alone), in the
+warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
 start follows the Windows display language.
 
 While a receiver cannot be reached, its tab shows a grey dot (hover over it for the status), its
@@ -266,11 +267,13 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
 - **Show names from the receiver** (on unless you switch it off): names given on the receiver
   title the zone cards and label the quick select buttons (see
   [[Zone cards|Desktop-App#zone-cards]]).
-- **Show the volume**: **in dB** (the default) or **0–98 as on the receiver** (0 dB is 80).
+- **Show the volume**: **in dB** (the default) or **0–98 as on the receiver** (0 dB is 80), for
+  the zone volumes and the maximum volume in **Device info**.
 - **Show unavailable settings greyed out** (off at first): settings that do not apply right now,
   for example zone 2's volume while zone 2 is off, bass and treble while tone control is off, or
   sound details the current mode does not offer, stay on their tab greyed out with their last
-  value or "–". They can only be read, not changed. Customise mode works on what applies now.
+  value or "–". They can only be read, not changed, and their menu offers no **Hide**. A tab
+  that only such settings would fill stays hidden. Customise mode works on what applies now.
 - **Open at start**: the tab the window opens with: **Last used** (the tab shown last), **Home**
   (the default) or one of the other tabs.
 
