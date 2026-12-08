@@ -10,8 +10,7 @@ The header holds the receiver tabs, the **Device menu**, **Customise**, **Settin
 loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
 tabs have a symbol before their name. The **Device menu**, **Customise** and **Settings** buttons
 show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
-switch with a loudspeaker symbol and its name (with **Symbols only**, the symbol alone), in the
-warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
+switch with a loudspeaker symbol and its name, in the warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
 start follows the Windows display language.
 
 While a receiver cannot be reached, its tab shows a grey dot (hover over it for the status), its
@@ -281,9 +280,7 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
 - **As Windows** (follows the Windows light or dark mode), **Light** or **Dark**.
 - **Zoom** from 80 % to 150 % in steps of 10 %; Ctrl + Plus and Ctrl + Minus work too and are
   remembered.
-- **Labels**: **Symbols and text** (at first), **Symbols only** or **Text only**. With symbols
-  only, the words show when you hover and stay the names a screen reader reads; text only looks
-  as before the symbols.
+- **Labels**: **Symbols and text** (at first) or **Text only**, which shows no symbols.
 - **Two columns when there is room** (on at first) spreads one-column tabs over two columns.
 - **Default** resets the appearance, colours included. The spacing is compact for everyone.
 
