@@ -1,7 +1,9 @@
 # Installation and setup
 
-Denon Control runs on Windows. Both programs are portable single executables: they keep their
-files next to the `.exe` and touch nothing else on the machine.
+Denon Control runs on Windows and on Linux (64-bit Intel or AMD, with an X11 or Wayland desktop).
+Both programs are portable single files: they keep their files next to the program and touch
+nothing else on the machine. On Linux, put them into a folder you can write to, such as one in
+your home folder.
 
 ## Getting the programs
 
@@ -12,8 +14,8 @@ cargo build --release -p denon-desktop
 cargo build --release -p denon-cli
 ```
 
-This produces `target/release/denon-desktop.exe` (the desktop app) and `target/release/denon.exe`
-(the command line). Copy them into a folder of your choice; each keeps its files next to itself.
+This produces `denon-desktop` (the desktop app) and `denon` (the command line) in `target/release`;
+on Windows both end in `.exe`. Copy them into a folder of your choice; each keeps its files next to itself.
 
 ## Files next to the program
 
@@ -26,11 +28,12 @@ This produces `target/release/denon-desktop.exe` (the desktop app) and `target/r
 
 ## First start of the desktop app
 
-1. Start `denon-desktop.exe`. Without a `config.toml` the setup screen opens and
+1. Start `denon-desktop`. Without a `config.toml` the setup screen opens and
    searches the local network by itself.
 2. Windows may ask whether the program may use the network. Allow it for private networks: the
    search sends multicast and receives the receivers' answers. Without the permission the search
-   finds nothing.
+   finds nothing. A firewall on Linux does not ask; if it blocks the answers, enter the address
+   yourself.
 3. The receivers found are listed with check boxes (all checked). **Apply** writes `config.toml`
    and opens the dashboard.
 4. Nothing found: **Search again** after allowing the firewall request, or open **Enter address
@@ -38,7 +41,8 @@ This produces `target/release/denon-desktop.exe` (the desktop app) and `target/r
    receiver.
 
 The setup and message screens have a **DE | EN** switch; in the dashboard the language is
-chosen under **Settings**. The choice is stored in `denon-desktop.state.toml`. The first start follows the Windows display language.
+chosen under **Settings**. The choice is stored in `denon-desktop.state.toml`. The first start
+follows the display language of Windows or Linux.
 
 ## Configuration file
 

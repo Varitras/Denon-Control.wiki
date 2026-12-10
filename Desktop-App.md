@@ -11,7 +11,7 @@ loud**. The chosen receiver tab and the chosen page tab are underlined in the ac
 tabs have a symbol before their name. The **Device menu**, **Customise** and **Settings** buttons
 show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
 switch with a loudspeaker symbol and its name, in the warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
-start follows the Windows display language.
+start follows the display language of Windows or Linux.
 
 While a receiver cannot be reached, its tab shows a grey dot (hover over it for the status), its
 last values stay visible but dimmed with the note "Reconnecting…", and nothing is sent until the
@@ -277,7 +277,8 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
   (the default) or one of the other tabs.
 
 **Appearance** (for the whole app)
-- **As Windows** (follows the Windows light or dark mode), **Light** or **Dark**.
+- **As Windows**, on Linux **As the system** (follows the light or dark mode of Windows or the
+  Linux desktop), **Light** or **Dark**.
 - **Zoom** from 80 % to 150 % in steps of 10 %; Ctrl + Plus and Ctrl + Minus work too and are
   remembered.
 - **Labels**: **Symbols and text** (at first) or **Text only**, which shows no symbols.

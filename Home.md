@@ -1,7 +1,7 @@
 # Denon Control
 
 Denon Control reads and controls Denon AV receivers of the HEOS generation over the local
-network: a Windows desktop app (`denon-desktop`) and a command-line tool (`denon`), both built on
+network: a desktop app for Windows and Linux (`denon-desktop`) and a command-line tool (`denon`), both built on
 one Rust core library. This wiki has two parts: how to use the programs, and a reference of the
 receivers' network interfaces as measured on real hardware. The reference applies to any client,
 not only to these programs.

@@ -5,10 +5,19 @@
 - Windows asked whether the program may use the network and the request was dismissed or denied:
   allow the program for private networks (Windows Defender Firewall → Allow an app) and search
   again. The setup screen reminds of this.
+- A firewall on Linux can block the receivers' answers without asking: enter the address yourself.
 - PC and receiver are in different network segments; the search uses multicast.
 - The receiver is in standby: with Network Control "Always On" every port stays open;
   the other setting is **not tested**.
 - Enter the receiver's address by hand under **Enter address yourself**.
+
+## On Linux
+
+- The app does not start and reports "Library libxkbcommon-x11.so could not be
+  loaded": install the library (`libxkbcommon-x11-0` on Debian and Ubuntu).
+- The app draws with Vulkan or, without it, with OpenGL; one of the two drivers must be installed.
+- Under Wayland the app remembers the size of its window but not its place: Wayland does not tell
+  programs where their windows are.
 
 ## A change shows "Receiver did not confirm"
 
