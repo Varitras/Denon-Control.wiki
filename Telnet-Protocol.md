@@ -72,6 +72,8 @@ all others.
 | `SSINFAISFSV ?`, `SSINFAISFOR ?`, `SSINFSIGRES ?` | sample rate (`441` for 44.1 kHz, `48K`, `96K`, `192`; `NON` without a signal), channel layout (`3/2/.1`), input/output resolution |
 | `SSINFFRM ?` | firmware versions per part, ending `SSINFFRM END` |
 | `SSFUN ?`, `SSSOD ?` | source names (user renames) and source usage (`USE`/`DEL`) |
+| `SSHDM ?`, `SSDIN ?`, `SSANA ?` | per source the HDMI (`HD1`…), digital (`CO1`, `OP2`…) and analog (`AN1`…) connector, `OFF` for none |
+| `SSIPM ?`, `SSSLV ?` | per source the input mode (`AUTO`, `HDMI`, `EARC`…) and the level (`50` = 0 dB, one step per dB) |
 | `PSDIRAC ?`, `OPDLS ?` | active Dirac slot; Dirac slot list |
 | `PSLFE ?`, `PSDRC ?`, `ECO?`, `DIM ?`, `STBY?`, `Z2QUICK ?` | LFE, dynamic compression, ECO, dimmer, auto standby, zone 2 quick select |
 | `OPINFINS ?`, `OPINFASP ?` | input and active-speaker digit maps (order undocumented) |
@@ -114,6 +116,11 @@ were tried, the note says so:
 | Zone 2 settings | `Z2CSST`/`MONO`, `Z2HPFON`/`OFF`, `Z2HDA THR`/`PCM`, `Z2STBY2H`/`4H`/`8H`/`OFF` | works with zone 2 off |
 | HDMI and video | `VSSCHAUTO`/`OFF`, `VSMONIAUTO`/`1`/`2`, `VSAUDIO AMP`/`TV` | |
 | Bluetooth transmitter | `BTTX ON`/`OFF` | the echo is followed by the output mode line (`BTTX SP`) and `OPTXM` lines |
+| Source name | `SSFUN<src> <name>` | UTF-8, 16 characters at most; the answer pads the name with spaces to 16 characters and is the whole name list; a longer name is cut to 16 without a note |
+| Source shown or hidden | `SSSOD<src> USE`/`DEL` | answer: the whole usage list |
+| Source connectors | `SSHDM<src> HD1`, `SSDIN<src> OP1`, `SSANA<src> AN4`, `OFF` for none | answer: the whole list of that kind, after 30–75 ms; a connector another source uses is taken too, both then list it. A connector set also sends `SDEARC`, the `SSIPM` list and the `MVMAX 98` pair |
+| Source input mode | `SSIPM<src> AUTO`/`HDMI` | answer: the whole list and the `MVMAX 98` pair; `DIGITAL` and `ANALOG` were not taken, the tokens of these modes are unknown |
+| Source level | `SSSLV<src> <nn>` | `50` = 0 dB, one step per dB; answered with the whole list only for the playing source, for the others not at all (`SSSLV ?` shows the new value) |
 | Speaker preset | `SPPR 1`/`2` | the receiver then sends the whole speaker setup of that preset (~200–290 lines), including its Dirac state; on the test receiver preset 2 had no Dirac filter. An `OPINF` line came in only one of two switch tests, although the speaker configuration changes; Denon Control reads the speaker map (and an open speaker setup) again after every switch. Denon Control ignores the burst's other setup lines (`SSBEL`, `SSDSS`, `SSLDS`, `SSLFL`, `SSPAA…`, `SSSCO`, `SSSWO`, `SSAUSCHS`, `SSDYNEQ DONE` …) |
 
 The Dialogue Enhancer, Speaker Virtualizer, IMAX, zone 2 HDMI audio and `VS` sets are followed by
