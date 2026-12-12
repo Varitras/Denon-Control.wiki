@@ -6,10 +6,10 @@ tab switch is instant. A control always shows the receiver's reported value, nev
 clicked one: a change is "pending" until the receiver confirms it, and a refused or unconfirmed
 change returns to the real value with a short message.
 
-The header holds the receiver tabs, the **Device menu**, **Customise**, **Settings** and **Allow
-loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
-tabs have a symbol before their name. The **Device menu**, **Customise** and **Settings** buttons
-show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
+The header holds the receiver tabs, the setup buttons (**Inputs**, **Speaker setup**, **Dirac
+details**, **Device info**), the **Device menu**, **Customise**, **Settings** and **Allow loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
+tabs have a symbol before their name. The setup buttons, **Device menu**, **Customise** and
+**Settings** show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
 switch with a loudspeaker symbol and its name, in the warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
 start follows the display language of Windows or Linux.
 
@@ -298,18 +298,22 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
   faint text.
 - **Default colours** brings every colour but the accent back.
 
-## Device menu
+## Setup windows and device menu
+
+The setup windows open from buttons in the header, left of the device menu; **Dirac details**
+appears only on a receiver with Dirac. When they do not fit beside the receiver tabs (with words
+instead of symbols in a small window), the device menu lists them instead.
 
 | Entry | Effect |
 |---|---|
-| Search for receivers… | Search the network while the dashboard keeps running; add new receivers, update moved ones. The search only reads from the receivers, and the tab you were looking at stays selected |
-| Device info… | Model, MAC address, serial number, firmware versions, volume limit, volume display |
-| Dirac details… | Dirac models: every slot with filter type, gain and delay per channel (read when opened) |
-| Speaker setup… | Configuration; level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a receiver that answers no setup query gets a plain hint |
-| Inputs… | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile is not sent and marked, one it did not take is marked "Not taken". A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset", while a connector reset cannot be checked |
-| Rename… | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms) |
-| Remove | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
-| Switch whole receiver off | System standby after a confirmation |
+| Search for receivers… (menu) | Search the network while the dashboard keeps running; add new receivers, update moved ones. The search only reads from the receivers, and the tab you were looking at stays selected |
+| Device info… (header) | Model, MAC address, serial number, firmware versions, volume limit, volume display |
+| Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened) |
+| Speaker setup… (header) | Configuration; level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a receiver that answers no setup query gets a plain hint |
+| Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile is not sent and marked, one it did not take is marked "Not taken". A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset", while a connector reset cannot be checked |
+| Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms) |
+| Remove (menu) | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
+| Switch whole receiver off (menu) | System standby after a confirmation |
 
 ## Notes
 
