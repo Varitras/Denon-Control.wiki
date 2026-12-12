@@ -100,8 +100,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
     Player, Blu-ray, Game, AUX1 and AUX2 and are only shown for TV Audio and CD; other sources
     have none. Picking another value asks first, naming source and value, because the picture
     can go black; to undo, pick the old value again.
-  - The card is read when the receiver comes online, when the resolution changes and every
-    30 seconds while any part of it is shown. Values that could not be read again stay,
+  - While the main zone is on, the card is read when the receiver comes online, when the main
+    zone switches on, when the resolution changes and every 30 seconds while any part of it is
+    shown. Values that could not be read again stay,
     dimmed, under "Last read at hh:mm, could not be read since". If the receiver answers none
     of these reads after connecting, only the HDCP and format rows are shown.
 
