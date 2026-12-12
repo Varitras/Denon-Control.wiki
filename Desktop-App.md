@@ -88,6 +88,22 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   receiver is still being read, both stand at their place with a spinner and "Being read from
   the receiver…", so nothing moves when they fill. A model that has no such grids does not
   show them.
+- **TV and HDMI**, a card of its own:
+  - For each HDMI output with a TV: its HDR formats, features (eARC, ALLM, VRR …) and highest
+    data rate, and a grid of the resolutions it accepts with their frame rates (a dot where
+    the TV takes the rate). A value the program cannot sort into the grid is shown as text
+    below it. Without any TV: "No TV connected".
+  - The HDMI signal as "in → out": HDR, colour space, colour depth, colorimetry (only while
+    there is one) and data rate. A code without a known name is shown as "code n".
+  - HDCP (the copy protection version) and the 4K/8K format of the source playing in the main
+    zone, named with the source ("HDCP (Blu-ray)"). They can be changed for CBL/SAT, Media
+    Player, Blu-ray, Game, AUX1 and AUX2 and are only shown for TV Audio and CD; other sources
+    have none. Picking another value asks first, naming source and value, because the picture
+    can go black; to undo, pick the old value again.
+  - The card is read when the receiver comes online, when the resolution changes and every
+    30 seconds while any part of it is shown. Values that could not be read again stay,
+    dimmed, under "Last read at hh:mm, could not be read since". If the receiver answers none
+    of these reads after connecting, only the HDCP and format rows are shown.
 
 ### Zone 2
 
