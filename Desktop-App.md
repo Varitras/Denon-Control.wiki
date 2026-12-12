@@ -351,8 +351,8 @@ keeps the last 500 entries and is gone when you close the app.
   for each value, what it is now and what it was after the change. **Undo anyway** sets them back, **Cancel** changes
   nothing.
 - If all values are already back, nothing is sent and the entry is marked as undone.
-- For a source or speaker value the app has not read yet, it reads it first, then asks if it
-  differs.
+- For a source or speaker value, the app first reads it from the receiver, then asks if it
+  differs. If the receiver does not answer, the question shows the value as unknown.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further
   back with each press. It does nothing while you type, while a question or a dialog is open, or
   while the Inputs or speaker setup window is open.
