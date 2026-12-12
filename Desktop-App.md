@@ -356,10 +356,14 @@ keeps the last 500 entries and is gone when you close the app.
 - If another control changes a value while an undo of several values is under way, the app
   stops before setting that value and asks again.
 - For a source or speaker value, the app first reads it from the receiver, then asks if it
-  differs. If the receiver does not answer, the question shows the value as unknown.
+  differs. If the receiver does not answer, the question shows the value as unknown. While it
+  reads, the entry says "Reading…".
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further
   back with each press. It does nothing while you type, while a question or a dialog is open, or
   while the Inputs or speaker setup window is open.
+- An entry whose control still waits for the receiver (a volume you are dragging, or an undo of
+  the same control) says "Waiting for the receiver…" and is taken back only once the receiver
+  answered. Press Ctrl+Z again then.
 - Entries without an undo say why: undone already, value from before unknown, or the change
   cannot be taken back (playback, favourites, queue changes, quick select, a running sleep timer,
   factory reset of names or connectors).
