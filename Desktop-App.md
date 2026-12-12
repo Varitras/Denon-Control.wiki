@@ -328,9 +328,38 @@ instead of symbols in a small window), the device menu lists them instead.
 | Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened) |
 | Speaker setup… (header) | Configuration; level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a receiver that answers no setup query gets a plain hint |
 | Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile is not sent and marked, one it did not take is marked "Not taken". A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset", while a connector reset cannot be checked |
+| History (header) | Changes of this session with an undo for each; see [History](#history) |
 | Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms) |
 | Remove (menu) | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
 | Switch whole receiver off (menu) | System standby after a confirmation |
+
+## History
+
+The **History** button in the header opens a list of the changes the receiver confirmed in this
+session, for the receiver you are looking at. Each receiver has its own list. It starts empty,
+keeps the last 500 entries and is gone when you close the app.
+
+- Newest first, with the time, what changed and the value before and after. A change the
+  receiver refused or did not confirm is not listed.
+- Changes of the same control within 2 seconds are one entry, for example a volume drag. It
+  shows the value from before the drag.
+- An **Apply** in the Inputs window is one entry, and so is each undo.
+- **Undo** sets the value from before back. It follows the same rules as a click: the volume
+  limit (above 0 dB only with **Allow loud**) and the questions for a speaker preset, HDCP and
+  the 4K/8K format.
+- If the receiver was changed since, for example by hand or from the app, a question shows,
+  for each value, what it is now and what it was after the change. **Undo anyway** sets them back, **Cancel** changes
+  nothing.
+- If all values are already back, nothing is sent and the entry is marked as undone.
+- For a source or speaker value the app has not read yet, it reads it first, then asks if it
+  differs.
+- **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further
+  back with each press. It does nothing while you type, while a question or a dialog is open, or
+  while the Inputs or speaker setup window is open.
+- Entries without an undo say why: undone already, value from before unknown, or the change
+  cannot be taken back (playback, favourites, queue changes, quick select, factory reset of
+  names or connectors).
+- While a receiver is not connected, its entries say "not connected" instead of offering an undo.
 
 ## Notes
 
