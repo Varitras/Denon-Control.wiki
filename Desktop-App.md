@@ -340,7 +340,9 @@ session, for the receiver you are looking at. Each receiver has its own list. It
 keeps the last 500 entries and is gone when you close the app.
 
 - Newest first, with the time, what changed and the value before and after. A change the
-  receiver refused or did not confirm is not listed.
+  receiver refused or did not confirm is not listed. The one exception is the factory reset of
+  source names or connectors: it is listed as soon as it is requested ("Source name reset
+  requested"), because the app cannot always check the result.
 - Changes of the same control within 2 seconds are one entry, for example a volume drag. It
   shows the value from before the drag.
 - An **Apply** in the Inputs window is one entry, and so is each undo.
@@ -357,9 +359,9 @@ keeps the last 500 entries and is gone when you close the app.
   back with each press. It does nothing while you type, while a question or a dialog is open, or
   while the Inputs or speaker setup window is open.
 - Entries without an undo say why: undone already, value from before unknown, or the change
-  cannot be taken back (playback, favourites, queue changes, quick select, factory reset of
-  names or connectors).
-- While a receiver is not connected, its entries say "not connected" instead of offering an undo.
+  cannot be taken back (playback, favourites, queue changes, quick select, a running sleep timer,
+  factory reset of names or connectors).
+- While a receiver is not connected, its entries say "Not connected" instead of offering an undo.
 
 ## Notes
 
