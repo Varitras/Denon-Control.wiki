@@ -264,3 +264,20 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
   changes close together share one such pair. No line before the 98 says which set caused it.
   Denon Control holds a `MVMAX 98` back for 3 s and drops it when another limit follows, so the
   volume ceiling never jumps; a limit of 98 that stands alone is taken after the 3 s.
+
+### Speaker configuration tokens (`SSSPC`)
+
+| Token | Value | Meaning | Source |
+|-------|-------|---------|--------|
+| `FRO` | `YES` | Front speakers present | Receiver menu photo |
+| `CEN` | `NO` | Center speaker absent | Receiver menu photo |
+| `SUA` | `YES` | Surround speakers present | Receiver menu photo |
+| `SBK` | `NO` | Surround back speakers absent (first line) | Receiver menu photo |
+| `SBK` | `2SP` | Number of surround back speakers (second line; sent only after the presence line) | Receiver menu photo, recordings |
+| `SWF` | `2SP` | Subwoofer: 2 speakers | Receiver menu photo |
+| `SWF` | `NON` | No subwoofer (reading) | Recordings |
+| `SWM` | `STD` | Subwoofer mode: Standard | Receiver menu photo |
+| `SWL` | `2LR` | Not confirmed; shown as received | Recordings |
+
+The menu photos show the receiver menu pages "Speakers / Speaker layout" and "Speakers / Crossover frequency" of speaker preset 1
+(2026-12-13). The crossover names `FRO` and `SUA` are Front and Surround there (80 Hz each).
