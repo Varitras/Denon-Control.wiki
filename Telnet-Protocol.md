@@ -277,7 +277,9 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
 | `SWF` | `2SP` | Subwoofer: 2 speakers | Receiver menu photo |
 | `SWF` | `NON` | No subwoofer (reading) | Recordings |
 | `SWM` | `STD` | Subwoofer mode: Standard | Receiver menu photo |
-| `SWL` | `2LR` | Not confirmed; shown as received | Recordings |
+| `SWM` | `DRC` | Subwoofer mode: Directional | Receiver menu, read 2026-12-13 |
+| `SWL` | `2LR` | Subwoofer layout: left/right (menu shows it only in Directional mode) | Receiver menu |
+| `SWL` | `2FR` | Subwoofer layout: front/back | Receiver menu, read 2026-12-13 |
 
 The menu photos show the receiver menu pages "Speakers / Speaker layout" and "Speakers / Crossover frequency" of speaker preset 1
 (2026-12-13). The crossover names `FRO` and `SUA` are Front and Surround there (80 Hz each).
