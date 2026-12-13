@@ -343,7 +343,7 @@ the TV in view. It belongs to the receiver tab you are looking at and follows a 
 | Key | What it sends |
 |---|---|
 | Setup | Opens the receiver's setup menu, or closes it when the app knows it is open |
-| Channel level, Info | The remote's channel level and info keys |
+| CH Level, Info | The remote's channel level and info keys |
 | Up, Down, Left, Right, Enter, Back, Option | The cursor keys, Enter, Back and Option of the remote |
 | Volume down, Volume up, Mute | The main zone's volume steps and mute, as on the dashboard |
 
@@ -357,11 +357,11 @@ the TV in view. It belongs to the receiver tab you are looking at and follows a 
   presses are not queued.
 - **Setup shows its state:** the Setup key is filled in the accent colour while the app knows the
   menu is open. The app reads this state when it connects, when the main zone switches on and
-  after each Setup press. A menu closed by the physical remote is noticed only by those reads
-  (see [Limits and untested](Limits-and-Untested.md)).
-- **Channel level:** the receiver's channel level overlay then shows on the TV. The arrows then
-  change the levels on the receiver (seen on the TV); the app lists nothing of it in the history
-  and has not tested whether the receiver reports those levels back.
+  after each Setup press. A menu closed by the physical remote may be noticed only by those
+  reads (see [Limits and untested](Limits-and-Untested.md)).
+- **CH Level:** the receiver's channel level overlay then shows on the TV. Whether its arrows
+  change the levels was not tried, and neither was whether the receiver reports such levels back;
+  the app lists nothing of it in the history.
 - **History:** menu keys are not listed; volume and mute are, as on the dashboard.
 - **Not kept:** the window is closed again when you restart the app.
 - The app sends a menu key only when you press it; it never sends keys on its own.

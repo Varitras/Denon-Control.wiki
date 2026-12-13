@@ -60,8 +60,9 @@ RS-232C.
 
 A client that waits one second for confirmations misses the zone 2, sound mode and speaker preset
 echoes, a slow main zone source switch and a main zone quick select. Denon Control waits 3 s for
-those commands, for the menu list and for the speaker setup lists (their `END` line), and 1 s for
-all others.
+those commands, for the setup menu (`MNMEN`), for the menu list and for the speaker setup lists
+(their `END` line), and 1 s for all others. The other menu keys get no answer, so they wait for
+nothing: a key counts as done once it is written.
 
 ## Useful queries
 
@@ -218,7 +219,7 @@ owner watching the TV).
 | Enter | `MNENT` | none |
 | Back | `MNRTN` | none; on the top level `MNMEN OFF` |
 | Option, Info | `MNOPT`, `MNINF` | none |
-| Channel level | `MNCHL` | none |
+| CH Level | `MNCHL` | none |
 | Read the state | `MNMEN?` | `MNMEN ON` or `MNMEN OFF` |
 
 - The keys other than `MNMEN` are command-only: the receiver answers no line, so the app cannot
@@ -227,7 +228,7 @@ owner watching the TV).
   burst of state lines. No echo came when the menu already was in the asked state.
 - Back (`MNRTN`) and Left (`MNCLT`) on the top level of the menu close it and are answered
   with `MNMEN OFF`.
-- On the TV the menu opened and the cursor moved. Info, Option and the channel level overlay
+- On the TV the menu opened and the cursor moved. Info, Option and the CH Level overlay
   showed. Enter and Left/Right inside the menu were not watched.
 - Denon Control sends `MNMEN` even when it believes the menu already is in the asked state, then
   reads `MNMEN?`; it waits 3 s for the echo.
