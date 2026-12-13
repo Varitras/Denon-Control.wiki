@@ -402,6 +402,10 @@ keeps the last 500 entries and is gone when you close the app.
 - For a source or speaker value, the app first reads it from the receiver, then asks if it
   differs. If the receiver does not answer, the question shows the value as unknown. While it
   reads, the entry says "Reading…".
+- A speaker setting (level, distance, crossover, tactile transducer) cannot be taken back
+  after the speaker preset was switched, because each preset keeps its own speaker setup; the
+  entry then says "Another speaker preset or distance unit is active now". A distance is not
+  taken back either once the receiver uses another distance unit.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further
   back with each press. It does nothing while you type, while a question or a dialog is open, or
   while the Inputs or speaker setup window is open.
