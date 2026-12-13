@@ -102,7 +102,7 @@ were tried, the note says so:
 | Sound mode | `MS<mode>` | basic modes only (see [Sound mode menu](#sound-mode-menu)); echo after ~1.1 s, none for the mode already active |
 | Tone | `PSTONE CTRL ON/OFF`, `PSBAS <nn>`, `PSTRE <nn>` | −6 to +6 dB (`44`–`56`) |
 | Subwoofer | `PSSWL <nn>`, `PSSWL2`–`PSSWL4`, `PSSWR ON/OFF` | half steps (`505`) work |
-| Dirac slot | `PSDIRAC <n>`, `PSDIRAC OFF` | not in the sheet, works, but not every time. A taken slot is echoed after ~70 ms. A refused one is answered with `PSDIRAC OFF` within ~0.2 s, sometimes after an echo of the slot, and Dirac stays off. A change from one slot straight to another was refused in every try; from Off a slot was taken only some of the time, and no pause after `PSDIRAC OFF` made it reliable. The active slot follows the source or quick select (`SITV` was followed by `PSDIRAC 2`, `SIMPLAY` and `MSQUICK3` by `PSDIRAC OFF`). With the subwoofer mode set to directional (`SSSPCSWM DRC`) no slot could be activated (seen by the owner in the app; the filters were calibrated in standard mode) |
+| Dirac slot | `PSDIRAC <n>`, `PSDIRAC OFF` | not in the sheet, works, but not every time. A taken slot is echoed after ~70 ms. A refused one is answered with `PSDIRAC OFF` within ~0.2 s, sometimes after an echo of the slot, and Dirac stays off. A change from one slot straight to another was refused in every try; from Off a slot was taken only some of the time, and no pause after `PSDIRAC OFF` made it reliable. The active slot follows the source or quick select (`SITV` was followed by `PSDIRAC 2`, `SIMPLAY` and `MSQUICK3` by `PSDIRAC OFF`). With the subwoofer mode set to directional (`SSSPCSWM DRC`) no slot could be activated (seen in the app; the filters were calibrated in standard mode) |
 | Quick select recall | `MSQUICK<n>`, `Z2QUICK<n>` | 1–5 in the sheet; the device info gives `MaxQuickSelect` 4 on the X3800H and X3600H |
 | Sleep timer | `SLP<nnn>`/`SLPOFF`, `Z2SLP<nnn>`/`Z2SLPOFF` | 1–120 min |
 | LFE | `PSLFE <nn>` | `00`–`10` = 0 to −10 dB |
@@ -209,8 +209,8 @@ The `SD` lines are the input mode of the current source: `SDAUTO` came after a s
 
 ## On-screen menu
 
-The keys of the remote for the menu the receiver draws on the TV (X3800H, three runs with the
-owner watching the TV).
+The keys of the remote for the menu the receiver draws on the TV (X3800H, three runs watched on the
+TV).
 
 | Key | Line | Answer |
 |---|---|---|
@@ -278,7 +278,7 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
 | `SWF` | `NON` | No subwoofer (reading) | Recordings |
 | `SWM` | `STD` | Subwoofer mode: Standard | Receiver menu photo |
 | `SWM` | `DRC` | Subwoofer mode: Directional | Receiver menu, read 2026-12-13 |
-| `SWL` | `2LR` | Subwoofer layout: left/right (menu shows it only in Directional mode) | Owner's description of the menu (Left/Right under "Directional"), recordings |
+| `SWL` | `2LR` | Subwoofer layout: left/right (menu shows it only in Directional mode) | Receiver menu (Left/Right under "Directional"), recordings |
 | `SWL` | `2FR` | Subwoofer layout: front/back | Receiver menu and the read of 2026-12-13 |
 
 The menu photos show the receiver menu pages "Speakers / Speaker layout" and "Speakers / Crossover frequency" of speaker preset 1
