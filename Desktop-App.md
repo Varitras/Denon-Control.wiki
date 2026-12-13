@@ -184,6 +184,9 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   **Play**, **Play next**, **Move to end** and **Remove**. **Save…** asks for a name and saves
   the queue as a HEOS playlist; **Clear** asks first and stops playback. While a change is on
   its way the card waits, because the receiver numbers the titles anew after every change.
+  If the receiver does not send the queue after a change, the card keeps the old titles, says
+  they may be out of date and offers **Read again**; until then playing, moving and removing a
+  title is off. A queue that could not be read at all says so instead of looking empty.
 - **Library…** in the Now playing card works also while another source plays. Its tabs are
   Favourites, History (Stations, Tracks), Playlists and Sources; a list is read when it is shown
   and on **Refresh**. Clicking an entry plays it; while the main zone plays another source, the
