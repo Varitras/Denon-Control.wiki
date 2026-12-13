@@ -387,7 +387,8 @@ keeps the last 500 entries and is gone when you close the app.
   source names or connectors: it is listed as soon as it is requested ("Source name reset
   requested"), because the app cannot always check the result.
 - Changes of the same control within 2 seconds are one entry, for example a volume drag. It
-  shows the value from before the drag.
+  shows the value from before the drag. A speaker setting changed on another speaker preset or
+  with another distance unit starts a new entry.
 - An **Apply** in the Inputs window is one entry, and so is each undo.
 - If an Apply or an undo sets a connector and the receiver then changes that source's input
   mode by itself, the entry lists that input mode too. Its undo sets the connector back first,
@@ -418,9 +419,11 @@ keeps the last 500 entries and is gone when you close the app.
   while the Inputs or speaker setup window is open.
   While one of those two windows is open, the Undo button of a source or speaker entry is off
   and says to close the window first.
-- An entry whose control still waits for the receiver (a volume you are dragging, or an undo of
-  the same control) says "Waiting for the receiver…" and is taken back only once the receiver
-  answered. Press Ctrl+Z again then.
+- An entry whose control still waits for the receiver (a volume you are dragging, an undo of
+  the same control, or a speaker setting while a switch of the speaker preset is on its way)
+  says "Waiting for the receiver…" and is taken back only once the receiver answered. Press
+  Ctrl+Z again then. An undo already under way stops before a speaker setting while a preset
+  switch is on its way.
 - Entries without an undo say why: undone already, value from before unknown, or the change
   cannot be taken back (playback, favourites, queue changes, quick select, a running sleep timer,
   factory reset of names or connectors).
