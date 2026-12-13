@@ -327,7 +327,7 @@ instead of symbols in a small window), the device menu lists them instead.
 | Device info… (header) | Model, MAC address, serial number, firmware versions, volume limit, volume display |
 | Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened) |
 | Speaker setup… (header) | Configuration; level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a receiver that answers no setup query gets a plain hint |
-| Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile, also while Apply is still sending, is not sent and marked, one it did not take is marked "Not taken". **Apply** waits while the receiver is not connected; your changes stay, and after a reconnect only those whose value the receiver changed meanwhile are dropped and marked. A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset" (or "Reset cannot be checked" where the web interface does not tell the receiver's own name), while a connector reset cannot be checked |
+| Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile, also while Apply is still sending, is not sent and marked, one it did not take is marked "Not taken". **Apply** is off while the receiver is not connected; your changes stay, and after a reconnect only those whose value the receiver changed meanwhile are dropped and marked. A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset" (or "Reset cannot be checked" where the web interface does not tell the receiver's own name), while a connector reset cannot be checked |
 | History (header) | Changes of this session, with an undo where the value before is known; see [History](#history) |
 | Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms) |
 | Remove (menu) | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
@@ -350,8 +350,8 @@ keeps the last 500 entries and is gone when you close the app.
   limit (above 0 dB only with **Allow loud**) and the questions for a speaker preset, HDCP and
   the 4K/8K format.
 - If the receiver was changed since, for example by hand or from the app, a question shows,
-  for each value, what it is now and what it was after the change. **Undo anyway** sets them back, **Cancel** changes
-  nothing.
+  for each value, what it is now and what it was after the change. **Undo anyway** sets them
+  back, **Cancel** changes nothing.
 - If all values are already back, nothing is sent and the entry is marked as undone.
 - If another control changes a value while an undo is under way or while its question is
   open, the app stops before setting that value and asks again.
@@ -361,6 +361,8 @@ keeps the last 500 entries and is gone when you close the app.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further
   back with each press. It does nothing while you type, while a question or a dialog is open, or
   while the Inputs or speaker setup window is open.
+  While one of those two windows is open, the Undo button of a source or speaker entry is off
+  and says to close the window first.
 - An entry whose control still waits for the receiver (a volume you are dragging, or an undo of
   the same control) says "Waiting for the receiver…" and is taken back only once the receiver
   answered. Press Ctrl+Z again then.
