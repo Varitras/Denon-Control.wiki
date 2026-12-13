@@ -57,12 +57,12 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   step order does not lead to the entry, the app says so. Without a menu the picker lists only
   the basic modes the receiver takes as a direct set; the receiver ignores the other modes as a
   set or lands on another mode. The menu is read shortly after connecting.
-- Dirac slot with the active slot's filter. A change from one slot to another goes via Off,
-  because the receiver switches Dirac off after a direct change; it is one entry in the history.
-  The slot follows the source and quick select, so it can change without a click. When the
-  receiver does not take a slot while the zone is on, the app asks whether the speaker
-  configuration matches the calibration: with the subwoofer mode set to Directional no slot
-  could be activated on a receiver calibrated in Standard mode.
+- Dirac slot with the active slot's filter. The slot follows the source and quick select, so it
+  can change without a click. The receiver does not take every slot change: it may switch Dirac
+  off again at once, from another slot and also from Off. With the zone on, the app then says so
+  and suggests trying again after a few seconds; if it never works, check the speaker
+  configuration: with the subwoofer mode set to Directional no slot could be activated on a
+  receiver calibrated in Standard mode.
 - Tone control, bass, treble, subwoofer levels and mode, LFE (0 to −10 dB), and the channel
   levels the receiver has reported (steps of 0.5 dB within −12 to +12 dB).
 - Shown only: Dynamic EQ, Dynamic Volume, MultEQ, Reference level offset, Cinema EQ, Dynamic
