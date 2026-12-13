@@ -353,8 +353,8 @@ keeps the last 500 entries and is gone when you close the app.
   for each value, what it is now and what it was after the change. **Undo anyway** sets them back, **Cancel** changes
   nothing.
 - If all values are already back, nothing is sent and the entry is marked as undone.
-- If another control changes a value while an undo of several values is under way, the app
-  stops before setting that value and asks again.
+- If another control changes a value while an undo is under way or while its question is
+  open, the app stops before setting that value and asks again.
 - For a source or speaker value, the app first reads it from the receiver, then asks if it
   differs. If the receiver does not answer, the question shows the value as unknown. While it
   reads, the entry says "Reading…".
