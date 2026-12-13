@@ -354,7 +354,7 @@ the TV in view. It belongs to the receiver tab you are looking at and follows a 
 - **Not available:** while the receiver is not connected or the main zone is off, the keys are
   greyed, key presses send nothing and the window stays open.
 - **Held key:** a key held down is sent once, then again only after that press has been sent;
-  presses are not queued.
+  further presses of that key in the meantime are dropped, so the cursor stops when you let go.
 - **Setup shows its state:** the Setup key is filled in the accent colour while the app knows the
   menu is open. The app reads this state when it connects, when the main zone switches on and
   after each Setup press. A menu closed by the physical remote may be noticed only by those
