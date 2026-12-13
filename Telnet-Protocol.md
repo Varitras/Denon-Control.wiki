@@ -102,7 +102,7 @@ were tried, the note says so:
 | Sound mode | `MS<mode>` | basic modes only (see [Sound mode menu](#sound-mode-menu)); echo after ~1.1 s, none for the mode already active |
 | Tone | `PSTONE CTRL ON/OFF`, `PSBAS <nn>`, `PSTRE <nn>` | −6 to +6 dB (`44`–`56`) |
 | Subwoofer | `PSSWL <nn>`, `PSSWL2`–`PSSWL4`, `PSSWR ON/OFF` | half steps (`505`) work |
-| Dirac slot | `PSDIRAC <n>`, `PSDIRAC OFF` | not in the sheet, works |
+| Dirac slot | `PSDIRAC <n>`, `PSDIRAC OFF` | not in the sheet, works. From Off a slot is taken (echo after ~70 ms). A slot set while another slot is active is echoed, then `PSDIRAC OFF` follows after ~0.2 s and Dirac stays off, so a slot change goes via `PSDIRAC OFF`. The active slot follows the source or quick select (`SITV` was followed by `PSDIRAC 2`, `SIMPLAY` and `MSQUICK3` by `PSDIRAC OFF`). With the subwoofer mode set to directional (`SSSPCSWM DRC`) no slot could be activated (seen by the owner in the app; the filters were calibrated in standard mode) |
 | Quick select recall | `MSQUICK<n>`, `Z2QUICK<n>` | 1–5 in the sheet; the device info gives `MaxQuickSelect` 4 on the X3800H and X3600H |
 | Sleep timer | `SLP<nnn>`/`SLPOFF`, `Z2SLP<nnn>`/`Z2SLPOFF` | 1–120 min |
 | LFE | `PSLFE <nn>` | `00`–`10` = 0 to −10 dB |
