@@ -23,7 +23,8 @@ Home · Listen · Sound · Signal and picture · Zone 2 (receivers with a second
 Home holds the main zone and the active speakers until you change it (see
 [[Home|Desktop-App#home]]). The window opens on Home, or on the tab chosen under **Settings** →
 **Open at start**; if the receiver lacks that tab, the first tab opens. It opens at the size and
-place where you closed it (maximized if it was), fitted into the free screen area.
+place where you closed it (maximized if it was), fitted into the free screen area. On Windows that
+is the main screen's: a window closed on another screen opens on the main screen.
 
 Values that cannot be changed appear as rows with the value only, without a control. Controls that do not
 apply right now are left out: bass and treble while tone control is off, the Audyssey values
@@ -310,7 +311,8 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
   remembered.
 - **Labels**: **Symbols and text** (at first) or **Text only**, which shows no symbols.
 - **Two columns when there is room** (on at first) spreads one-column tabs over two columns.
-- **Default** resets the appearance, colours included. The spacing is compact for everyone.
+- **Default** resets this tab, colours included; **Show the volume** and **Show unavailable
+  settings greyed out** under **General** stay. The spacing is compact for everyone.
 
 **Colours**
 - At the top a colour wheel (hue around the circle, paler towards the centre) with a
@@ -340,7 +342,7 @@ instead of symbols in a small window), the device menu lists them instead.
 | Speaker setup… (header) | Configuration (in the receiver menu's words, e.g. Front Yes, Subwoofer 2 speakers; the subwoofer layout only in Directional mode; unknown tokens as received); level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; a change made while a speaker preset switch is on its way is not sent; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a value whose list the receiver did not answer in the last read is greyed "not read" and cannot be changed until a read answers it; a receiver that answers no setup query gets a plain hint |
 | Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile, also while Apply is still sending, is not sent and marked, one it did not take is marked "Not taken". Changing a connector can make the receiver change that source's input mode by itself; Apply sends the connector first and then the input mode you chose, unless the receiver already set that one; the history lists both either way. If you change only the connector, the history also lists the input mode the receiver set by itself right after, so an undo restores both. **Apply** is off while the receiver is not connected; your changes stay, and after a reconnect only those whose value the receiver changed meanwhile are dropped and marked. A value the receiver did not answer in the last read is greyed "not read" and cannot be changed; a change you made to it before stays, is marked "Cannot be checked" and is sent only once a read answers it; while all your changes wait like this, **Apply** is off. **Read again** reads the receiver once more without closing the window, so such a change does not have to wait for a reconnect: your changes stay, those whose value the receiver changed meanwhile are dropped and marked, the others can be sent once the new read answers their value; if it does not, they stay marked "Cannot be checked". It is off while Apply sends, while a question is open and while the receiver is not connected. A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset" (or "Reset cannot be checked" where the web interface does not tell the receiver's own name), while a connector reset cannot be checked |
 | History (header) | Changes of this session, with an undo where the value before is known; see [History](#history) |
-| Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms) |
+| Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms); confirming the unchanged name only closes the dialog |
 | Remove (menu) | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
 | Switch whole receiver off (menu) | System standby after a confirmation |
 
@@ -380,7 +382,9 @@ the TV in view. It belongs to the receiver tab you are looking at and follows a 
 
 The **History** button in the header opens a list of the changes the receiver confirmed in this
 session, for the receiver you are looking at. Each receiver has its own list. It starts empty,
-keeps the last 500 entries and is gone when you close the app.
+keeps the last 500 entries and is gone when you close the app. Changes from the device menu
+(search, rename, remove) keep the lists of the receivers that stay; one whose `mac` in
+`config.toml` changed counts as another receiver and starts with an empty list.
 
 - Newest first, with the time, what changed and the value before and after. A change the
   receiver refused or did not confirm is not listed. The one exception is the factory reset of

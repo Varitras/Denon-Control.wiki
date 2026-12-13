@@ -24,7 +24,8 @@ on Windows both end in `.exe`. Copy them into a folder of your choice; each keep
 | `config.toml` | setup screen, device menu, or by hand | the receivers: `name`, `host`, optional `mac` and `web_control_url` |
 | `config.toml.<seconds>.bak` | every change the app makes | the previous `config.toml`; never overwritten or deleted |
 | `denon-desktop.log`, `denon.log` | the programs | log; at program start a file above 1 MB is rolled to `*.log.1`, during a run it grows |
-| `denon-desktop.state.toml` | desktop app | the language, whether names from the receiver are shown, the last tab and the tab to open at start, the appearance, and what you hid, added to Home or reordered (per receiver model) |
+| `denon-desktop.state.toml` | desktop app | the language, whether names from the receiver are shown, the last tab and the tab to open at start, the appearance, and what you hid, added to Home or reordered (per receiver model); see below |
+| `denon-desktop.state.toml.<seconds>.bak` | desktop app | a `denon-desktop.state.toml` that could not be read at all, moved aside before the app wrote a new one |
 
 ## First start of the desktop app
 
@@ -43,6 +44,11 @@ on Windows both end in `.exe`. Copy them into a folder of your choice; each keep
 The setup and message screens have a **DE | EN** switch; in the dashboard the language is
 chosen under **Settings**. The choice is stored in `denon-desktop.state.toml`. The first start
 follows the display language of Windows or Linux.
+
+The app writes into `denon-desktop.state.toml` only what you changed, so two open app windows
+keep each other's choices. A value it cannot read, for example one written by a newer version,
+counts as its default and stays in the file until you change that choice; the other choices are
+kept.
 
 ## Configuration file
 
@@ -66,14 +72,16 @@ host = "192.0.2.11"
   along with the host.
 - When the app edits the file (search, rename, remove) it keeps comments and order, writes a
   timestamped backup first, validates the result, and refuses the change if the file changed
-  since the dialog opened.
+  meanwhile: since the search opened, or, for rename and remove, since the receivers shown were
+  started from it.
 
 ## When the settings cannot be read
 
 An unreadable or invalid `config.toml`, or a configured receiver whose connection cannot even be
 started, shows a plain message; the reason goes to the log. A receiver that is only unreachable
 shows in its tab as connecting or waiting, and the app keeps trying. **Set up again** moves the
-old file aside as a backup and opens the setup screen.
+old file aside as a backup and opens the setup screen. If the file was changed while the message
+was shown, for example repaired, the app starts with it as at a normal start instead.
 
 ## Receiver settings needed
 
