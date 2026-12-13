@@ -273,13 +273,13 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
 | `CEN` | `NO` | Center speaker absent | Receiver menu photo |
 | `SUA` | `YES` | Surround speakers present | Receiver menu photo |
 | `SBK` | `NO` | Surround back speakers absent (first line) | Receiver menu photo |
-| `SBK` | `2SP` | Number of surround back speakers (second line; sent only after the presence line) | Receiver menu photo, recordings |
+| `SBK` | `2SP` | Assumed: number of surround back speakers, used when surround back is on (the menu showed "No"); second line, sent only after the presence line | Recordings |
 | `SWF` | `2SP` | Subwoofer: 2 speakers | Receiver menu photo |
 | `SWF` | `NON` | No subwoofer (reading) | Recordings |
 | `SWM` | `STD` | Subwoofer mode: Standard | Receiver menu photo |
 | `SWM` | `DRC` | Subwoofer mode: Directional | Receiver menu, read 2026-12-13 |
-| `SWL` | `2LR` | Subwoofer layout: left/right (menu shows it only in Directional mode) | Receiver menu |
-| `SWL` | `2FR` | Subwoofer layout: front/back | Receiver menu, read 2026-12-13 |
+| `SWL` | `2LR` | Subwoofer layout: left/right (menu shows it only in Directional mode) | Owner's description of the menu (Left/Right under "Directional"), recordings |
+| `SWL` | `2FR` | Subwoofer layout: front/back | Receiver menu and the read of 2026-12-13 |
 
 The menu photos show the receiver menu pages "Speakers / Speaker layout" and "Speakers / Crossover frequency" of speaker preset 1
 (2026-12-13). The crossover names `FRO` and `SUA` are Front and Surround there (80 Hz each).
