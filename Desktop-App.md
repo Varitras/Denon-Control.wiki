@@ -190,7 +190,9 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 - **Library…** in the Now playing card works also while another source plays. Its tabs are
   Favourites, History (Stations, Tracks), Playlists and Sources; a list is read when it is shown
   and on **Refresh**. Clicking an entry plays it; while the main zone plays another source, the
-  app first asks "Switch to NET and play?". A favourite is removed after a confirmation. **Save
+  app first asks "Switch to NET and play?". If the favourites changed elsewhere since the list
+  was read, the app plays nothing, says so and reads the list again. A favourite is removed after
+  a confirmation. **Save
   as favourite** appears while a station plays on NET. When the receiver is not signed in to
   HEOS, the dialog says "Sign in in the HEOS app."
 - The **Sources** tab lists the HEOS music sources (TuneIn, Local Music, the streaming
