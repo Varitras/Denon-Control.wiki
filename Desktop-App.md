@@ -6,7 +6,7 @@ tab switch is instant. A control always shows the receiver's reported value, nev
 clicked one: a change is "pending" until the receiver confirms it, and a refused or unconfirmed
 change returns to the real value with a short message.
 
-The header holds the receiver tabs, the setup buttons (**Inputs**, **Speaker setup**, **Dirac
+The header holds the receiver tabs, the **Remote** button, the setup buttons (**Inputs**, **Speaker setup**, **Dirac
 details**, **Device info**), the **Device menu**, **Customise**, **Settings** and **Allow loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
 tabs have a symbol before their name. The setup buttons, **Device menu**, **Customise** and
 **Settings** show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
@@ -324,6 +324,7 @@ instead of symbols in a small window), the device menu lists them instead.
 | Entry | Effect |
 |---|---|
 | Search for receivers… (menu) | Search the network while the dashboard keeps running; add new receivers, update moved ones. The search only reads from the receivers, and the tab you were looking at stays selected |
+| Remote (header) | A small window with the keys of the receiver's on-screen menu and the main zone's volume; see [Remote](#remote). Stays in the header; with words only in a very small window it shows its symbol |
 | Device info… (header) | Model, MAC address, serial number, firmware versions, volume limit, volume display |
 | Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened) |
 | Speaker setup… (header) | Configuration; level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a value whose list the receiver did not answer in the last read is greyed "not read" and cannot be changed until a read answers it; a receiver that answers no setup query gets a plain hint |
@@ -332,6 +333,38 @@ instead of symbols in a small window), the device menu lists them instead.
 | Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms) |
 | Remove (menu) | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
 | Switch whole receiver off (menu) | System standby after a confirmation |
+
+## Remote
+
+The **Remote** button in the header opens a small window with the keys of the receiver's remote
+control for its on-screen menu (the menu the receiver draws on the TV). It is meant to be used with
+the TV in view. It belongs to the receiver tab you are looking at and follows a tab switch.
+
+| Key | What it sends |
+|---|---|
+| Setup | Opens the receiver's setup menu, or closes it when the app knows it is open |
+| Channel level, Info | The remote's channel level and info keys |
+| Up, Down, Left, Right, Enter, Back, Option | The cursor keys, Enter, Back and Option of the remote |
+| Volume down, Volume up, Mute | The main zone's volume steps and mute, as on the dashboard |
+
+- **Keyboard:** click into the window and it also takes the arrow keys, Enter and Backspace (Back);
+  a frame and "Keyboard active" show it. A click anywhere else gives the keyboard back. While you
+  type in a field or a question or another window is open, the keys go there and nothing is sent
+  to the receiver.
+- **Not available:** while the receiver is not connected or the main zone is off, the keys are
+  greyed, key presses send nothing and the window stays open.
+- **Held key:** a key held down is sent once, then again only after that press has been sent;
+  presses are not queued.
+- **Setup shows its state:** the Setup key is filled in the accent colour while the app knows the
+  menu is open. The app reads this state when it connects, when the main zone switches on and
+  after each Setup press. A menu closed by the physical remote is noticed only by those reads
+  (see [Limits and untested](Limits-and-Untested.md)).
+- **Channel level:** the receiver's channel level overlay then shows on the TV. The arrows then
+  change the levels on the receiver (seen on the TV); the app lists nothing of it in the history
+  and has not tested whether the receiver reports those levels back.
+- **History:** menu keys are not listed; volume and mute are, as on the dashboard.
+- **Not kept:** the window is closed again when you restart the app.
+- The app sends a menu key only when you press it; it never sends keys on its own.
 
 ## History
 

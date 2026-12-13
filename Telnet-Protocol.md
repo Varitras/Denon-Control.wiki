@@ -56,6 +56,7 @@ RS-232C.
 | Sound detail, zone 2 setting and device detail sets (`PSDEH`, `Z2CS`, `VSAUDIO` …) | 28–102 ms |
 | `BTTX ON`/`OFF` | 338–388 ms |
 | `SPPR <n>` | **0.97–1.94 s** |
+| `MNMEN ON`/`OFF` | 0.17–0.21 s; 1.68 s once during a burst of state lines |
 
 A client that waits one second for confirmations misses the zone 2, sound mode and speaker preset
 echoes, a slow main zone source switch and a main zone quick select. Denon Control waits 3 s for
@@ -68,6 +69,7 @@ all others.
 |---|---|
 | `PW?`, `ZM?`, `Z2?` | system power; main zone power; zone 2 power, source and volume |
 | `MV?` | volume plus `MVMAX` (the volume limit) |
+| `MNMEN?` | `MNMEN ON` or `MNMEN OFF`: whether the setup menu is open on the TV (X3800H) |
 | `MS?` | sound mode, followed by tone and signal lines |
 | `SSINFAISFSV ?`, `SSINFAISFOR ?`, `SSINFSIGRES ?` | sample rate (`441` for 44.1 kHz, `48K`, `96K`, `192`; `NON` without a signal), channel layout (`3/2/.1`), input/output resolution |
 | `SSINFFRM ?` | firmware versions per part, ending `SSINFFRM END` |
@@ -203,6 +205,32 @@ line in the sheet's format, for example `PSDEH OFF`, `PSDELAY 000`, `PSIMAXHPF 0
 
 The `SD` lines are the input mode of the current source: `SDAUTO` came after a switch to NET,
 `SDEARC` after a switch to TV. ARC and eARC are values of it, not a separate state.
+
+## On-screen menu
+
+The keys of the remote for the menu the receiver draws on the TV (X3800H, three runs with the
+owner watching the TV).
+
+| Key | Line | Answer |
+|---|---|---|
+| Setup menu open / close | `MNMEN ON` / `MNMEN OFF` | echo of the same line, only when the state changes |
+| Cursor | `MNCUP`, `MNCDN`, `MNCLT`, `MNCRT` | none |
+| Enter | `MNENT` | none |
+| Back | `MNRTN` | none; on the top level `MNMEN OFF` |
+| Option, Info | `MNOPT`, `MNINF` | none |
+| Channel level | `MNCHL` | none |
+| Read the state | `MNMEN?` | `MNMEN ON` or `MNMEN OFF` |
+
+- The keys other than `MNMEN` are command-only: the receiver answers no line, so the app cannot
+  confirm them and counts a key as done once it is written.
+- `MNMEN ON` or `OFF` is echoed after 0.17–0.21 s, once after 1.68 s while the receiver sent a
+  burst of state lines. No echo came when the menu already was in the asked state.
+- Back (`MNRTN`) and Left (`MNCLT`) on the top level of the menu close it and are answered
+  with `MNMEN OFF`.
+- On the TV the menu opened and the cursor moved. Info, Option and the channel level overlay
+  showed. Enter and Left/Right inside the menu were not watched.
+- Denon Control sends `MNMEN` even when it believes the menu already is in the asked state, then
+  reads `MNMEN?`; it waits 3 s for the echo.
 
 ## Channel levels
 

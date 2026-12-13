@@ -46,6 +46,10 @@ Also not taken, with no echo and the value unchanged:
 ## Not tested on hardware
 
 - Models other than the AVC-X3800H and the read-only AVR-X3600H.
+- The on-screen menu keys (`MN…`) only on the AVC-X3800H, and not with the main zone in standby.
+  Whether a menu timeout or standby sends `MNMEN OFF` is not known. Enter and Left/Right inside
+  the menu were not watched on the TV. Whether the arrows of the channel level overlay change
+  levels is seen on the TV, but whether the receiver reports those levels as lines is not tested.
 - Any write on a receiver with a calibrated, active Audyssey.
 - Cinema EQ, loudness management and dynamic compression with Dolby or DTS multichannel input.
 - Standby with Network Control "Off in standby" (expected: network down).
