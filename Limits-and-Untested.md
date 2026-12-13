@@ -46,7 +46,6 @@ Also not taken, with no echo and the value unchanged:
 ## Not tested on hardware
 
 - Models other than the AVC-X3800H and the read-only AVR-X3600H.
-- The Linux version together with a receiver.
 - Any write on a receiver with a calibrated, active Audyssey.
 - Cinema EQ, loudness management and dynamic compression with Dolby or DTS multichannel input.
 - Standby with Network Control "Off in standby" (expected: network down).
