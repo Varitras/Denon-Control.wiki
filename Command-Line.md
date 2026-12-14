@@ -59,8 +59,8 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
   5 seconds while HEOS plays.
 - `discover` searches the local network and prints a `config.toml` snippet; `discover <host>`
   finds further receivers through HEOS, starting from that known receiver.
-- Exit codes: 0 success, 1 refused or unconfirmed, 2 usage or configuration, 3 unreachable within
-  10 seconds.
+- Exit codes: 0 success, 1 refused (also a value out of range) or unconfirmed, 2 usage or
+  configuration (also a malformed value), 3 unreachable within 10 seconds.
 - These can only be changed in the desktop app so far: LFE, channel levels, display brightness,
   auto standby, zone 2 source, quick select and settings, the sound details, HDMI output and
   HDMI audio output, upscaler, Bluetooth transmitter, speaker preset, the speaker setup, and

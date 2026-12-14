@@ -60,7 +60,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   set or lands on another mode. The menu is read shortly after connecting.
 - Dirac slot with the active slot's filter. The slot follows the source and quick select, so it
   can change without a click. The receiver does not take every slot change: it may switch Dirac
-  off again at once, from another slot and also from Off. With the zone on, the app then says so
+  off again at once, from another slot and also from Off. The app counts a slot as taken only
+  when Dirac stays on for a second after the receiver confirmed it. With the zone on, the app then says so
   and suggests trying again after a few seconds; if it never works, check the speaker
   configuration: with the subwoofer mode set to Directional no slot could be activated on a
   receiver calibrated in Standard mode.
@@ -193,7 +194,8 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   and on **Refresh**. Clicking an entry plays it; while the main zone plays another source, the
   app first asks "Switch to NET and play?". If a favourite's place in the list no longer holds
   the same favourite (it was changed elsewhere), the app plays nothing, says so and reads the
-  list again. A favourite is removed after a confirmation.
+  list again. A favourite is removed after a confirmation. While the receiver is not connected,
+  the tabs, lists and **Refresh** are greyed and the window says why.
   **Save as favourite** appears while a station plays on NET. When the receiver is not signed in to
   HEOS, the dialog says "Sign in in the HEOS app."
 - The **Sources** tab lists the HEOS music sources (TuneIn, Local Music, the streaming
@@ -339,8 +341,8 @@ instead of symbols in a small window), the device menu lists them instead.
 | Remote (header) | A small window with the keys of the receiver's on-screen menu and the main zone's volume; see [Remote](#remote). Stays in the header; with words only in a very small window it shows its symbol |
 | Device info… (header) | Model, MAC address, serial number, firmware versions, volume limit, volume display |
 | Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened) |
-| Speaker setup… (header) | Configuration (in the receiver menu's words, e.g. Front Yes, Subwoofer 2 speakers; the subwoofer layout only in Directional mode; unknown tokens as received); level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; a change made while a speaker preset switch is on its way is not sent; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a value whose list the receiver did not answer in the last read is greyed "not read" and cannot be changed until a read answers it; a receiver that answers no setup query gets a plain hint |
-| Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile, also while Apply is still sending, is not sent and marked, one it did not take is marked "Not taken". Changing a connector can make the receiver change that source's input mode by itself; Apply sends the connector first and then the input mode you chose, unless the receiver already set that one; the history lists both either way. If you change only the connector, the history also lists the input mode the receiver set by itself right after, so an undo restores both. **Apply** is off while the receiver is not connected; your changes stay, and after a reconnect only those whose value the receiver changed meanwhile are dropped and marked. A value the receiver did not answer in the last read is greyed "not read" and cannot be changed; a change you made to it before stays, is marked "Cannot be checked" and is sent only once a read answers it; while all your changes wait like this, **Apply** is off. **Read again** reads the receiver once more without closing the window, so such a change does not have to wait for a reconnect: your changes stay, those whose value the receiver changed meanwhile are dropped and marked, the others can be sent once the new read answers their value; if it does not, they stay marked "Cannot be checked". It is off while Apply sends, while a question is open and while the receiver is not connected. A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset" (or "Reset cannot be checked" where the web interface does not tell the receiver's own name), while a connector reset cannot be checked |
+| Speaker setup… (header) | Configuration (in the receiver menu's words, e.g. Front Yes, Subwoofer 2 speakers; the subwoofer layout only in Directional mode; unknown tokens as received); level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; while a speaker preset switch is on its way or the receiver is not connected the controls are greyed and the window says why; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a value whose list the receiver did not answer in the last read is greyed "not read" and cannot be changed until a read answers it; a receiver that answers no setup query gets a plain hint |
+| Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analog connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile, also while Apply is still sending, is not sent and marked, one it did not take is marked "Not taken". Changing a connector can make the receiver change that source's input mode by itself; Apply sends the connector first and then the input mode you chose, unless the receiver already set that one; the history lists both either way. If you change only the connector, the history also lists the input mode the receiver set by itself right after, so an undo restores both. **Apply** is off while the receiver is not connected; your changes stay, and after a reconnect only those whose value the receiver changed meanwhile are dropped and marked. If the connection drops while Apply sends, the rest is not sent and stays for the next Apply; a connector change the receiver's web interface can no longer check after a reconnect stays too, marked "Cannot be checked". A value the receiver did not answer in the last read is greyed "not read" and cannot be changed; a change you made to it before stays, is marked "Cannot be checked" and is sent only once a read answers it; while all your changes wait like this, **Apply** is off. **Read again** reads the receiver once more without closing the window, so such a change does not have to wait for a reconnect: your changes stay, those whose value the receiver changed meanwhile are dropped and marked, the others can be sent once the new read answers their value; if it does not, they stay marked "Cannot be checked". It is off while Apply sends, while a question is open and while the receiver is not connected. A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset" (or "Reset cannot be checked" where the web interface does not tell the receiver's own name), while a connector reset cannot be checked |
 | History (header) | Changes of this session, with an undo where the value before is known; see [History](#history) |
 | Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms); confirming the unchanged name only closes the dialog |
 | Remove (menu) | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
@@ -418,6 +420,13 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   receiver first. A distance is not taken back either once the receiver uses another distance
   unit; the app finds that out when it reads the values for the undo, and the entry then shows
   the same reason until you undo again or close the History window.
+- A Dirac slot is not taken back while another source is selected, because each source keeps its
+  own slot; the entry says "Another source is selected now".
+- Zone 2's source is not taken back while zone 2 is off or its state is unknown, because the
+  receiver would switch zone 2 on; the entry says "Zone 2 is off".
+- An undo that would switch the receiver to standby asks first, like the power button.
+- Taking back the removal of a connector also puts back the input mode you had set, which the
+  receiver resets to AUTO when the connector returns.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further
   back with each press. It does nothing while you type, while a question or a dialog is open, or
   while the Inputs or speaker setup window is open.
@@ -441,5 +450,6 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   there is no safe query for them. See [[Telnet-Protocol]].
 - Zone 2 commands are confirmed after about two seconds, sound modes after about one, a main
   zone source switch after up to 1.2 seconds, a main zone quick select after about two seconds
-  and a speaker preset switch after up to two; the app waits for them.
+  and a speaker preset switch after up to two; the app waits for them. A source you choose while
+  a quick select is under way is sent once the quick select has settled.
 - Closing the window can take up to 5 seconds while a receiver does not answer.
