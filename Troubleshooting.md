@@ -64,5 +64,5 @@ aside as a backup and opens the setup screen.
 ## Where to look
 
 - `denon-desktop.log` / `denon.log` next to the program.
-- `denon watch` streams every change the receiver reports; `denon read snapshot --json` shows the
-  complete state.
+- `denon watch` streams every change the receiver reports; `denon read snapshot --json` shows a
+  summary of the state.

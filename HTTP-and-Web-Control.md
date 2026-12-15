@@ -56,9 +56,11 @@ Denon Control tries `http://<receiver>:11080` first, then `https://<receiver>:10
   types on the X3800H.
 - Answers are XML with raw codes (volume `550` = 55.0, `Mute 2` = off); the meaning of the codes is
   in the web app's own JavaScript.
-- The only source for most setup values: speaker distances, levels and crossovers, amp assign,
-  input assignment, HDMI setup and diagnostics, trigger outputs, HDCP, 4K/8K format per input,
-  network information.
+- Setup values, among them amp assign, HDMI setup and diagnostics, trigger outputs and network
+  information. Speaker distances, levels and crossovers, the input assignment, HDCP and the
+  4K/8K format per input are here too, but Telnet answers them as well (see
+  [[Telnet-Protocol]]). Denon Control sets them over Telnet and takes from these pages the unit
+  of the distances and which connectors a source can use.
 - Setters (`set_config`, `set_post_config`): tested only for a speaker distance and for the sound
   mode (see Sound mode below); the rest is untested. A distance is set with
   `GET /ajax/speakers/set_config?type=4&data=` + URI-encoded

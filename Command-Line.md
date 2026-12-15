@@ -12,7 +12,7 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
 |---|---|
 | Zones | `power`, `system-power`, `volume`, `mute`, `source`, `sleep`, `quick` |
 | Sound | `sound-mode`, `tone`, `bass`, `treble`, `subwoofer`, `subwoofer-mode`, `dirac` |
-| HEOS | `play`, `pause`, `stop`, `next`, `previous`, `repeat`, `shuffle`, `play favourite`, `play history`, `play playlist`, `favourite add`, `favourite remove`, `search`, `play search` |
+| HEOS | `play`, `pause`, `stop`, `next`, `previous`, `repeat`, `shuffle`, `play favourite`, `play history`, `play playlist`, `favourite add`, `favourite remove`, `search`, `play search`, `queue`, `queue play`, `queue remove`, `queue move`, `queue clear`, `queue save` |
 | Overview | `status`, `watch` |
 | Reads | `read setup`, `read dirac-slots`, `read app-command`, `read now-playing`, `read speaker-map`, `read speaker-setup`, `read snapshot`, `read favourites`, `read history`, `read playlists` |
 | Devices | `devices`, `discover` |
@@ -26,7 +26,8 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
   display of 40 is `volume -40`.
 - Above 0 dB needs `--loud`, for absolute values and for steps.
 - A value the receiver already has is not sent again (`already set`).
-- `read snapshot` shows the complete state: identity (MAC, firmware, serial number when known),
+- `read snapshot` shows a summary of the state, not every value (speaker distances, levels and
+  crossovers come from `read speaker-setup`, the queue from `queue`): identity (MAC, firmware, serial number when known),
   audio and device settings including the receiver's sound mode menu and the sound details with
   their availability (`available`, `not_adjustable`, `not_available`, or unknown), the device
   details and services (AirPlay, Spotify Connect, locks), zone and quick select names with each

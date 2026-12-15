@@ -75,7 +75,7 @@ nothing: a key counts as done once it is written.
 | `SSINFAISFSV ?`, `SSINFAISFOR ?`, `SSINFSIGRES ?` | sample rate (`441` for 44.1 kHz, `48K`, `96K`, `192`; `NON` without a signal), channel layout (`3/2/.1`), input/output resolution |
 | `SSINFFRM ?` | firmware versions per part, ending `SSINFFRM END` |
 | `SSFUN ?`, `SSSOD ?` | source names (user renames) and source usage (`USE`/`DEL`) |
-| `SSHDM ?`, `SSDIN ?`, `SSANA ?` | per source the HDMI (`HD1`…), digital (`CO1`, `OP2`…) and analog (`AN1`…) connector, `OFF` for none |
+| `SSHDM ?`, `SSDIN ?`, `SSANA ?` | per source the HDMI (`HD1`…), digital (`CO1`, `OP2`…) and analogue (`AN1`…) connector, `OFF` for none |
 | `SSIPM ?`, `SSSLV ?` | per source the input mode (`AUTO`, `HDMI`, `EARC`…) and the level (`50` = 0 dB, one step per dB) |
 | `PSDIRAC ?`, `OPDLS ?` | active Dirac slot; Dirac slot list |
 | `PSLFE ?`, `PSDRC ?`, `ECO?`, `DIM ?`, `STBY?`, `Z2QUICK ?` | LFE, dynamic compression, ECO, dimmer, auto standby, zone 2 quick select |

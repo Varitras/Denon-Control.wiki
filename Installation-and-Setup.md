@@ -63,7 +63,8 @@ name = "Bedroom"
 host = "192.0.2.11"
 ```
 
-- Names are matched case-insensitively and must be unique; `all` is reserved.
+- Names must be unique; capital and small letters count as the same for A to Z only (`Küche` and
+  `KÜCHE` are two names); `all` is reserved.
 - `mac` lets the search recognise a receiver that got a new address and update its entry instead
   of adding it again.
 - `web_control_url` (optional, for example `https://192.0.2.10:10443`) overrides the Web Control
