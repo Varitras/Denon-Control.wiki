@@ -133,8 +133,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 
 The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
-- Power, volume (slider and steps; main zone 0.5 dB, zone 2 1 dB; the value in large type), mute,
-  source, quick select (as many framed buttons as the receiver names slots: 4 on the X3800H),
+- Power, volume (slider and steps; main zone 0.5 dB, zone 2 1 dB; the value in large type), mute
+  (the speaker button beside "+"; while the zone is muted it is filled and the volume is grey, but
+  can still be changed), source, quick select (as many framed buttons as the receiver names slots: 4 on the X3800H),
   sleep timer, each row with a symbol before its label.
 - The other cards have symbols too: sound mode, Dirac, filters, bass and treble, LFE, subwoofer,
   the Audyssey values, the surround, IMAX and Auro-Matic settings, display brightness, standby,
@@ -222,6 +223,8 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   remembers that one. While you customise, the tab you are editing stays on screen until
   **Done**, and a tab you pick meanwhile is remembered then. Switching to another receiver ends
   Customise mode.
+- Mute is a part of its own here: hide it and the button beside the volume goes too. Where mute
+  is shown without the volume in the same section, it stays a switch.
 - What you hide applies to every receiver of the same model (two receivers of one model look
   alike) and is saved in `denon-desktop.state.toml`. **Customise** is available once the receiver
   has reported its model, also while it reconnects. The last visible part cannot be hidden.
@@ -253,7 +256,7 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 - The order applies to every receiver of the same model, and **Default** → **Reset** clears it
   together with the rest. A part the receiver adds later appears after its usual neighbour.
 
-### Two columns
+### Columns
 
 - Every tab has two columns, so two sections can sit side by side, for example the main zone and
   the signal on Home. On a narrow window the right column moves below the left one.
@@ -270,8 +273,14 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   they are spread over both columns in their order, also in Customise mode. A tab with a single
   large section shows its later parts (for example the speaker grids) as sections of their own on
   the right. A tab where you put
-  sections in the right column keeps your arrangement. **Settings** → **Appearance** → **Two
-  columns when there is room** switches this off.
+  sections in the right column keeps your arrangement. **Settings** → **Appearance** → **Two columns when there is room**
+  switches this off.
+- With **Settings** → **Appearance** → **Third column in wide windows** (off at first) a window
+  wide enough for three sections side by side (about 1420 points) shows the tab in three columns,
+  in the same reading order; a large section can show its later parts as sections of their own.
+  Nothing stored changes: Customise mode and narrower windows show two columns. A tab with too
+  little for three columns keeps two and stands at the left. While three columns are shown, the
+  right-click menu offers only moves that change the order you see.
 
 ### Adding parts to a tab
 
@@ -313,6 +322,8 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
   remembered.
 - **Labels**: **Symbols and text** (at first) or **Text only**, which shows no symbols.
 - **Two columns when there is room** (on at first) spreads one-column tabs over two columns.
+- **Third column in wide windows** (off at first; needs the choice above) shows tabs in three
+  columns where they fit.
 - **Default** resets this tab, colours included; **Show the volume** and **Show unavailable
   settings greyed out** under **General** stay. The spacing is compact for everyone.
 
