@@ -104,11 +104,20 @@ commands are silently ignored when Audyssey is not calibrated. Denon Control rea
 flag after every connect; when it is `2`, the app leaves the Audyssey values out and shows one
 note instead.
 
+### All setup values
+
+Web Control prints every setup value on eight pages, read with `get_config`: `audio` type 15, `video`
+15, `inputs` 7, `speakers` 21, `network` 14, `account` 10, `general` 24 and `advanced` 17 (X3800H).
+Each holds titled groups with labelled values in the receiver's menu language. Reading them changed
+nothing on the receiver, the speaker preset included. They contain network addresses, the serial
+number and the HEOS account name.
+
 ## Dirac Live REST (port 8090, Dirac models only)
 
 - `GET /api/list-slots`: every slot with name, filter type and per-channel gain (dB) and delay
   (ms); `/api/active-slot`, `/api/filtering`, `/api/limits/speaker`, `/api/speaker` (master
   gain); JSON, 2–20 ms.
+- `list-slots` answers `null` when the receiver holds no filters, and `active-slot` then -1.
 - Channels are identified only by number, never by name.
 - This API numbered the slots from 0 in the measurement, while Telnet `PSDIRAC` uses 1–3; how
   the two numberings map is **not verified**.

@@ -56,7 +56,8 @@ Measured on the X3800H with a queue of four USB titles:
 - A moved title ends at place `dqid`, upwards and downwards.
 - Playback goes on through a move or removal; clearing stops it.
 - Every change raises `player_queue_changed` 19–56 ms after the reply, sometimes twice.
-  Playing a title raised none. `move_queue_item` first answers "command under process".
+  Playing a title of the queue raised none; starting other music raised one 22 ms after the
+  reply. `move_queue_item` first answers "command under process".
 - Saving under a name that exists adds a second playlist of that name. A saved queue appears
   under Playlists; `browse/delete_playlist?sid=<playlists>&cid` removes it.
 - `player/get_queue` with a range that starts past the end answers success with no entries.

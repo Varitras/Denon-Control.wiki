@@ -29,6 +29,26 @@
 - A sound mode menu entry that is reached by stepping takes a few seconds; when the receiver's own
   step order does not lead to it, the app says so and shows the mode the receiver is in.
 
+## Dirac no longer works
+
+Signs: Dirac switches off again whenever you choose a slot, **Dirac details** says "The receiver
+holds no Dirac filter data", or the receiver's own menu says Dirac is not calibrated.
+
+On an AVC-X3800H the filters were lost when the speaker layout was changed (centre speaker on and off
+again) and the receiver was then cut from the mains, even though the layout was back as before.
+Cutting the power alone did no harm. Neither did standby, switching the source or the speaker preset,
+or changing the subwoofer mode or layout and setting it back.
+
+- Export the filters from Dirac Live to the receiver again. Keep your Dirac Live project on the
+  computer for this.
+- Denon Control shows the speaker layout but cannot change it.
+
+## The app asks for a restart
+
+"The configuration changed since the app was started – restart the app": `config.toml` was changed by
+hand or by another window while the app was running. The app does not overwrite it. Close the app and
+start it again, then make the change to the receiver list.
+
 ## Values are missing
 
 - Channel levels appear once the receiver reports them, for example after a level step.

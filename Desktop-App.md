@@ -7,7 +7,7 @@ clicked one: a change is "pending" until the receiver confirms it, and a refused
 change returns to the real value with a short message.
 
 The header holds the receiver tabs, the **Remote** button, the setup buttons (**Inputs**, **Speaker setup**, **Dirac
-details**, **Device info**, **History**), the **Device menu**, **Customise**, **Settings** and **Allow loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
+details**, **Device info**, **History**, **All settings…**), the **Device menu**, **Customise**, **Settings** and **Allow loud**. The chosen receiver tab and the chosen page tab are underlined in the accent colour; the page
 tabs have a symbol before their name. The setup buttons, **Device menu**, **Customise** and
 **Settings** show only a symbol (hover for the name) and a frame only under the pointer. **Allow loud** is a
 switch with a loudspeaker symbol and its name, in the warning colour while it is on. **Settings** → **Language** changes the language at once and is remembered; the first
@@ -59,12 +59,13 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   the basic modes the receiver takes as a direct set; the receiver ignores the other modes as a
   set or lands on another mode. The menu is read shortly after connecting.
 - Dirac slot with the active slot's filter. The slot follows the source and quick select, so it
-  can change without a click. The receiver does not take every slot change: it may switch Dirac
-  off again at once, from another slot and also from Off. The app counts a slot as taken only
-  when Dirac stays on for a second after the receiver confirmed it. With the zone on, the app then says so
-  and suggests trying again after a few seconds; if it never works, check the speaker
-  configuration: with the subwoofer mode set to Directional no slot could be activated on a
-  receiver calibrated in Standard mode.
+  can change without a click. While a switch of the source, of the speaker preset or a quick
+  select is on its way, the row is greyed, because the slot would go to the wrong source. The
+  receiver can refuse a slot and switch Dirac off again at once. The app counts a slot as taken
+  only when Dirac stays on for a second after the receiver confirmed it. With the zone on, the
+  app then says so and suggests trying again after a few seconds. If it never works, export the
+  filters from Dirac Live again (see
+  [[Dirac no longer works|Troubleshooting#dirac-no-longer-works]]).
 - Tone control, bass, treble, subwoofer levels and mode, LFE (0 to −10 dB), and the channel
   levels the receiver has reported (steps of 0.5 dB within −12 to +12 dB).
 - Shown only: Dynamic EQ, Dynamic Volume, MultEQ, Reference level offset, Cinema EQ, Dynamic
@@ -96,7 +97,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   the receiver…", so nothing moves when they fill. A model that has no such grids does not
   show them.
 - **TV and HDMI**, a card of its own:
-  - For each HDMI output with a TV: its HDR formats, features (eARC, ALLM, VRR …) and highest
+  - For each HDMI output with a TV, under "TV on HDMI 1 supports": what the TV can take, not
+    what is playing now. These are its HDR formats, features (eARC, ALLM, VRR …) and highest
     data rate, and a grid of the resolutions it accepts with their frame rates (a dot where
     the TV takes the rate). A value the program cannot sort into the grid is shown as text
     below it. Without any TV: "No TV connected".
@@ -127,7 +129,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   speaker preset asks first, because switching loads that preset's whole speaker setup,
   possibly without the Dirac filter.
 - Shown only: ECO mode, Bluetooth output, speaker selection, front speakers, AirPlay, Spotify
-  Connect, setup lock, menu lock (a service not read yet shows "–").
+  Connect, setup lock, menu lock (a service not read yet shows "–"). Speaker selection is left
+  out when the receiver has no height speakers set up, because it then has nothing to select.
 
 ### Zone cards
 
@@ -189,7 +192,9 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   its way the card waits, because the receiver numbers the titles anew after every change.
   If the receiver does not send the queue after a change, the card keeps the old titles, says
   they may be out of date and offers **Read again**; until then playing, moving and removing a
-  title is off. A queue that could not be read at all says so instead of looking empty.
+  title is off. The same note appears when the queue changed between your click and the
+  moment the app would send it, for example because other music was started: nothing is
+  sent then. A queue that could not be read at all says so instead of looking empty.
 - **Library…** in the Now playing card works also while another source plays. Its tabs are
   Favourites, History (Stations, Tracks), Playlists and Sources; a list is read when it is shown
   and on **Refresh**. Clicking an entry plays it; while the main zone plays another source, the
@@ -284,12 +289,16 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
 ### Adding parts to a tab
 
-- In Customise mode the panel **Add parts** beside the tab (below it on a narrow window) lists
-  every part of this receiver model, grouped as "tab › section", with a search field.
-- A click puts a copy on the tab shown; the part stays at its usual place too. On Home the panel
-  adds to Home.
-- Parts already on the tab are greyed out with "present"; parts that do not apply right now carry
-  "(not available right now)" and show up once the receiver offers them.
+- In Customise mode the list **Add parts** stands beside the cards when the window is wide
+  enough (from about 1060 points). In a narrower window press **+ Add** in the header (only **+**
+  when there is little room); the list then opens under the button and stays open until **Close**,
+  Escape or **Done**.
+- It lists the parts of the other tabs, by area, with a search field. A whole section reads for
+  example "Sound (whole card)". Beside the cards, a click on an area's name folds it.
+- A click puts a copy on the tab shown and the entry gets a tick; the part stays at its usual
+  place too. On Home the list adds to Home.
+- Parts that do not apply right now are faint. They can be added all the same and appear once
+  the receiver offers them.
 - A copy has no check box and no **Hide** (that would hide the original); right-click it and
   choose **Remove from tab**, which takes off the whole copied section with everything added into
   it; it is greyed out when the copy is the last thing left to show. Copies can be moved and put into the other column like any part.
@@ -302,59 +311,61 @@ the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
 
 **General**
 - **Language**: **Deutsch** or **English**; it changes at once.
+- **Open at start**: the tab the window opens with: **Last used** (the tab shown last), **Home**
+  (the default) or one of the other tabs.
+- **Show the volume**: **dB** (the default) or **0–98**, the receiver's own scale (0 dB is 80),
+  for the zone volumes and the maximum volume in **Device info**.
 - **Show names from the receiver** (on unless you switch it off): names given on the receiver
   title the zone cards and label the quick select buttons (see
   [[Zone cards|Desktop-App#zone-cards]]).
-- **Show the volume**: **in dB** (the default) or **0–98 as on the receiver** (0 dB is 80), for
-  the zone volumes and the maximum volume in **Device info**.
 - **Show unavailable settings greyed out** (off at first): settings that do not apply right now,
   for example zone 2's volume while zone 2 is off, bass and treble while tone control is off, or
   sound details the current mode does not offer, stay on their tab greyed out with their last
   value or "–". They can only be read, not changed, and their menu offers no **Hide**. A tab
   that only such settings would fill stays hidden. Customise mode works on what applies now.
-- **Open at start**: the tab the window opens with: **Last used** (the tab shown last), **Home**
-  (the default) or one of the other tabs.
 
 **Appearance** (for the whole app)
-- **As Windows**, on Linux **As the system** (follows the light or dark mode of Windows or the
-  Linux desktop), **Light** or **Dark**.
+- **Theme**: **As Windows**, on Linux **As the system** (follows the light or dark mode of Windows
+  or the Linux desktop), **Light** or **Dark**.
 - **Zoom** from 80 % to 150 % in steps of 10 %; Ctrl + Plus and Ctrl + Minus work too and are
   remembered.
 - **Labels**: **Symbols and text** (at first) or **Text only**, which shows no symbols.
 - **Two columns when there is room** (on at first) spreads one-column tabs over two columns.
 - **Third column in wide windows** (off at first; needs the choice above) shows tabs in three
   columns where they fit.
-- **Default** resets this tab, colours included; **Show the volume** and **Show unavailable
-  settings greyed out** under **General** stay. The spacing is compact for everyone.
 
 **Colours**
-- At the top a colour wheel (hue around the circle, paler towards the centre) with a
-  **Brightness** slider and **Hex code** (`#a3a0d8` or `a3a0d8`; an incomplete code gets a red
-  frame and changes nothing) edits the colour whose swatch was clicked last; at first the accent.
-- **Accent colour** for the chosen tabs' underline, switches, sliders, play/pause and selected
-  entries; the text on it turns black or
-  white, whichever reads better. **Default colour** brings the blue back.
-- **Status colours**: success, warning and error, the same in both themes.
+- Click a colour in the list; the colour wheel (hue around the circle, paler towards the centre),
+  the **Brightness** slider and the **Hex code** (`#a3a0d8` or `a3a0d8`; an incomplete code gets a
+  red frame and changes nothing) then edit it. At first that is the accent.
+- **Accent and status**: the accent colour for the chosen tabs' underline, switches, sliders,
+  play/pause and selected entries (the text on it turns black or white, whichever reads better),
+  and the colours for success, warning and error, the same in both themes.
 - **Base colours** of the light and the dark theme in a table: background, card, card border
   (also the lines inside a card), field, field border, hover, pressed, text, dimmed text and
   faint text.
-- **Default colours** brings every colour but the accent back.
+- **Reset this colour** brings the original of the colour being edited back.
+
+**Reset appearance and colours**, on both of these tabs, resets everything on them. The choices
+under **General** stay.
 
 ## Setup windows and device menu
 
 The setup windows open from buttons in the header, left of the device menu; **Dirac details**
 appears only on a receiver with Dirac. When they do not fit beside the receiver tabs (with words
-instead of symbols in a small window), the device menu lists them instead.
+instead of symbols in a small window), the device menu lists those that do not, **All
+settings…** first.
 
 | Entry | Effect |
 |---|---|
 | Search for receivers… (menu) | Search the network while the dashboard keeps running; add new receivers, update moved ones. The search only reads from the receivers, and the tab you were looking at stays selected |
 | Remote (header) | A small window with the keys of the receiver's on-screen menu and the main zone's volume; see [Remote](#remote). Stays in the header; with words only in a very small window it shows its symbol |
 | Device info… (header) | Model, MAC address, serial number, firmware versions, volume limit, volume display |
-| Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened) |
+| Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened). When the receiver holds no filter data, the window says so; see [[Dirac no longer works\|Troubleshooting#dirac-no-longer-works]] |
 | Speaker setup… (header) | Configuration (in the receiver menu's words, e.g. Front Yes, Subwoofer 2 speakers; the subwoofer layout only in Directional mode; unknown tokens as received); level (0.5 dB) and distance (in the receiver's unit) per present speaker; crossover per group (Full Band shown only); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; while a speaker preset switch is on its way or the receiver is not connected the controls are greyed and the window says why; distances shown only when the Web Control page cannot be read; read again after a reconnect or a speaker preset switch; a value whose list the receiver did not answer in the last read is greyed "not read" and cannot be changed until a read answers it; a receiver that answers no setup query gets a plain hint |
 | Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analogue connector, input mode, shown in the source list or hidden, level (−12 to +12 dB). Changes are collected and sent with **Apply**; a value the receiver changed meanwhile, also while Apply is still sending, is not sent and marked, one it did not take is marked "Not taken". Changing a connector can make the receiver change that source's input mode by itself; Apply sends the connector first and then the input mode you chose, unless the receiver already set that one; the history lists both either way. If you change only the connector, the history also lists the input mode the receiver set by itself right after, so an undo restores both. **Apply** is off while the receiver is not connected; your changes stay, and after a reconnect only those whose value the receiver changed meanwhile are dropped and marked. If the connection drops while Apply sends, the rest is not sent and stays for the next Apply; a connector change the receiver's web interface can no longer check after a reconnect stays too, marked "Cannot be checked". A value the receiver did not answer in the last read is greyed "not read" and cannot be changed; a change you made to it before stays, is marked "Cannot be checked" and is sent only once a read answers it; while all your changes wait like this, **Apply** is off. **Read again** reads the receiver once more without closing the window, so such a change does not have to wait for a reconnect: your changes stay, those whose value the receiver changed meanwhile are dropped and marked, the others can be sent once the new read answers their value; if it does not, they stay marked "Cannot be checked". It is off while Apply sends, while a question is open and while the receiver is not connected. A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset" (or "Reset cannot be checked" where the web interface does not tell the receiver's own name), while a connector reset cannot be checked |
 | History (header) | Changes of this session, with an undo where the value before is known; see [History](#history) |
+| All settings… (header) | Every setup value the receiver lists; see [All settings](#all-settings) |
 | Rename… (menu) | New name for the receiver: not empty, not used by another receiver, not `all` (Enter confirms); confirming the unchanged name only closes the dialog |
 | Remove (menu) | Remove the receiver from the list after a confirmation; removing the last one opens the setup screen |
 | Switch whole receiver off (menu) | System standby after a confirmation |
@@ -391,6 +402,24 @@ the TV in view. It belongs to the receiver tab you are looking at and follows a 
 - **Not kept:** the window is closed again when you restart the app.
 - The app sends a menu key only when you press it; it never sends keys on its own.
 
+## All settings
+
+**All settings…** shows every setup value the receiver lists, as its own web pages print them: audio,
+video, inputs, speakers, network, HEOS account, general and the menu for installers (CI). The window
+only shows; nothing can be changed in it.
+
+- The values are read when you open the window, which takes a few seconds, and again with **Read
+  again**. If an area cannot be read again, its earlier values stay and a note says so. Closing the
+  window ends a read still running.
+- Names and values come in the language of the receiver's own menu, whatever language the app has.
+- The search looks through names, values and headings of all areas and shows how many entries match
+  in each.
+- Settings the receiver keeps per source stand in one table. Two lists stand side by side only when
+  they have the same entries in the same order.
+- Some models do not offer these pages; the window then says that an area could not be read.
+- The window can show network addresses, the serial number and the name of your HEOS account. Look
+  before you share a screenshot.
+
 ## History
 
 The **History** button in the header opens a list of the changes the receiver confirmed in this
@@ -403,6 +432,10 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   receiver refused or did not confirm is not listed. The one exception is the factory reset of
   source names or connectors: it is listed as soon as it is requested ("Source name reset
   requested"), because the app cannot always check the result.
+- Choosing the value the receiver already has is no change and is not listed.
+- A change made while another command of the app is still changing the same value has no known
+  value before, for example a volume set while a quick select is on its way. It is listed, but
+  cannot be taken back.
 - Changes of the same control within 2 seconds are one entry, for example a volume drag. It
   shows the value from before the drag. A speaker setting changed on another speaker preset
   starts a new entry, and so does a distance changed with another distance unit.
@@ -444,11 +477,14 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   rename or remove dialog is open, or while the Inputs or speaker setup window is open.
   While one of those two windows is open, the Undo button of a source or speaker entry is off
   and says to close the window first.
-- An entry whose control still waits for the receiver (a volume you are dragging, an undo of
-  the same control, or a speaker setting while a switch of the speaker preset is on its way)
-  says "Waiting for the receiver…" and is taken back only once the receiver answered. Press
-  Ctrl+Z again then. An undo already under way stops before a speaker setting while a preset
-  switch is on its way.
+- An entry waits while the receiver still has to answer something that can change its value: a
+  volume you are dragging, an undo of the same control, or a source, quick select, power or
+  speaker preset command on its way. It then says "Waiting for the receiver…" and can be taken
+  back once the receiver answered. An undo already under way stops before such a value and asks
+  again.
+- **Ctrl+Z** also does nothing while your newest change is unanswered, so that it does not take
+  back an older one. The dashboard then shows "Waiting for the receiver…"; press it again once
+  that is gone.
 - Entries without an undo say why: undone already, value from before unknown, or the change
   cannot be taken back (playback, favourites, queue changes, quick select, a running sleep timer,
   factory reset of names or connectors).
@@ -463,5 +499,11 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
 - Zone 2 commands are confirmed after about two seconds, sound modes after about one, a main
   zone source switch after up to 1.2 seconds, a main zone quick select after about two seconds
   and a speaker preset switch after up to two; the app waits for them. A source you choose while
-  a quick select is under way is sent once the quick select has settled.
+  a quick select is under way is sent once the quick select has settled, and what you change
+  for that source meanwhile (sound mode, Dirac) after it. Switching the zone off drops a source
+  still waiting.
+- When the receiver does not confirm a switch of the source or the speaker preset, the app asks
+  for the value up to three times, which can take about six seconds. If there is still no
+  answer, it says that the receiver did not confirm the switch and asks you to check the value
+  shown.
 - Closing the window can take up to 5 seconds while a receiver does not answer.
