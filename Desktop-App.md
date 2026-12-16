@@ -414,8 +414,8 @@ only shows; nothing can be changed in it.
 - Names and values come in the language of the receiver's own menu, whatever language the app has.
 - The search looks through names, values and headings of all areas and shows how many entries match
   in each.
-- Settings the receiver keeps per source stand in one table. Two lists stand side by side only when
-  they have the same entries in the same order.
+- Settings the receiver keeps per source stand in one table. Lists of the same things share a table;
+  where one list lacks an entry, its cell stays empty.
 - Some models do not offer these pages; the window then says that an area could not be read.
 - The window can show network addresses, the serial number and the name of your HEOS account. Look
   before you share a screenshot.
@@ -500,8 +500,8 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   zone source switch after up to 1.2 seconds, a main zone quick select after about two seconds
   and a speaker preset switch after up to two; the app waits for them. A source you choose while
   a quick select is under way is sent once the quick select has settled, and what you change
-  for that source meanwhile (sound mode, Dirac) after it. Switching the zone off drops a source
-  still waiting.
+  for that source meanwhile (sound mode) after it. The Dirac slot can be chosen again once the
+  source has changed. Switching the zone off drops a source still waiting.
 - When the receiver does not confirm a switch of the source or the speaker preset, the app asks
   for the value up to three times, which can take about six seconds. If there is still no
   answer, it says that the receiver did not confirm the switch and asks you to check the value
