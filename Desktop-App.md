@@ -223,7 +223,7 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   with only one row has one check box, unless that row is hidden). Hidden parts appear faint and
   come back when you tick them again, or right-click them and choose **Show**. A click on a
   row that only shows a value hides or shows it. **Done** ends the mode; **Default** → **Reset** shows
-  everything again.
+  everything again. In a very small window **Default** is in the device menu.
 - If you hide the tab you are looking at, or everything on it, the window shows another tab and
   remembers that one. While you customise, the tab you are editing stays on screen until
   **Done**, and a tab you pick meanwhile is remembered then. Switching to another receiver ends
@@ -297,8 +297,8 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   example "Sound (whole card)". Beside the cards, a click on an area's name folds it.
 - A click puts a copy on the tab shown and the entry gets a tick; the part stays at its usual
   place too. On Home the list adds to Home.
-- Parts that do not apply right now are faint. They can be added all the same and appear once
-  the receiver offers them.
+- Parts that do not apply right now are faint. They can be added all the same: the entry gets its
+  tick at once, the part appears when the receiver offers it.
 - A copy has no check box and no **Hide** (that would hide the original); right-click it and
   choose **Remove from tab**, which takes off the whole copied section with everything added into
   it; it is greyed out when the copy is the last thing left to show. Copies can be moved and put into the other column like any part.
