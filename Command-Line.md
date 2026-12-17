@@ -61,7 +61,10 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
 - `discover` searches the local network and prints a `config.toml` snippet; `discover <host>`
   finds further receivers through HEOS, starting from that known receiver.
 - Exit codes: 0 success, 1 refused (also a value out of range) or unconfirmed, 2 usage or
-  configuration (also a malformed value), 3 unreachable within 10 seconds.
+  configuration (also a malformed value or one off its step, such as 10.25 dB where half steps
+  are allowed), 3 unreachable within 10 seconds. The range is checked before the step.
+- `read snapshot` and `watch` show per speaker preset whether the speaker layout was changed since
+  the Dirac filters were exported (`dirac_layout_changed`).
 - When the receiver does not confirm a switch of the source, the command asks for the value up to
   three times before it gives up, which can take about six seconds.
 - These can only be changed in the desktop app so far: LFE, channel levels, display brightness,

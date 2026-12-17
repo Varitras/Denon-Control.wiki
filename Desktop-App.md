@@ -60,7 +60,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   set or lands on another mode. The menu is read shortly after connecting.
 - Dirac slot with the active slot's filter. The slot follows the source and quick select, so it
   can change without a click. While a switch of the source, of the speaker preset or a quick
-  select is on its way, the row is greyed, because the slot would go to the wrong source. The
+  select is on its way, the row is greyed, because the slot would go to the wrong source. After
+  a change of the source it stays greyed until the new source's slot is known, at most about
+  2.5 seconds; the sound mode menu waits in the same way. The
   receiver can refuse a slot and switch Dirac off again at once. The app counts a slot as taken
   only when Dirac stays on for a second after the receiver confirmed it. With the zone on, the
   app then says so and suggests trying again after a few seconds. If it never works, export the
@@ -192,9 +194,12 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   its way the card waits, because the receiver numbers the titles anew after every change.
   If the receiver does not send the queue after a change, the card keeps the old titles, says
   they may be out of date and offers **Read again**; until then playing, moving and removing a
-  title is off. The same note appears when the queue changed between your click and the
-  moment the app would send it, for example because other music was started: nothing is
-  sent then. A queue that could not be read at all says so instead of looking empty.
+  title is off. When the queue changed between your click and the moment the app would send
+  it, for example because other music was started, nothing is sent and a note asks you to
+  choose the title again. An open **…**, **Clear** or **Save…** menu closes when the titles
+  change. If further titles cannot be read, the ones shown stay usable and **Read again**
+  below them fetches the rest. A queue that could not be read at all, or whose titles were all
+  unreadable, says so instead of looking empty.
 - **Library…** in the Now playing card works also while another source plays. Its tabs are
   Favourites, History (Stations, Tracks), Playlists and Sources; a list is read when it is shown
   and on **Refresh**. Clicking an entry plays it; while the main zone plays another source, the
@@ -408,12 +413,15 @@ the TV in view. It belongs to the receiver tab you are looking at and follows a 
 video, inputs, speakers, network, HEOS account, general and the menu for installers (CI). The window
 only shows; nothing can be changed in it.
 
-- The values are read when you open the window, which takes a few seconds, and again with **Read
-  again**. If an area cannot be read again, its earlier values stay and a note says so. Closing the
-  window ends a read still running.
+- The values are read when you open the window, which takes a few seconds. **Read all again**
+  below the areas reads everything once more, **Read this area again** above the values only the
+  area shown. Earlier values stay until the new ones arrive; if an area cannot be read again, a
+  note says so. Closing the window ends a read still running.
+- The speakers come last and can take up to 20 seconds: the receiver lists them once per speaker
+  preset and Dirac filter. Each filter has its own column.
 - Names and values come in the language of the receiver's own menu, whatever language the app has.
 - The search looks through names, values and headings of all areas and shows how many entries match
-  in each.
+  in each. A "!" marks an area that could not be fully read.
 - Settings the receiver keeps per source stand in one table. Lists of the same things share a table;
   where one list lacks an entry, its cell stays empty.
 - Some models do not offer these pages; the window then says that an area could not be read.
@@ -464,10 +472,13 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   receiver first. A distance is not taken back either once the receiver uses another distance
   unit; the app finds that out when it reads the values for the undo, and the entry then shows
   the same reason until you undo again or close the History window.
-- A Dirac slot is not taken back while another source is selected, because each source keeps its
-  own slot; the entry says "Another source is selected now".
+- The receiver keeps the Dirac slot, the sound mode, Bass Sync and the upscaler separately for
+  each source. They are not taken back while another source is selected; the entry says "Another
+  source is selected now".
 - Zone 2's source is not taken back while zone 2 is off or its state is unknown, because the
-  receiver would switch zone 2 on; the entry says "Zone 2 is off".
+  receiver would switch zone 2 on; the entry says "Zone 2 is not on".
+- When the last read left a value out, the app does not know what a change replaced, and the
+  entry offers no undo.
 - An undo that would switch the receiver to standby asks first, like the power button.
 - Taking back the removal of a connector also puts back the input mode you had set, which the
   receiver resets to AUTO when the connector returns.
@@ -484,7 +495,8 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   again.
 - **Ctrl+Z** also does nothing while your newest change is unanswered, so that it does not take
   back an older one. The dashboard then shows "Waiting for the receiver…"; press it again once
-  that is gone.
+  that is gone. When the newest change cannot be taken back now, a note above the tabs says why;
+  older changes can be taken back in the History window.
 - Entries without an undo say why: undone already, value from before unknown, or the change
   cannot be taken back (playback, favourites, queue changes, quick select, a running sleep timer,
   factory reset of names or connectors).
@@ -501,7 +513,9 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   and a speaker preset switch after up to two; the app waits for them. A source you choose while
   a quick select is under way is sent once the quick select has settled, and what you change
   for that source meanwhile (sound mode) after it. The Dirac slot can be chosen again once the
-  source has changed. Switching the zone off drops a source still waiting.
+  source has changed. Switching the zone off drops a source still waiting and what you set for
+  it.
+- A quick select clicked right after dragging the volume decides the volume.
 - When the receiver does not confirm a switch of the source or the speaker preset, the app asks
   for the value up to three times, which can take about six seconds. If there is still no
   answer, it says that the receiver did not confirm the switch and asks you to check the value

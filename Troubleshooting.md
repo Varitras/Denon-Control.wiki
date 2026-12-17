@@ -42,6 +42,9 @@ or changing the subwoofer mode or layout and setting it back.
 - Export the filters from Dirac Live to the receiver again. Keep your Dirac Live project on the
   computer for this.
 - Denon Control shows the speaker layout but cannot change it.
+- After a change of the layout the app warns above the tabs while the filters can still be there.
+  Export them again and open **Dirac details**; the app then asks the receiver once more and the
+  warning goes. No warning does not prove that filters are stored.
 
 ## The app asks for a restart
 
