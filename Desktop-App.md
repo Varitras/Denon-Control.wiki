@@ -425,9 +425,10 @@ only shows; nothing can be changed in it.
   in each. A "!" marks an area that could not be fully read.
 - Settings the receiver keeps per source stand in one table. Lists of the same things share a table;
   where one list lacks an entry, its cell stays empty.
-- Some models do not offer these pages; the window then says that an area could not be read. If the
-  receiver reports a server error for a page, the app asks for no further one: on an X3600H the web
-  pages stopped answering after requests for pages it does not know.
+- The window is there only with the newer Web Control (plain HTTP, as on the X3800H). The older one
+  (HTTPS, as on the X3600H) has none of these pages, and asking it for pages it does not know made
+  its web pages stop answering. If a page is missing, the window says that an area could not be
+  read; after a server error it asks for no further page.
 - The window can show network addresses, the serial number and the name of your HEOS account. Look
   before you share a screenshot.
 
