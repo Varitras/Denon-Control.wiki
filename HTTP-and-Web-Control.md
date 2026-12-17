@@ -104,6 +104,14 @@ commands are silently ignored when Audyssey is not calibrated. Denon Control rea
 flag after every connect; when it is `2`, the app leaves the Audyssey values out and shows one
 note instead.
 
+### HDMI signal and TV
+
+`general` type 12 is the information page: signal (resolution, HDR, colour space, pixel depth) and,
+per HDMI output, what the TV takes. On the X3600H it took 5 seconds. Telnet tells most of it too
+(`SSINFSIG… ?`, `SSINFMO1… ?`), but the X3600H leaves `SSINFMO1RES ?` unanswered, so Denon Control
+takes the list of resolutions from this page when Telnet gives none, once per connected TV. The
+X3600H writes `1080p:24/60Hz`, the X3800H `1080p24/60`.
+
 ### All setup values
 
 Web Control prints every setup value on eight pages, read with `get_config`: `audio` type 15, `video`
