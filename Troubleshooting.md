@@ -61,6 +61,12 @@ start it again, then make the change to the receiver list.
   synchronised. On a model without that page the speaker grids are not shown, and the Audyssey
   values stay visible without a calibration check.
 
+- A value the receiver does not answer is asked for three times. The app then leaves it alone for
+  five minutes, tries once, and waits longer after each further miss, up to 40 minutes. The same holds
+  for the receiver's web pages. What you open or read again yourself is always asked for at once.
+- The web pages of a receiver can stop answering while everything else works; the channel grids, the
+  list of TV resolutions on some models and "All settings" are then missing.
+
 ## A row, section or tab is gone
 
 - It does not apply right now: for example bass and treble while tone control is off, zone 2's
