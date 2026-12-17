@@ -21,7 +21,8 @@ statement is kept with the wiki's source.
 | AVR-X3600H | 2019 | Wi-Fi | Audyssey (calibrated) | HEOS `3.139.173` | read only |
 
 Other models are **not tested on hardware**. The command sheet covers the AVC-A1H, AVC-X4800H,
-AVC-X3800H, AVR-X2800H and AVR-S970H; the X3600H is not in it.
+AVC-X3800H, AVR-X2800H and AVR-S970H; the X3600H is not in it. For another model, the scan tool
+helps: see [[Your receiver is not tested|Troubleshooting#your-receiver-is-not-tested]].
 
 ## Interfaces at a glance
 

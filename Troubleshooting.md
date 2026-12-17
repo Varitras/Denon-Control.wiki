@@ -90,6 +90,24 @@ Network Control to "Always On"; see
 started. The reason is in `denon-desktop.log` next to the program. **Set up again** moves the file
 aside as a backup and opens the setup screen.
 
+## Your receiver is not tested
+
+The scan tool in the repository's `tools` folder reads everything a receiver tells over the network
+into one file. Attached to an [issue](https://github.com/Varitras/Denon-Control/issues), that file
+helps to support a model we have no access to.
+
+- **Windows:** put `denon_scan.bat` and `denon_scan.ps1` into one folder, double-click
+  `denon_scan.bat` and enter the receiver's IP address.
+- **Linux:** install PowerShell 7 and run `pwsh denon_scan.ps1 <address>`.
+- Close Denon Control and other control apps first: some receivers accept only one Telnet
+  connection. Switch the receiver on; in standby many values stay empty.
+- It only reads: Telnet queries, HTTP pages, the app's "Get" commands, HEOS status. Of the setup
+  pages it reads only those the receiver's own web page offers; on an AVR-X3600H the whole scan
+  took about six minutes.
+- It stops when someone uses the receiver (power, source, volume, mute) and keeps what it has read.
+- Serial numbers, network addresses and the names you gave the receiver, its zones, sources and
+  Dirac filters are replaced with `[redacted]`. Look through the file before you share it.
+
 ## Where to look
 
 - `denon-desktop.log` / `denon.log` next to the program.
