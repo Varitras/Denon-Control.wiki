@@ -60,9 +60,10 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   set or lands on another mode. The menu is read shortly after connecting.
 - Dirac slot with the active slot's filter. The slot follows the source and quick select, so it
   can change without a click. While a switch of the source, of the speaker preset or a quick
-  select is on its way, the row is greyed, because the slot would go to the wrong source. After
-  a change of the source it stays greyed until the new source's slot is known, at most about
-  2.5 seconds; the sound mode menu waits in the same way. The
+  select is on its way, the row is greyed, because the slot would go to the wrong source. Once the
+  source has changed, the app shows the new source's slot at once, as the receiver lists it per
+  source. Without such an entry the row stays greyed until the slot is known, at most about
+  2.5 seconds; the sound mode menu always waits that way. The
   receiver can refuse a slot and switch Dirac off again at once. The app counts a slot as taken
   only when Dirac stays on for a second after the receiver confirmed it. With the zone on, the
   app then says so and suggests trying again after a few seconds. If it never works, export the
