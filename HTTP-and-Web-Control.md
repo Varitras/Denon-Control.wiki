@@ -67,6 +67,10 @@ Denon Control tries `http://<receiver>:11080` first, then `https://<receiver>:10
   `<Distances><List><Speaker index="n">raw</Speaker></List></Distances>`; it takes effect, and
   Telnet then reports the new distance.
 - Latency 15–30 ms; the signal page (`info` 2) ~320 ms.
+- Page `type=1` of each area lists what its menu offers: `1` not offered, `2` shown greyed, `3`
+  offered. On the X3600H every page offered that way answered; pages it does not offer answered
+  HTTP 500, and after a few of those its web server stopped answering for good, until the receiver
+  was cut from the mains (2026-12-17). Telnet and port 8080 kept working.
 
 ### Input signal and active speakers
 

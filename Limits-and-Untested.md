@@ -46,6 +46,8 @@ Also not taken, with no echo and the value unchanged:
 ## Not tested on hardware
 
 - Models other than the AVC-X3800H and the read-only AVR-X3600H.
+- On the X3600H, values it sends that the sheet does not offer (containment amount 0, IMAX filters at
+  70 Hz) are shown but never sent; whether it would take them is not tested.
 - The on-screen menu keys (`MN…`) only on the AVC-X3800H, and not with the main zone in standby.
   Whether a menu timeout or standby sends `MNMEN OFF` is not known. Enter and Left/Right inside
   the menu were not watched on the TV. Whether the arrows of the CH Level overlay change

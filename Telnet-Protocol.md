@@ -87,6 +87,19 @@ nothing: a key counts as done once it is written.
 
 77 of 122 tried queries answered on the X3800H.
 
+The X3600H (read only, about 200 queries on 2026-12-17) differs:
+
+| Only the X3600H answers | Only the X3800H answers |
+|---|---|
+| `VSASP ?` (aspect ratio, `VSASPFUL`), `VSSC ?` (analogue resolution), `PV ?` (picture mode), `PVCN ?`, `PVBR ?`, `PVDNR ?` (contrast, brightness, noise reduction), `PSCLV ?` (centre level), tuner `TFAN?`, `TPAN?`, `TMAN?`, Auto Lip Sync as `SSALS…` | Dirac (`PSDIRAC`, `OPDLS`, `PCDIRAC`, `PCDLS`, `SSPRS`), Bass Sync, speaker presets (`SPPR`), HDCP and 4K/8K format per source (`SSHDC`, `SS48K`), Auto Lip Sync as `OPALS…`, tactile transducer (`CVTTR`) |
+
+- The X3600H also sends values the sheet does not offer: containment amount `PSCNTAMT 00` (Audyssey
+  LFC off) and the IMAX filters at 70 Hz (`PSIMAXHPF 070`, `PSIMAXLPF 070`). Denon Control shows
+  them but never sends them.
+- Its front HDMI input is `FRO` in the connector list (`SSHDMAUX1 FRO`).
+- Its colour space code 1 is YCbCr 4:2:2 (`SSINFSIGCOS 11`), and its HDR value comes with spaces
+  (`SSINFSIGHDR I --- `).
+
 ## Set commands verified on the device
 
 Each was set to another value, its echo seen, and restored. Where a cell lists more values than
