@@ -1,21 +1,29 @@
 # Installation and setup
 
-Denon Control runs on Windows and on Linux (64-bit Intel or AMD, with an X11 or Wayland desktop).
+Denon Control runs on 64-bit Windows 10 or newer and on Linux (64-bit Intel or AMD, with an X11 or Wayland desktop).
 Both programs are portable single files: they keep their files next to the program and touch
 nothing else on the machine. On Linux, put them into a folder you can write to, such as one in
 your home folder.
 
 ## Getting the programs
 
-There is no download yet. Build both programs with a Rust toolchain:
+Download the package for your system from the
+[releases page](https://github.com/Varitras/Denon-Control/releases): the `.zip` for Windows or the
+`.tar.gz` for Linux (Ubuntu 24.04, Debian 13 or newer). Unpack it into a folder you can write to and
+keep both programs together: `denon-desktop` (the desktop app) and `denon` (the command line); on
+Windows both end in `.exe`. To update, replace the two programs and keep the other files.
+
+The programs are not signed, so Windows may warn at the first start: choose **More info** and then
+**Run anyway**.
+
+To build them yourself instead, with a Rust toolchain:
 
 ```powershell
 cargo build --release -p denon-desktop
 cargo build --release -p denon-cli
 ```
 
-This produces `denon-desktop` (the desktop app) and `denon` (the command line) in `target/release`;
-on Windows both end in `.exe`. Copy them into a folder of your choice; each keeps its files next to itself.
+Both land in `target/release`; copy them into a folder of your choice.
 
 ## Files next to the program
 
@@ -24,7 +32,7 @@ on Windows both end in `.exe`. Copy them into a folder of your choice; each keep
 | `config.toml` | setup screen, device menu, or by hand | the receivers: `name`, `host`, optional `mac` and `web_control_url` |
 | `config.toml.<seconds>.bak` | every change the app makes | the previous `config.toml`; never overwritten or deleted |
 | `denon-desktop.log`, `denon.log` | the programs | log; at program start a file above 1 MB is rolled to `*.log.1`, during a run it grows |
-| `denon-desktop.state.toml` | desktop app | the language, whether names from the receiver are shown, the last tab and the tab to open at start, the appearance, and what you hid, added to Home or reordered (per receiver model); see below |
+| `denon-desktop.state.toml` | desktop app | the language, whether names from the receiver are shown, the last tab and the tab to open at start, the window's size and place, the appearance, and what you hid, added to Home or reordered (per receiver model); see below |
 | `denon-desktop.state.toml.<seconds>.bak` | desktop app | a `denon-desktop.state.toml` that could not be read at all, moved aside before the app wrote a new one |
 
 ## First start of the desktop app

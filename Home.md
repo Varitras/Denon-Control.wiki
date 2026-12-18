@@ -10,8 +10,7 @@ not only to these programs.
 
 The reference pages describe what was read from and written to the receivers listed below; every
 write was checked by the receiver's own answer and restored. Where something comes from Denon's
-command sheet or was not checked on hardware, the text says so. The evidence behind every
-statement is kept with the wiki's source.
+command sheet or was not checked on hardware, the text says so.
 
 ## Hardware measured
 
@@ -42,7 +41,7 @@ protocol" Ver.02; *HEOS spec* = HEOS CLI Protocol Specification.
 
 | Page | Content |
 |---|---|
-| [[Installation-and-Setup]] | Building, first start, the setup screen, `config.toml`, firewall |
+| [[Installation-and-Setup]] | Download, building, first start, the setup screen, `config.toml`, firewall |
 | [[Desktop-App]] | What the window shows and what can be changed, the Home tab, hiding and reordering parts, settings |
 | [[Command-Line]] | The `denon` tool in short |
 | [[Telnet-Protocol]] | Line format, pacing, broadcasts, queries, verified set commands, echo times |

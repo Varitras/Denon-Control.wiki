@@ -69,5 +69,6 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
   three times before it gives up, which can take about six seconds.
 - These can only be changed in the desktop app so far: LFE, channel levels, display brightness,
   auto standby, zone 2 source, quick select and settings, the sound details, HDMI output and
-  HDMI audio output, upscaler, Bluetooth transmitter, speaker preset, the speaker setup, and
-  sound modes outside the basic set.
+  HDMI audio output, upscaler, HDCP and the 4K/8K format, Bluetooth transmitter, speaker preset, the speaker setup,
+  the inputs (name, connectors, input mode, level, shown or hidden), and sound modes outside the
+  basic set. The keys for the on-screen menu are also only in the desktop app.

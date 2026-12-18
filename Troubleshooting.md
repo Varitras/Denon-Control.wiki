@@ -103,9 +103,10 @@ helps to support a model we have no access to.
   connection. Switch the receiver on; in standby many values stay empty.
 - It only reads: Telnet queries, HTTP pages, the app's "Get" commands, HEOS status. Of the setup
   pages, the older web interface (HTTPS, port 10443) is asked for each area's menu page, the pages
-  those menus offer and a fixed set of global pages; the newer one (port 11080) for a fixed list
-  without diagnostics and firmware. On an AVR-X3600H
-  the whole scan took about six minutes.
+  those menus offer (without quick select, firmware, usage data, locks, save and load, reset,
+  diagnostics, remote ID and Crestron) and a fixed set of global pages; the newer one (port 11080)
+  for a fixed list without diagnostics and firmware. On an AVR-X3600H the whole scan took about six
+  minutes.
 - It stops when someone switches the receiver or a zone on or off, or changes the main zone's
   source, volume or mute, and keeps what it has read.
 - Serial numbers, MAC addresses, private IP addresses, e-mail addresses, the Wi-Fi name, user names
