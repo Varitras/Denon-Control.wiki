@@ -69,6 +69,8 @@ Also not taken, with no echo and the value unchanged:
   `DIM DAR`, `STBY15M` and `STBYOFF` were sent). Denon Control offers all of them.
 - Quick select slot 5: the protocol sheet allows 1–5, the receivers report 4 slots.
 - Read value sets while the main zone is in standby.
+- Distances in feet on the AVR-X3600H: no recording with feet set; the app shows them and does
+  not change them.
 - Setting a crossover to Full Band (`SSCFR<group> FUL`), and setting a frequency for a group that
   is at Full Band.
 - Web Control setters other than the sound mode entry and category and the speaker distance;

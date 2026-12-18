@@ -129,7 +129,7 @@ were tried, the note says so:
 | Zone 2 level | `Z2CVFL <nn>`, `Z2CVFR <nn>`, `Z2CV<ch> UP`/`DOWN` | `38`–`62` = −12 to +12 dB, whole dB, set directly (unlike the main zone); the echo lists both channels; works with zone 2 off; echo after 50–112 ms |
 | Speaker setup level | `SSLEV<ch> <nn>` | −12 to +12 dB in 0.5 dB; echo plus the mirrored `SSTTL<ch>` line; see [Speaker setup](#speaker-setup) |
 | Speaker distance | `SSSDE<ch> <nnnn>` | raw in the unit of the Web Control distances page |
-| Crossover | `SSCFR<group> <nnn>` | 40, 60, 70, 80, 90, 100, 110, 120, 150, 180, 200, 250 Hz; the answer can also be `FUL` (Full Band, after a speaker preset switch), never set |
+| Crossover | `SSCFR<group> <nnn>` | 40, 60, 70 (not on the AVR-X3600H), 80, 90, 100, 110, 120, 150, 180, 200, 250 Hz; the answer can also be `FUL` (Full Band, after a speaker preset switch), never set |
 | Tactile transducer | `SSTTRLEV <nn>`, `SSTTRLPF <nnn>` | the answer is the whole `SSTTR` block |
 | Sound details | `PSDEH OFF/LOW/MED/HIGH`, `PSDELAY <nnn>`, `PSBSC <nn>`, `PSGEQ ON/OFF`, `PSSPV ON/OFF`, `PSIMAX AUTO/OFF`, `PSIMAXAUD AUTO/MANUAL`, `PSIMAXHPF <nnn>`, `PSIMAXLPF <nnn>`, `PSIMAXSWO LFE/L+M`, `PSEFF <nn>`, `PSDEL <nnn>`, `PSRSTR OFF/LOW/MED/HI`, `PSCES ON/OFF` | the answer form; Audio Delay 0–500 ms, Bass Sync 0–16, the IMAX filters only the frequencies of their query answer, every value of the range tried; Graphic EQ only with Dirac off and MultEQ off; Effect Level only in Rock Arena, Jazz Club, Video Game and Mono Movie, Delay Time only in Matrix (where AppCommand0300 gives `control=2`); Restorer in Dolby Surround, DTS Neural:X and DTS Virtual:X (AppCommand0300 `control=2` there, 1 in the basic modes); Center Spread only in Dolby Surround, as the manual says, although AppCommand0300 reports `cspread` with `control=0` on the X3800H (the X3600H reports `control=2` there) |
 | Zone 2 settings | `Z2CSST`/`MONO`, `Z2HPFON`/`OFF`, `Z2HDA THR`/`PCM`, `Z2STBY2H`/`4H`/`8H`/`OFF` | works with zone 2 off |
@@ -272,7 +272,9 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
 - Each list query (`SSLEV ?`, `SSSDE ?`, `SSCFR ?`, `SSTTR ?`) answers over about 0.4 s and ends
   with `<family> END`; Denon Control waits for that marker. `SSSPC ?` has none.
 - A distance is raw in the unit the Web Control distances page reports: centimetres for metres
-  and feet, tenths of a millisecond for milliseconds. Telnet does not say which unit is set.
+  and feet, tenths of a millisecond for milliseconds. For feet the page names the conversion
+  (`M2FConvertRatio`): 3048 on the AVC-X3800H, 3000 on the AVR-X3600H (whose web interface then
+  truncates to tenths). Telnet does not say which unit is set.
 - A value the receiver does not take (`SSLEVFL 375`, half a step below −12 dB; `SSCFRFRO 050`,
   not offered) gets no echo and leaves the value unchanged.
 - After every distance or crossover change, a speaker preset switch and most read value sets
@@ -292,6 +294,8 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
 | `SBK` | `2SP` | Assumed: number of surround back speakers, used when surround back is on (the menu showed "No"); second line, sent only after the presence line | Recordings |
 | `SWF` | `2SP` | Subwoofer: 2 speakers | Receiver menu photo |
 | `SWF` | `NON` | No subwoofer (reading) | Recordings |
+| `SBK` | `NON` | No surround back speakers (AVR-X3600H, followed by `1SP`; the count does not mean present) | Recordings |
+| `FRO`, `CEN`, `SUA` | `LAR` / `SMA` | Large / small speaker (AVR-X3600H); a Large group without a subwoofer plays Full Band whatever `SSCFR` stores | Recordings, Denon manual |
 | `SWM` | `STD` | Subwoofer mode: Standard | Receiver menu photo |
 | `SWM` | `DRC` | Subwoofer mode: Directional | Receiver menu, read 2026-12-13 |
 | `SWL` | `2LR` | Subwoofer layout: left/right (menu shows it only in Directional mode) | Receiver menu (Left/Right under "Directional"), recordings |
