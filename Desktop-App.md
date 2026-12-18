@@ -194,10 +194,10 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   the queue as a HEOS playlist; **Clear** asks first and stops playback. While a change is on
   its way the card waits, because the receiver numbers the titles anew after every change.
   If the receiver does not send the queue after a change, the card keeps the old titles, says
-  they may be out of date and offers **Read again**; until then playing, moving and removing a
-  title is off. When the queue changed between your click and the moment the app would send
-  it, for example because other music was started, nothing is sent and a note asks you to
-  choose the title again. An open **…**, **Clear** or **Save…** menu closes when the titles
+  they may be out of date and offers **Read again**; until then playing, moving, removing,
+  **Clear** and **Save…** are off. When the queue changed between your click and the moment the
+  app would send it, for example because other music was started, nothing is sent and a note
+  asks you to check the queue and try again; this holds for **Clear** and **Save…** too. An open **…**, **Clear** or **Save…** menu closes when the titles
   change. If further titles cannot be read, the ones shown stay usable and **Read again**
   below them fetches the rest. A queue that could not be read at all, or whose titles were all
   unreadable, says so instead of looking empty.
@@ -471,9 +471,10 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   differs. If the receiver does not answer, the question shows the value as unknown. While it
   reads, the entry says "Reading…".
 - A speaker setting (level, distance, crossover, tactile transducer) cannot be taken back
-  while another speaker preset is active, because each preset keeps its own speaker setup; the
-  entry says "Another speaker preset or distance unit is active now" without reading the
-  receiver first. A distance is not taken back either once the receiver uses another distance
+  while another speaker preset or another Dirac slot is active, because each keeps its own
+  speaker values; the entry says "Another speaker preset, Dirac slot or distance unit is active
+  now" without reading the receiver first. A Dirac slot is not taken back on another speaker
+  preset either. A distance is not taken back either once the receiver uses another distance
   unit; the app finds that out when it reads the values for the undo, and the entry then shows
   the same reason until you undo again or close the History window.
 - The receiver keeps the Dirac slot, the sound mode, Bass Sync and the upscaler separately for
@@ -516,7 +517,9 @@ keeps the last 500 entries and is gone when you close the app. Changes from the 
   zone source switch after up to 1.2 seconds, a main zone quick select after about two seconds
   and a speaker preset switch after up to two; the app waits for them. A source you choose while
   a quick select is under way is sent once the quick select has settled, and what you change
-  for that source meanwhile (sound mode) after it. The Dirac slot can be chosen again once the
+  for that source meanwhile (sound mode) after it. A volume change waits as well while a
+  waiting quick select, or a zone 2 source with its power-on volume, would set that zone's
+  volume; mute and the other zone do not wait. The Dirac slot can be chosen again once the
   source has changed. Switching the zone off drops a source still waiting and what you set for
   it.
 - A quick select clicked right after dragging the volume decides the volume.
