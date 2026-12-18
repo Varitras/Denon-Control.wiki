@@ -293,7 +293,7 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
 | `SBK` | `NO` | Surround back speakers absent (first line) | Receiver menu photo |
 | `SBK` | `2SP` | Assumed: number of surround back speakers, used when surround back is on (the menu showed "No"); second line, sent only after the presence line | Recordings |
 | `SWF` | `2SP` | Subwoofer: 2 speakers | Receiver menu photo |
-| `SWF` | `NON` | No subwoofer (reading) | Recordings |
+| `SWF` | `NON` | No subwoofer (reading); Denon Control treats `NO` the same | Recordings |
 | `SBK` | `NON` | No surround back speakers (AVR-X3600H, followed by `1SP`; the count does not mean present) | Recordings |
 | `FRO`, `CEN`, `SUA` | `LAR` / `SMA` | Large / small speaker (AVR-X3600H); a Large group without a subwoofer plays Full Band whatever `SSCFR` stores | Recordings, Denon manual |
 | `SWM` | `STD` | Subwoofer mode: Standard | Receiver menu photo |
