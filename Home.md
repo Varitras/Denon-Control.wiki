@@ -17,7 +17,7 @@ statement is kept with the wiki's source.
 
 | Model | Year | Connection | Room correction | Firmware measured | Use |
 |---|---|---|---|---|---|
-| AVC-X3800H | 2022 | wired | Dirac Live | AVR `6000-1060-0071-9831`, HEOS `3.139.173` | read and write tests |
+| AVC-X3800H | 2022 | wired | Dirac Live | AVR `6000-1060-0071-9831`, HEOS `3.139.175` | read and write tests |
 | AVR-X3600H | 2019 | Wi-Fi | Audyssey (calibrated) | HEOS `3.139.173` | read only |
 
 Other models are **not tested on hardware**. The command sheet covers the AVC-A1H, AVC-X4800H,

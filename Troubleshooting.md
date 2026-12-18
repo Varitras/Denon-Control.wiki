@@ -102,11 +102,14 @@ helps to support a model we have no access to.
 - Close Denon Control and other control apps first: some receivers accept only one Telnet
   connection. Switch the receiver on; in standby many values stay empty.
 - It only reads: Telnet queries, HTTP pages, the app's "Get" commands, HEOS status. Of the setup
-  pages it reads only those the receiver's own web page offers; on an AVR-X3600H the whole scan
-  took about six minutes.
-- It stops when someone uses the receiver (power, source, volume, mute) and keeps what it has read.
-- Serial numbers, network addresses and the names you gave the receiver, its zones, sources and
-  Dirac filters are replaced with `[redacted]`. Look through the file before you share it.
+  pages, the older web interface (HTTPS, port 10443) is asked only for those its own menus offer,
+  the newer one (port 11080) for a fixed list without diagnostics and firmware. On an AVR-X3600H
+  the whole scan took about six minutes.
+- It stops when someone switches the receiver or a zone on or off, or changes the main zone's
+  source, volume or mute, and keeps what it has read.
+- Serial numbers, network addresses, HEOS player numbers and the names you gave the receiver, its
+  zones, sources and Dirac filters are replaced with `[redacted]` or a placeholder. An existing file
+  is never replaced. Look through the file before you share it.
 
 ## Where to look
 
