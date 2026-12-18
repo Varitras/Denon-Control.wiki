@@ -24,7 +24,8 @@ Home holds the main zone and the active speakers until you change it (see
 [[Home|Desktop-App#home]]). The window opens on Home, or on the tab chosen under **Settings** →
 **Open at start**; if the receiver lacks that tab, the first tab opens. It opens at the size and
 place where you closed it (maximized if it was), fitted into the free screen area. On Windows that
-is the main screen's: a window closed on another screen opens on the main screen.
+is the area of the screen it was closed on while that screen is still connected, otherwise the main
+screen's.
 
 Values that cannot be changed appear as rows with the value only, without a control. Controls that do not
 apply right now are left out: bass and treble while tone control is off, the Audyssey values
@@ -438,7 +439,9 @@ The **History** button in the header opens a list of the changes the receiver co
 session, for the receiver you are looking at. Each receiver has its own list. It starts empty,
 keeps the last 500 entries and is gone when you close the app. Changes from the device menu
 (search, rename, remove) keep the lists of the receivers that stay; one whose `mac` in
-`config.toml` changed counts as another receiver and starts with an empty list.
+`config.toml` changed counts as another receiver and starts with an empty list. When another
+receiver answers at the address after a reconnect (another MAC address or serial number), the list
+is emptied and a note says so; a receiver whose identity is not known yet counts as the same.
 
 - Newest first, with the time, what changed and the value before and after. A change the
   receiver refused or did not confirm is not listed. The one exception is the factory reset of

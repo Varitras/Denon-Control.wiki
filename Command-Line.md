@@ -14,7 +14,7 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
 | Sound | `sound-mode`, `tone`, `bass`, `treble`, `subwoofer`, `subwoofer-mode`, `dirac` |
 | HEOS | `play`, `pause`, `stop`, `next`, `previous`, `repeat`, `shuffle`, `play favourite`, `play history`, `play playlist`, `favourite add`, `favourite remove`, `search`, `play search`, `queue`, `queue play`, `queue remove`, `queue move`, `queue clear`, `queue save` |
 | Overview | `status`, `watch` |
-| Reads | `read setup`, `read dirac-slots`, `read app-command`, `read now-playing`, `read speaker-map`, `read speaker-setup`, `read snapshot`, `read favourites`, `read history`, `read playlists` |
+| Reads | `read setup` (older Web Control: pages outside the menus need a yes or `--anyway`), `read dirac-slots`, `read app-command`, `read now-playing`, `read speaker-map`, `read speaker-setup`, `read snapshot`, `read favourites`, `read history`, `read playlists` |
 | Devices | `devices`, `discover` |
 
 - `-z 2` addresses zone 2 for `power`, `volume`, `mute` and `sleep`; without it they act on the
