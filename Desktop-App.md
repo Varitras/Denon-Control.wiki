@@ -523,8 +523,9 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
   a quick select is under way is sent once the quick select has settled, and what you change
   for that source meanwhile (sound mode) after it. A volume change waits as well while a
   waiting quick select, or a zone 2 source with its power-on volume, would set that zone's
-  volume; mute and the other zone do not wait. Without **Allow loud**, a step up is refused while
-  a quick select of that zone is still under way. The Dirac slot can be chosen again once the
+  volume; mute and the other zone do not wait. Without **Allow loud**, a step up is refused after
+  a quick select, switching on or a zone 2 source until the receiver reports that zone's volume
+  (at most 3 seconds after it confirmed the command). The Dirac slot can be chosen again once the
   source has changed. Switching the zone off drops a source still waiting and what you set for
   it.
 - A quick select clicked right after dragging the volume decides the volume.
