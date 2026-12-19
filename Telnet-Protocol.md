@@ -147,6 +147,9 @@ were tried, the note says so:
 | Sound details | `PSDEH OFF/LOW/MED/HIGH`, `PSDELAY <nnn>`, `PSBSC <nn>`, `PSGEQ ON/OFF`, `PSSPV ON/OFF`, `PSIMAX AUTO/OFF`, `PSIMAXAUD AUTO/MANUAL`, `PSIMAXHPF <nnn>`, `PSIMAXLPF <nnn>`, `PSIMAXSWO LFE/L+M`, `PSEFF <nn>`, `PSDEL <nnn>`, `PSRSTR OFF/LOW/MED/HI`, `PSCES ON/OFF` | the answer form; Audio Delay 0–500 ms, Bass Sync 0–16, the IMAX filters only the frequencies of their query answer, every value of the range tried; Graphic EQ only with Dirac off and MultEQ off; Effect Level only in Rock Arena, Jazz Club, Video Game and Mono Movie, Delay Time only in Matrix (where AppCommand0300 gives `control=2`); Restorer in Dolby Surround, DTS Neural:X and DTS Virtual:X (AppCommand0300 `control=2` there, 1 in the basic modes); Center Spread only in Dolby Surround, as the manual says, although AppCommand0300 reports `cspread` with `control=0` on the X3800H (the X3600H reports `control=2` there) |
 | Zone 2 settings | `Z2CSST`/`MONO`, `Z2HPFON`/`OFF`, `Z2HDA THR`/`PCM`, `Z2STBY2H`/`4H`/`8H`/`OFF` | works with zone 2 off |
 | HDMI and video | `VSSCHAUTO`/`OFF`, `VSMONIAUTO`/`1`/`2`, `VSAUDIO AMP`/`TV` | |
+| Volume settings | `SSVCTZMADIS ABS`/`REL`, `SSVCTZMAPON LAS`/`MUT`/`<nn>`, `SSVCTZMAMLV MUT`/`040`/`060`, `SSVCTZ2SLIM 070`/`080`, `SSVCTZ2SPON LAS`/`<nn>`, `SSVCTZ2SMLV MUT`/`040`/`060` | the same line after 0.02–0.1 s. Power-on volumes have two digits; only `40` was set. `060` was set for the main zone only. `040` is −40 dB, `060` is −20 dB. `SSVCTZMALIM 080` got no answer and changed nothing |
+| On-screen display and menu language | `SSOSDVOL BOT`/`TOP`/`OFF`, `SSOSDTXT ON`/`OFF`, `SSOSDPBS ALW`/`30S`, `SSOSDSCR ON`/`OFF`, `SSOSD219 ON`/`OFF`, `SSLAN DEU`/`ENG` | the same line; `SSOSDPBS OFF` got no answer and changed nothing |
+| Auto Lip Sync | `OPALSSET ON`/`OFF` | the whole `OPALS` block, then the `MVMAX 98` pair; on the X3800H. `OPALSDSP` still has its old value in this answer. The X3600H's `SSALSSET` was never tried |
 | Bluetooth transmitter | `BTTX ON`/`OFF` | the echo is followed by the output mode line (`BTTX SP`) and `OPTXM` lines |
 | Source name | `SSFUN<src> <name>` | UTF-8, 16 characters at most; the answer pads the name with spaces to 16 characters and is the whole name list; a longer name is cut to 16 without a note |
 | Source shown or hidden | `SSSOD<src> USE`/`DEL` | answer: the whole usage list |
@@ -155,7 +158,7 @@ were tried, the note says so:
 | Source level | `SSSLV<src> <nn>` | `50` = 0 dB, one step per dB; answered with the whole list only for the playing source, for the others not at all (`SSSLV ?` shows the new value) |
 | Speaker preset | `SPPR 1`/`2` | the receiver then sends the whole speaker setup of that preset (~200–290 lines), including its Dirac state; on the test receiver preset 2 had no Dirac filter. An `OPINF` line came in only one of two switch tests, although the speaker configuration changes; Denon Control reads the speaker map (and an open speaker setup) again after every switch. Denon Control ignores the burst's other setup lines (`SSBEL`, `SSDSS`, `SSLDS`, `SSLFL`, `SSPAA…`, `SSSCO`, `SSSWO`, `SSAUSCHS`, `SSDYNEQ DONE` …) |
 
-The Dialogue Enhancer, Speaker Virtualizer, IMAX, zone 2 HDMI audio and `VS` sets are followed by
+The Dialogue Enhancer, Speaker Virtualizer, IMAX, zone 2 HDMI audio, Auto Lip Sync and `VS` sets are followed by
 the `MVMAX 98` pair described under [Speaker setup](#speaker-setup).
 
 Commands that are **not** answered in the tested state, and commands that must never be sent, are

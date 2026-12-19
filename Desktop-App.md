@@ -85,8 +85,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   - shown only, because the receiver takes no set for them (see [[Limits-and-Untested]]):
     Headphone EQ, Audyssey LFC and Containment amount, Neural:X, Dialog control and the
     Auro-Matic settings;
-  - shown only, because setting them over the network was never tried: Auto Lip Sync and the
-    speakers the graphic EQ works on.
+  - Auto Lip Sync, on or off; shown only on the AVR-X3600H, where setting it was never tried;
+  - shown only, because setting it over the network was never tried: the speakers the graphic EQ
+    works on.
 
   A detail the receiver says is not available in the current mode is left out; one it says
   cannot be adjusted now is shown only. This is read again after a change of sound mode, Dirac
@@ -134,27 +135,34 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   levels −12 to +12 dB). Channels (stereo or mono), high-pass filter, HDMI audio and auto
   standby: a choice. All of these work while zone 2 is off and appear once the receiver has
   reported them.
-- Shown only: All Zone Stereo, and the zone's level mode, volume limit, power-on volume and mute
-  level from the receiver's setup menu.
+- From the receiver's setup menu: the zone's volume limit (70 or 80), power-on volume (last used,
+  or 10 to 60 in steps of 5) and mute level (full mute, −40 dB or −20 dB).
+- Shown only: All Zone Stereo and the zone's level mode.
 
 ### Device
 
-- Display brightness, auto standby, Bluetooth transmitter and speaker preset can be changed. The
-  speaker preset asks first, because switching loads that preset's whole speaker setup,
-  possibly without the Dirac filter.
+- Display brightness, auto standby, Bluetooth transmitter, speaker preset and the language of the
+  receiver's own menu (German or English) can be changed. The speaker preset asks first, because
+  switching loads that preset's whole speaker setup, possibly without the Dirac filter.
 - Shown only: ECO mode, Bluetooth output, speaker selection, front speakers, AirPlay, Spotify
   Connect, setup lock, menu lock (a service not read yet shows "–"). Speaker selection is left
   out when the receiver has no height speakers set up, because it then has nothing to select.
 - Also shown only: trigger output 1, what switches it ("13 of 15 on"; hover for the list), the
-  menu language, the time zone and network control in standby.
-- **Volume**, a card of its own, shown only: the main zone's volume display, limit, power-on volume
-  and mute level as set in the receiver's setup menu. The limit in the device info window is the one
-  in effect now and can be lower.
-- **On-screen display**, a card of its own, shown only: where the volume appears, information and
-  what is playing in the picture, the screen saver, 21:9 mode and the TV format.
+  time zone and network control in standby.
+- **Volume**, a card of its own with values from the receiver's setup menu: the main zone's volume
+  display (absolute or relative), power-on volume (last used, mute, or 10 to 60 in steps of 5) and
+  mute level (full mute, −40 dB or −20 dB). The volume limit is shown only. The limit in the
+  device info window is the one in effect now and can be lower.
+- **On-screen display**, a card of its own: where the volume appears (bottom, top or off),
+  information and what is playing in the picture (always or for 30 seconds), the screen saver and
+  21:9 mode. The TV format is shown only.
+- A power-on volume above 60 is never sent, so that the receiver does not start loud. A value set at
+  the receiver that the app does not offer stays in the list while it is the current one. An undo
+  goes back to it only if the app can send it.
 
 The values from the receiver's setup menu are read once after connecting. A change made in that menu
-may show only after the next connection. A value the receiver does not tell is left out.
+may show only after the next connection, or once you change that value in the app: the app then reads
+it again. A value the receiver does not tell is left out.
 
 ### Zone cards
 

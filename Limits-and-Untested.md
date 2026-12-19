@@ -61,13 +61,21 @@ Also not taken, with no echo and the value unchanged:
   even in Auro-2D Surround.
 - Headphone EQ with headphones connected.
 - Restorer and Center Spread in the `+DSur` combinations (`Multi In + DSurr` …): not tried.
-- Setting any of the values the app shows from the receiver's setup menu: All Zone Stereo, volume
-  limit, power-on volume and mute level, Auto Lip Sync, Video Select, HDMI control, on-screen
-  display, trigger, language, time zone, network control, LFE and bass settings, speaker outputs, the
-  graphic EQ curves. They were only read.
+- The setup menu values the app can change were set on the AVC-X3800H only. Of the power-on volumes,
+  only 40, "last used" and (main zone) "mute" were set; the other numbers, and −20 dB as zone 2's
+  mute level, follow from them. Other models get the same choices, except for Auto Lip Sync on the
+  AVR-X3600H, which is shown only.
+- That Auto Lip Sync is kept per source is taken from the owner's manual, not measured.
+- That the mute levels `040` and `060` mean −40 and −20 dB comes from another project's command table;
+  how much they lower the sound was not measured.
+- Setting the other values the app shows from the receiver's setup menu: All Zone Stereo, zone 2
+  level mode, Video Select, HDMI control, TV format, trigger, time zone, network control, LFE and
+  bass settings, speaker outputs, the graphic EQ speakers and curves. They were only read. The
+  AVC-X3800H did not take 80 as the main zone's volume limit, so that is shown only, too, and it did
+  not take "off" for now playing on screen, so that is not offered.
 - Whether the receiver reports a change made in its own setup menu by itself.
-- Video Select switched on, All Zone Stereo running, a mute level other than full and an EQ curve
-  that is not flat: never seen in a recording.
+- Video Select switched on, All Zone Stereo running and an EQ curve that is not flat: never
+  seen in a recording.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.
 - Audio Delay and Bass Sync were set at both ends and one step from the start; Effect Level at
   its lowest value (1) and one step from 10, Delay Time one step from 0 and from 30. Effect
