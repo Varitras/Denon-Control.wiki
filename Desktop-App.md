@@ -17,6 +17,10 @@ While a receiver cannot be reached, its tab shows a grey dot (hover over it for 
 last values stay visible but dimmed with the note "Reconnecting…", and nothing is sent until the
 connection returns.
 
+> This page describes the current source code. The download v0.9.24 does not yet have the settings from
+> the receiver's own setup menu: the HDMI control, Volume and On-screen display cards, and the values
+> from that menu on Zone 2, Device, Sound, Speaker setup and Inputs.
+
 ## Tabs
 
 Home · Listen · Sound · Signal and picture · Zone 2 (receivers with a second zone) · Device.
