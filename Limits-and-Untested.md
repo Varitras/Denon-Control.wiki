@@ -61,6 +61,13 @@ Also not taken, with no echo and the value unchanged:
   even in Auro-2D Surround.
 - Headphone EQ with headphones connected.
 - Restorer and Center Spread in the `+DSur` combinations (`Multi In + DSurr` …): not tried.
+- Setting any of the values the app shows from the receiver's setup menu: All Zone Stereo, volume
+  limit, power-on volume and mute level, Auto Lip Sync, Video Select, HDMI control, on-screen
+  display, trigger, language, time zone, network control, LFE and bass settings, speaker outputs, the
+  graphic EQ curves. They were only read.
+- Whether the receiver reports a change made in its own setup menu by itself.
+- Video Select switched on, All Zone Stereo running, a mute level other than full and an EQ curve
+  that is not flat: never seen in a recording.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.
 - Audio Delay and Bass Sync were set at both ends and one step from the start; Effect Level at
   its lowest value (1) and one step from 10, Delay Time one step from 0 and from 30. Effect

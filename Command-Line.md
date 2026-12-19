@@ -31,7 +31,7 @@ denon [-d <name>|all] [--json] [--config <path>] [-v] <command> ...
   audio and device settings including the receiver's sound mode menu and the sound details with
   their availability (`available`, `not_adjustable`, `not_available`, or unknown), the device
   details and services (AirPlay, Spotify Connect, locks), zone and quick select names with each
-  slot's source, the zone 2 settings, sources,
+  slot's source, the zone 2 settings, the values of the receiver's setup menu (with the time zone), sources,
   signal, now playing. `watch` prints `sound_detail <name> <value>` and
   `zone2_setting <name> <value>` for each change.
 - `play`, `pause`, `stop`, `next`, `previous`, `repeat off|all|one` and `shuffle on|off` control
