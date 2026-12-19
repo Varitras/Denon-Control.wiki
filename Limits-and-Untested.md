@@ -30,6 +30,8 @@ Also not taken, with no echo and the value unchanged:
 
 ## Limits
 
+- The receiver does not tell a change made in its own setup menu (measured on the AVC-X3800H); a
+  program has to ask for the value again.
 - Commands closer than ~100 ms on one connection lose answers.
 - `CV?` returns nothing; channel levels are known only after the receiver reports them.
 - The serial number is only known after an unsolicited `VIALL` block.
@@ -72,7 +74,6 @@ Also not taken, with no echo and the value unchanged:
   bass settings, speaker outputs, the graphic EQ speakers and curves. They were only read. The
   AVC-X3800H did not take 80 as the main zone's volume limit, so that is shown only, too, and it did
   not take "off" for now playing on screen, so that is not offered.
-- Whether the receiver reports a change made in its own setup menu by itself.
 - Video Select switched on, All Zone Stereo running and an EQ curve that is not flat: never
   seen in a recording.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.

@@ -79,7 +79,7 @@ nothing: a key counts as done once it is written.
 | `SSIPM ?`, `SSSLV ?` | per source the input mode (`AUTO`, `HDMI`, `EARC`…) and the level (`50` = 0 dB, one step per dB) |
 | `PSDIRAC ?`, `OPDLS ?` | active Dirac slot; Dirac slot list |
 | `PSLFE ?`, `PSDRC ?`, `ECO?`, `DIM ?`, `STBY?`, `Z2QUICK ?` | LFE, dynamic compression, ECO, dimmer, auto standby, zone 2 quick select |
-| `MNZST?` | All Zone Stereo, `MNZST ON` or `MNZST OFF`, then sound lines. Written without a space; `MNZST ?` gets no answer. Only `OFF` was seen |
+| `MNZST?` | All Zone Stereo, `MNZST ON` or `MNZST OFF`, then sound lines. Written without a space; `MNZST ?` gets no answer. Started at the receiver, it sends `MSALL ZONE STEREO`, `MNZST ON` and `OPZSTZ2S ON` and switches zone 2 on with the main zone's source; stopping switches zone 2 off and gives it its old source back |
 | `SSVCTZMA ?`, `SSVCTZ2S ?` | volume settings of the main zone and zone 2: scale (`DIS`, main zone), level (`LEV`, zone 2, only `VAR` seen), limit (`LIM`), mute level (`MLV`), power-on volume (`PON`). `SSVCTZ ?` alone gets no answer |
 | `SYSDA ?` | input audio format in words |
 | `SSHOS ?` | HDMI control: `CON` control, `CONARC` ARC, `TAS` TV audio switching, `CONPOF` power-off control (`ALL`, `VDO`), `PAS` pass-through, `CONSTS` pass-through source (`LAS` or a connector), `CONPSV` power saving, `RSS` source selection by remote; ends with `SSHOS END` |
