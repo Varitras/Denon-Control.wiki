@@ -79,6 +79,9 @@ nothing: a key counts as done once it is written.
 | `SSIPM ?`, `SSSLV ?` | per source the input mode (`AUTO`, `HDMI`, `EARC`…) and the level (`50` = 0 dB, one step per dB) |
 | `PSDIRAC ?`, `OPDLS ?` | active Dirac slot; Dirac slot list |
 | `PSLFE ?`, `PSDRC ?`, `ECO?`, `DIM ?`, `STBY?`, `Z2QUICK ?` | LFE, dynamic compression, ECO, dimmer, auto standby, zone 2 quick select |
+| `MNZST?` | All Zone Stereo, `MNZST ON` or `MNZST OFF`, then sound lines. Written without a space; `MNZST ?` gets no answer. Only `OFF` was seen |
+| `SSVCTZMA ?`, `SSVCTZ2S ?` | volume settings of the main zone and zone 2: scale (`DIS`, main zone), level (`LEV`, zone 2, only `VAR` seen), limit (`LIM`), mute level (`MLV`), power-on volume (`PON`). `SSVCTZ ?` alone gets no answer |
+| `SYSDA ?` | input audio format in words |
 | `OPINFINS ?`, `OPINFASP ?` | input and active-speaker digit maps (order undocumented) |
 | `OPSMLALL ?`, `SSSMG ?` | the sound mode menu and its current category (see below) |
 | `VSMONI ?`, `VSAUDIO ?`, `VSVPM ?`, `VSSCH ?`, `SD?`, `BTTX ?`, `SPPR ?`, `PSSP: ?`, `PSFRONT?` | HDMI output, HDMI audio output, video processing, upscaler, input mode, Bluetooth transmitter and output (two lines), speaker preset, speaker selection, front speakers (`PSFRONT?` also sends `SSFRSDST`) |
@@ -91,7 +94,7 @@ The X3600H (read only, about 200 queries on 2026-12-17) differs:
 
 | Only the X3600H answers | Only the X3800H answers |
 |---|---|
-| `VSASP ?` (aspect ratio, `VSASPFUL`), `VSSC ?` (analogue resolution), `PV ?` (picture mode), `PVCN ?`, `PVBR ?`, `PVDNR ?` (contrast, brightness, noise reduction), `PSCLV ?` (centre level), tuner `TFAN?`, `TPAN?`, `TMAN?`, Auto Lip Sync as `SSALS…` | Dirac (`PSDIRAC`, `OPDLS`, `PCDIRAC`, `PCDLS`, `SSPRS`), Bass Sync, speaker presets (`SPPR`), HDCP and 4K/8K format per source (`SSHDC`, `SS48K`), Auto Lip Sync as `OPALS…`, tactile transducer (`CVTTR`) |
+| `VSASP ?` (aspect ratio, `VSASPFUL`), `VSSC ?` (analogue resolution), `PV ?` (picture mode), `PVCN ?`, `PVBR ?`, `PVST ?`, `PVENH ?`, `PVDNR ?` (contrast, brightness, saturation, enhancer, noise reduction), `SSCNV ?` (video conversion per source), `SSSWM ?` (subwoofer mode), `SS4SF ?` (4K signal format), `PSCLV ?` (centre level), tuner `TFAN?`, `TPAN?`, `TMAN?`, Auto Lip Sync as `SSALS…` | Dirac (`PSDIRAC`, `OPDLS`, `PCDIRAC`, `PCDLS`, `SSPRS`), Bass Sync, speaker presets (`SPPR`), HDCP and 4K/8K format per source (`SSHDC`, `SS48K`), Auto Lip Sync as `OPALS…`, tactile transducer (`CVTTR`) |
 
 - The X3600H also sends values the sheet does not offer: containment amount `PSCNTAMT 00` (Audyssey
   LFC off) and the IMAX filters at 70 Hz (`PSIMAXHPF 070`, `PSIMAXLPF 070`). Denon Control shows
@@ -118,13 +121,15 @@ were tried, the note says so:
 | Dirac slot | `PSDIRAC <n>`, `PSDIRAC OFF` | not in the sheet. A taken slot is echoed after ~70 ms, also when changing from one slot straight to another. A refused one is answered with `PSDIRAC OFF` within ~0.2 s, sometimes after an echo of the slot, and Dirac stays off; that was seen only after a change of the speaker layout, until the filters were exported from Dirac Live again. The active slot follows the source or quick select (`SITV` was followed by `PSDIRAC 2`, `SIMPLAY` and `MSQUICK3` by `PSDIRAC OFF`). Refusals first seen with the subwoofer mode set to directional (`SSSPCSWM DRC`) were the same lost filters after a layout change; the filters later survived a switch of the subwoofer mode (2026-12-16) |
 | Dirac slot per source | `PCDIRAC ?` | read only. One line per source and speaker preset: `PCDIRACTVSP1 2`, `PCDIRACCDSP1 OFF`, then `PCDIRAC END`. The list is right about 0.1–0.9 s after a slot is set, but the receiver never sends it by itself. It names a slot for presets without filters too. `PCBSC ?` (Bass Sync) and `PCSCH ?` (upscaler) work the same way, without the preset |
 | Dirac slot names of both presets | `PCDLS ?` | read only. Name, filter loaded and filter type per slot and speaker preset (`PCDLSSL1NAMESP2 …`); `OPDLS ?` covers only the active preset |
+| Setup of both speaker presets | `PCSPC ?`, `PCSCO ?`, `PCPAA ?`, `PCSWO ?`, `PCBEL ?`, `PCLFL ?`, `PCLDS ?` | read only, without switching the preset. One list with `SP1` or `SP2` in every name: speakers, connection, amp assignment, subwoofer mode, bass extraction, LFE low-pass, LFE distribution; ends with `<stem> END` |
+| Levels, crossovers and distances of a preset | `PCLEVSP1 ?`, `PCCFRSP2 ?`, `PCSDESP1SL1 ?` | read only. `SP1`/`SP2` is the preset, `SL1`–`SL3` the Dirac slot; without it the values without a filter. With a slot, distances are delays in 0.1 ms (`…STP 01S`). An empty slot answers as well, partly with old values: check `PCDLS ?` first. The receiver pauses up to 0.5 s inside such a list |
 | State of the Dirac filters | `SSPRS ?` | read only. Per speaker preset, `SSPRSPR1 NON` after a change of the speaker layout (measured with `SSSPCCEN`), also when the old layout was set again, and `SSPRSPR1 USE` once the filters were exported again. `USE` does not prove that filters are there: a preset without any reported it too. After such a change and a mains cut the filters were gone, while `OPDLS` still listed the slots |
 | Quick select recall | `MSQUICK<n>`, `Z2QUICK<n>` | 1–5 in the sheet; the device info gives `MaxQuickSelect` 4 on the X3800H and X3600H |
 | Sleep timer | `SLP<nnn>`/`SLPOFF`, `Z2SLP<nnn>`/`Z2SLPOFF` | 1–120 min |
 | LFE | `PSLFE <nn>` | `00`–`10` = 0 to −10 dB |
 | Channel level step | `CV<ch> UP`, `CV<ch> DOWN` | 0.5 dB; the answer is the whole level list `CV<ch> <nn>` … `CVEND` |
-| Dimmer | `DIM BRI`, `DIM DIM`, `DIM DAR`, `DIM OFF` | only `BRI` and `DAR` tried |
-| Auto standby | `STBY15M`, `STBY30M`, `STBY60M`, `STBYOFF` | only `15M` and `OFF` tried |
+| Dimmer | `DIM BRI`, `DIM DIM`, `DIM DAR`, `DIM OFF` | |
+| Auto standby | `STBY15M`, `STBY30M`, `STBY60M`, `STBYOFF` | |
 | Zone 2 tone | `Z2PSBAS <nn>`, `Z2PSTRE <nn>` | `40`–`60` = −10 to +10 dB; works with zone 2 off |
 | Zone 2 level | `Z2CVFL <nn>`, `Z2CVFR <nn>`, `Z2CV<ch> UP`/`DOWN` | `38`–`62` = −12 to +12 dB, whole dB, set directly (unlike the main zone); the echo lists both channels; works with zone 2 off; echo after 50–112 ms |
 | Speaker setup level | `SSLEV<ch> <nn>` | −12 to +12 dB in 0.5 dB; echo plus the mirrored `SSTTL<ch>` line; see [Speaker setup](#speaker-setup) |

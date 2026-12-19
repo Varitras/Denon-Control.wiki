@@ -105,7 +105,7 @@ helps to support a model we have no access to.
   pages, the older web interface (HTTPS, port 10443) is asked for each area's menu page, the pages
   those menus offer (without quick select, firmware, usage data, locks, save and load, reset,
   diagnostics, remote ID and Crestron) and a fixed set of global pages; the newer one (port 11080)
-  for a fixed list without diagnostics and firmware. On an AVR-X3600H the whole scan took about six
+  for a fixed list without diagnostics and firmware. On an AVC-X3800H the whole scan took about eight
   minutes.
 - It stops when someone switches the receiver or a zone on or off, or changes the main zone's
   source, volume or mute, and keeps what it has read.

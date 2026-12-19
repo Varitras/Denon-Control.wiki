@@ -65,8 +65,6 @@ Also not taken, with no echo and the value unchanged:
 - Audio Delay and Bass Sync were set at both ends and one step from the start; Effect Level at
   its lowest value (1) and one step from 10, Delay Time one step from 0 and from 30. Effect
   Level 15, Delay Time 300 and the values between were not set.
-- Dimmer `DIM DIM` and `DIM OFF`, and auto standby `STBY30M` and `STBY60M` (only `DIM BRI`,
-  `DIM DAR`, `STBY15M` and `STBYOFF` were sent). Denon Control offers all of them.
 - Quick select slot 5: the protocol sheet allows 1–5, the receivers report 4 slots.
 - Read value sets while the main zone is in standby.
 - Distances in feet on the AVR-X3600H: no recording with feet set; the app shows them and does
