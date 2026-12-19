@@ -160,9 +160,12 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   the receiver that the app does not offer stays in the list while it is the current one. An undo
   goes back to it only if the app can send it.
 
-The values from the receiver's setup menu are read once after connecting. A change made in that menu
-may show only after the next connection, or once you change that value in the app: the app then reads
-it again. A value the receiver does not tell is left out.
+The values from the receiver's setup menu on these cards are read after connecting and, while the main
+zone is on, every 30 seconds as long as they are shown. The receiver does not report a change made in
+that menu by itself, so it can take up to 30 seconds to show here. The speaker setup and Inputs windows
+read theirs when you open them. All Zone Stereo is the exception: the receiver reports when it starts
+and stops, so it shows within a few seconds. A value that cannot be read again keeps its last known
+state. A value the receiver does not tell is left out.
 
 ### Zone cards
 

@@ -74,7 +74,7 @@ Also not taken, with no echo and the value unchanged:
   bass settings, speaker outputs, the graphic EQ speakers and curves. They were only read. The
   AVC-X3800H did not take 80 as the main zone's volume limit, so that is shown only, too, and it did
   not take "off" for now playing on screen, so that is not offered.
-- Video Select switched on, All Zone Stereo running and an EQ curve that is not flat: never
+- Video Select switched on and an EQ curve that is not flat: never
   seen in a recording.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.
 - Audio Delay and Bass Sync were set at both ends and one step from the start; Effect Level at
