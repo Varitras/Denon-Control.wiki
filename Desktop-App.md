@@ -162,7 +162,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 
 The values from the receiver's setup menu on these cards are read after connecting and, while the main
 zone is on, every 30 seconds as long as they are shown. The receiver does not report a change made in
-that menu by itself, so it can take up to 30 seconds to show here. The speaker setup and Inputs windows
+that menu by itself, so it can take up to 30 seconds to show here. The
+receiver keeps a new value only once you leave that menu page. The speaker setup and Inputs windows
 read theirs when you open them. All Zone Stereo is the exception: the receiver reports when it starts
 and stops, so it shows within a few seconds. A value that cannot be read again keeps its last known
 state. A value the receiver does not tell is left out.
