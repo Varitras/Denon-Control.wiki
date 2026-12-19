@@ -62,9 +62,8 @@ Also not taken, with no echo and the value unchanged:
 - Headphone EQ with headphones connected.
 - Restorer and Center Spread in the `+DSur` combinations (`Multi In + DSurr` …): not tried.
 - The setup menu values the app can change were set on the AVC-X3800H only. Of the power-on volumes,
-  only 40, "last used" and (main zone) "mute" were set; the other numbers, and −20 dB as zone 2's
-  mute level, follow from them. Other models get the same choices, except for Auto Lip Sync on the
-  AVR-X3600H, which is shown only.
+  10, 40, 45 and 60, "last used" and (main zone) "mute" were set there. Other models get the same
+  choices, except for Auto Lip Sync on the AVR-X3600H, which is shown only.
 - That Auto Lip Sync is kept per source is taken from the owner's manual, not measured.
 - That the mute levels `040` and `060` mean −40 and −20 dB comes from another project's command table;
   how much they lower the sound was not measured.
