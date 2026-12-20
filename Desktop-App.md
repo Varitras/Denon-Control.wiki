@@ -19,7 +19,7 @@ connection returns.
 
 > This page describes the current source code. The download v0.9.24 does not yet have the settings from
 > the receiver's own setup menu: the HDMI control, Volume and On-screen display cards, and the values
-> from that menu on Zone 2, Device, Sound, Speaker setup and Inputs.
+> from that menu on Zone 2, Device, Sound, Speaker setup and Inputs. It has no **About** tab either.
 
 ## Tabs
 
@@ -362,7 +362,8 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 ## Settings
 
 **Settings** in the header opens a dialog with the choices that are remembered between runs, in
-the tabs **General**, **Appearance** and **Colours**; **Close** closes it.
+the tabs **General**, **Appearance** and **Colours**; **About** shows the version of the app, its
+licence and the address of the project page, to select and copy. **Close** closes it.
 
 **General**
 - **Language**: **Deutsch** or **English**; it changes at once.
