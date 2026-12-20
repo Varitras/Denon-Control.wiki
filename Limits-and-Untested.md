@@ -41,15 +41,18 @@ Also not taken, with no echo and the value unchanged:
   and setup locks, which exist only there.
 - The meaning of most Web Control codes must be taken from the web app's JavaScript.
 - Some commands answer only after more than a second: zone 2 power on, zone 2 source and zone 2
-  quick select (up to 2.15 s), main zone quick select (1.97 s), speaker preset (up to 1.94 s),
+  quick select (up to 2.15 s), the start of All Zone Stereo (2.19 s), main zone quick select
+  (1.97 s), speaker preset (up to 1.94 s),
   sound mode (up to 1.21 s) and main zone source (up to 1.2 s). A one-second confirmation window
   misses them.
 
 ## Not tested on hardware
 
 - Models other than the AVC-X3800H and the read-only AVR-X3600H.
-- On the X3600H, values it sends that the sheet does not offer (containment amount 0, IMAX filters at
-  70 Hz) are shown but never sent; whether it would take them is not tested.
+- On the X3600H, containment amount 0, which it sends although the sheet does not offer it, is shown
+  but never sent; whether it would take it is not tested.
+- The IMAX filters at 70 Hz were set on the AVC-X3800H only. The AVR-X3600H reports that value, and
+  its menu offers it, too.
 - The on-screen menu keys (`MN…`) only on the AVC-X3800H, and not with the main zone in standby.
   Whether a menu timeout or standby sends `MNMEN OFF` is not known. Enter and Left/Right inside
   the menu were not watched on the TV. Whether the arrows of the CH Level overlay change
@@ -64,16 +67,23 @@ Also not taken, with no echo and the value unchanged:
 - Headphone EQ with headphones connected.
 - Restorer and Center Spread in the `+DSur` combinations (`Multi In + DSurr` …): not tried.
 - The setup menu values the app can change were set on the AVC-X3800H only. Of the power-on volumes,
-  10, 40, 45 and 60, "last used" and (main zone) "mute" were set there. Other models get the same
-  choices, except for Auto Lip Sync on the AVR-X3600H, which is shown only.
+  10, 40, 45 and 60, "last used" and (main zone) "mute" were set there; of zone 2's fixed levels only
+  40. Other models get the same choices, except for Auto Lip Sync and the main zone's volume limit on
+  the AVR-X3600H, which are shown only.
+- What zone 2's volume is, and whether it can still be changed, while its level is fixed. The app
+  leaves the volume control as it is.
+- A main zone volume limit below the current volume.
+- All Zone Stereo was started with zone 2 off, and stopped with zone 2 as the start had left it.
+  Starting it with zone 2 already on was not tried, nor was what the receiver does with other zone 2
+  or sound mode commands during the two seconds of the start; Denon Control sends those afterwards.
+- TV audio switching, power-off control and power saving as sets while HDMI control is off.
 - That Auto Lip Sync is kept per source is taken from the owner's manual, not measured.
 - That the mute levels `040` and `060` mean −40 and −20 dB comes from another project's command table;
   how much they lower the sound was not measured.
-- Setting the other values the app shows from the receiver's setup menu: All Zone Stereo, zone 2
-  level mode, Video Select, HDMI control, TV format, trigger, time zone, network control, LFE and
-  bass settings, speaker outputs, the graphic EQ speakers and curves. They were only read. The
-  AVC-X3800H did not take 80 as the main zone's volume limit, so that is shown only, too, and it did
-  not take "off" for now playing on screen, so that is not offered.
+- Setting the other values the app shows from the receiver's setup menu: Video Select,
+  ARC, HDMI pass-through and its source, source selection by remote, TV format, trigger, time zone,
+  network control, LFE and bass settings, speaker outputs, the graphic EQ speakers and curves. They
+  were only read. The AVC-X3800H did not take "off" for now playing on screen, so that is not offered.
 - Video Select switched on and an EQ curve that is not flat: never
   seen in a recording.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.

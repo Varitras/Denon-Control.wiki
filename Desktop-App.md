@@ -128,9 +128,13 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
     dimmed, under "Last read at hh:mm, could not be read since". If the receiver answers none
     of these reads after connecting, only the HDCP and format rows are shown.
 
-- **HDMI control**, a card of its own, shown only: HDMI control, ARC, TV audio switching, power-off
-  control, pass-through and its source, power saving and source selection by remote in standby.
-  Values the receiver keeps but does not use while HDMI control is off are greyed; hover to read why.
+- **HDMI control**, a card of its own:
+  - HDMI control, on or off. Switching it on asks first, because the TV can then switch on or off or
+    change its source.
+  - While HDMI control is on, these can be changed: TV audio switching, power-off control (all, video
+    or off) and power saving.
+  - Shown only: ARC, pass-through and its source, and source selection by remote in standby.
+  - Values the receiver keeps but does not use while HDMI control is off are greyed; hover to read why.
 
 ### Zone 2
 
@@ -139,9 +143,14 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   levels −12 to +12 dB). Channels (stereo or mono), high-pass filter, HDMI audio and auto
   standby: a choice. All of these work while zone 2 is off and appear once the receiver has
   reported them.
-- From the receiver's setup menu: the zone's volume limit (70 or 80), power-on volume (last used,
-  or 10 to 60 in steps of 5) and mute level (full mute, −40 dB or −20 dB).
-- Shown only: All Zone Stereo and the zone's level mode.
+- From the receiver's setup menu: whether the zone's volume is variable or fixed (at 10 to 60 in
+  steps of 5), volume limit (70 or 80), power-on volume (last used, or 10 to 60 in steps of 5) and
+  mute level (full mute, −40 dB or −20 dB).
+- All Zone Stereo, on or off. Starting it asks first: zone 2 switches on and plays the main zone's
+  source, and the main zone changes to the sound mode All Zone Stereo. It takes about two seconds
+  and starts only while the main zone is on. Stopping it switched zone 2 off again (tried with zone 2
+  off before the start). Switching zone 2 off does not end it, switching the main zone off does. While
+  it runs the receiver takes no other sound mode, so the sound mode is greyed.
 
 ### Device
 
@@ -154,9 +163,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 - Also shown only: trigger output 1, what switches it ("13 of 15 on"; hover for the list), the
   time zone and network control in standby.
 - **Volume**, a card of its own with values from the receiver's setup menu: the main zone's volume
-  display (absolute or relative), power-on volume (last used, mute, or 10 to 60 in steps of 5) and
-  mute level (full mute, −40 dB or −20 dB). The volume limit is shown only. The limit in the
-  device info window is the one in effect now and can be lower.
+  display (absolute or relative), power-on volume (last used, mute, or 10 to 60 in steps of 5), mute
+  level (full mute, −40 dB or −20 dB) and volume limit (60, 70, 80 or off; shown only on the
+  AVR-X3600H). The limit in the device info window is the one in effect now and can be lower.
 - **On-screen display**, a card of its own: where the volume appears (bottom, top or off),
   information and what is playing in the picture (always or for 30 seconds), the screen saver and
   21:9 mode. The TV format is shown only.
@@ -164,8 +173,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   the receiver that the app does not offer stays in the list while it is the current one. An undo
   goes back to it only if the app can send it.
 
-The values from the receiver's setup menu on these cards are read after connecting and, while the main
-zone is on, every 30 seconds as long as they are shown. The receiver does not report a change made in
+The values from the receiver's setup menu on these cards are read after connecting and every 30 seconds
+as long as they are shown, in standby too. The receiver does not report a change made in
 that menu by itself, so it can take up to 30 seconds to show here. The screen saver, for example, is
 kept by the receiver only once you leave its menu page. The speaker setup and Inputs windows read
 theirs when you open them. All Zone Stereo is the exception: the receiver reports when it starts and
@@ -523,7 +532,10 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
   receiver would switch zone 2 on; the entry says "Zone 2 is not on".
 - When the last read left a value out, the app does not know what a change replaced, and the
   entry offers no undo.
-- An undo that would switch the receiver to standby asks first, like the power button.
+- An undo that would switch the receiver to standby asks first, like the power button. So does one
+  that would start All Zone Stereo or switch HDMI control on.
+- All Zone Stereo is not started by an undo while the main zone is off, and the settings that need
+  HDMI control are not taken back while it is off; the entry says what has to be on.
 - Taking back the removal of a connector also puts back the input mode you had set, which the
   receiver resets to AUTO when the connector returns.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further
