@@ -145,7 +145,9 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   reported them.
 - From the receiver's setup menu: whether the zone's volume is variable or fixed (at 10 to 60 in
   steps of 5), volume limit (70 or 80), power-on volume (last used, or 10 to 60 in steps of 5) and
-  mute level (full mute, −40 dB or −20 dB).
+  mute level (full mute, −40 dB or −20 dB). While the volume is fixed, the limit and the power-on
+  volume are greyed and cannot be changed; hover to read why. The receiver's own menu offers them
+  only with a variable volume, too.
 - All Zone Stereo, on or off. Starting it asks first: zone 2 switches on and plays the main zone's
   source, and the main zone changes to the sound mode All Zone Stereo. It takes about two seconds
   and starts only while the main zone is on. Stopping it switched zone 2 off again (tried with zone 2
@@ -204,7 +206,8 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 - The main zone's source list ends with the sources hidden on the receiver.
 - Zone 2's source list includes **Follow main zone**; TV is not offered (zone 2 has no TV
   input). The source can only be changed while zone 2 is on, because a source command switches
-  zone 2 on.
+  zone 2 on. For the same reason it waits while All Zone Stereo starts or stops and while zone 2 or
+  the whole receiver is being switched.
 - With **Show names from the receiver** (see [[Settings|Desktop-App#settings]]), a zone renamed
   on the receiver titles its card, a renamed main zone quick select slot labels its button, and
   hovering over a slot shows its name and source. Factory names keep the app's own labels;
@@ -414,7 +417,7 @@ settings…** first.
 | Remote (header) | A small window with the keys of the receiver's on-screen menu and the main zone's volume; see [Remote](#remote). Stays in the header; with words only in a very small window it shows its symbol |
 | Device info… (header) | Model, MAC address, serial number, firmware versions, volume limit, volume display |
 | Dirac details… (header) | Dirac models: every slot with filter type, gain and delay per channel (read when opened). When the receiver holds no filter data, the window says so; see [[Dirac no longer works\|Troubleshooting#dirac-no-longer-works]] |
-| Speaker setup… (header) | Configuration (in the receiver menu's words, e.g. Front Yes, Subwoofer 2 speakers; the subwoofer layout only in Directional mode; unknown tokens as received); level (0.5 dB) and distance (in the receiver's unit) per present speaker; subwoofer output and LFE low-pass, LFE distribution, bass extraction, speaker outputs, amplifier assignment, distance to the ceiling for Dolby speakers and the graphic EQ curves, all shown only; crossover per group (Full Band shown only, also for Large speakers without a subwoofer; the choices follow the model, the AVR-X3600H has no 70 Hz); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; while a speaker preset or Dirac slot switch is on its way, after a source change until the receiver reports or lists the new source's Dirac slot (the app asks for it if needed; not before the device information is read), or while the receiver is not connected the controls are greyed and the window says why; distances shown only when the Web Control page cannot be read, and in feet unless the page names the 30.48 cm foot (the AVR-X3600H's own conversion is shown, an unknown one as the raw value); read again after a reconnect or a speaker preset or Dirac slot switch; a value whose list the receiver did not answer in the last read is greyed "not read" and cannot be changed until a read answers it; a receiver that answers no setup query gets a plain hint |
+| Speaker setup… (header) | Configuration (in the receiver menu's words, e.g. Front Yes, Subwoofer 2 speakers; the subwoofer layout only in Directional mode; unknown tokens as received); level (0.5 dB) and distance (in the receiver's unit) per present speaker; subwoofer output and LFE low-pass, LFE distribution, bass extraction, speaker outputs, amplifier assignment, distance to the ceiling for Dolby speakers and the graphic EQ curves, all shown only; crossover per group (Full Band shown only, also for Large speakers without a subwoofer or with the subwoofer output on LFE; the choices follow the model, the AVR-X3600H has no 70 Hz); tactile transducer level and low-pass. Changeable, also under Dirac with a warning; while a speaker preset or Dirac slot switch is on its way, after a source change until the receiver reports or lists the new source's Dirac slot (the app asks for it if needed; not before the device information is read), or while the receiver is not connected the controls are greyed and the window says why; distances shown only when the Web Control page cannot be read, and in feet unless the page names the 30.48 cm foot (the AVR-X3600H's own conversion is shown, an unknown one as the raw value); read again after a reconnect or a speaker preset or Dirac slot switch; a value whose list the receiver did not answer in the last read is greyed "not read" and cannot be changed until a read answers it; a receiver that answers no setup query gets a plain hint |
 | Inputs… (header) | Per source: name (16 characters at most), HDMI, digital and analogue connector, analogue video connector (shown only), input mode, shown in the source list or hidden ("–" while unknown), level (−12 to +12 dB). Leaving the front HDMI socket warns that the app cannot choose it again. Changes are collected and sent with **Apply**; a value the receiver changed meanwhile, also while Apply is still sending, is not sent and marked, one it did not take is marked "Not taken". Changing a connector can make the receiver change that source's input mode by itself; Apply sends the connector first and then the input mode you chose, unless the receiver already set that one; the history lists both either way. If you change only the connector, the history also lists the input mode the receiver set by itself right after, so an undo restores both. **Apply** is off while the receiver is not connected; your changes stay, and after a reconnect only those whose value the receiver changed meanwhile are dropped and marked. If the connection drops while Apply sends, the rest is not sent and stays for the next Apply; a connector change the receiver's web interface can no longer check after a reconnect stays too, marked "Cannot be checked". A value the receiver did not answer in the last read is greyed "not read" and cannot be changed; a change you made to it before stays, is marked "Cannot be checked" and is sent only once a read answers it; while all your changes wait like this, **Apply** is off. **Read again** reads the receiver once more without closing the window, so such a change does not have to wait for a reconnect: your changes stay, those whose value the receiver changed meanwhile are dropped and marked, the others can be sent once the new read answers their value; if it does not, they stay marked "Cannot be checked". It is off while Apply sends, while a question is open and while the receiver is not connected. A connector may serve two sources; the receiver allows it. Input modes other than AUTO, HDMI and eARC are shown only. Without the receiver's web interface the connectors are shown only. **Reset connectors…** and **Reset names…** restore the receiver's factory settings after a confirmation; afterwards a name that stayed is marked "Not reset" (or "Reset cannot be checked" where the web interface does not tell the receiver's own name), while a connector reset cannot be checked |
 | History (header) | Changes of this session, with an undo where the value before is known; see [History](#history) |
 | All settings… (header) | Every setup value the receiver lists; see [All settings](#all-settings) |
@@ -515,9 +518,10 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
   changed by itself because the undo set a connector of that source back does not count. If the
   receiver already has the input mode from before then, the app does not set it again, but the
   undo entry still lists it, so undoing that undo sets the input mode too.
-- For a source or speaker value, the app first reads it from the receiver, then asks if it
-  differs. If the receiver does not answer, the question shows the value as unknown. While it
-  reads, the entry says "Reading…".
+- For a source or speaker value and for a value of the receiver's setup menu, the app first reads
+  it from the receiver, then asks if it differs. If the receiver does not answer, the question shows
+  the value as unknown. While it reads, the entry says "Reading…". All Zone Stereo is not read
+  first, because the receiver reports it by itself.
 - A speaker setting (level, distance, crossover, tactile transducer) cannot be taken back
   while another speaker preset or another Dirac slot is active, because each keeps its own
   speaker values; the entry says "Another speaker preset, Dirac slot or distance unit is active
@@ -535,7 +539,8 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
 - An undo that would switch the receiver to standby asks first, like the power button. So does one
   that would start All Zone Stereo or switch HDMI control on.
 - All Zone Stereo is not started by an undo while the main zone is off, and the settings that need
-  HDMI control are not taken back while it is off; the entry says what has to be on.
+  HDMI control are not taken back while it is off; the entry says what has to be on. Zone 2's volume
+  limit and power-on volume are not taken back while its volume is fixed.
 - Taking back the removal of a connector also puts back the input mode you had set, which the
   receiver resets to AUTO when the connector returns.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further

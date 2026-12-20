@@ -150,7 +150,7 @@ were tried, the note says so:
 | Volume settings | `SSVCTZMADIS ABS`/`REL`, `SSVCTZMAPON LAS`/`MUT`/`<nn>`, `SSVCTZMAMLV MUT`/`040`/`060`, `SSVCTZ2SLIM 070`/`080`, `SSVCTZ2SPON LAS`/`<nn>`, `SSVCTZ2SMLV MUT`/`040`/`060` | the same line after 0.02–0.1 s. Power-on volumes have two digits; `10`, `40`, `45` and `60` were set. `040` is −40 dB, `060` is −20 dB |
 | Volume limit, main zone | `SSVCTZMALIM 60`/`70`/`80`/`OFF` | two digits, unlike zone 2; `080` got no answer and changed nothing. `MVMAX` with the new limit comes first, the same line 0.03–0.07 s later. Set on the X3800H; the X3600H reports three digits and was not tried |
 | Level, zone 2 | `SSVCTZ2SLEV VAR`/`<nn>` | the same line after 0.11–0.12 s; `40` and `VAR` were set |
-| All Zone Stereo | `MNZST ON`/`OFF` | X3800H, with zone 2 off before. `ON`: `Z2ON` after 0.05 s in one run and 2.1–2.5 s in others, `MSALL ZONE STEREO` after 2.07 s, zone 2's new source (the main zone's) after 2.11 s and `MNZST ON` after 2.19 s, then sound lines, the menu list and `MVMAX 98`. `MVMAX` was 98 or 97 while it ran. `Z2OFF` does not end it (`MNZST?` still says `ON`), a sound mode set is not taken meanwhile, and `ZMOFF` ends it without a `MNZST` line. `OFF`: `Z2OFF`, the old sound mode, zone 2's old source and `MNZST OFF` within 0.18 s |
+| All Zone Stereo | `MNZST ON`/`OFF` | X3800H, with zone 2 off before. `ON`: `Z2ON` after 0.05 s in one run and 2.1–2.5 s in others, `MSALL ZONE STEREO` after 2.07 s, zone 2's new source (the main zone's) after 2.11 s and `MNZST ON` after 2.19 s, then sound lines, the menu list and `MVMAX 98`. `MVMAX` was 98 or 97 while it ran. `Z2OFF` does not end it (`MNZST?` still says `ON`), a sound mode set is not taken meanwhile, and `ZMOFF` ends it (`MNZST OFF` after 0.83 s in one run). `OFF`: `Z2OFF`, the old sound mode, zone 2's old source and `MNZST OFF` within 0.18 s |
 | HDMI control | `SSHOSCON ON`/`OFF`; with control on also `SSHOSTAS ON`/`OFF`, `SSHOSCONPOF ALL`/`VDO`/`OFF`, `SSHOSCONPSV ON`/`OFF` | X3800H: the same line after 0.1–0.33 s, then the `MVMAX 98` pair. `SSHOSCON ON` also sends `SDAUTO` and the `SSIPM` list before its own line. The last three were set with control on only |
 | On-screen display and menu language | `SSOSDVOL BOT`/`TOP`/`OFF`, `SSOSDTXT ON`/`OFF`, `SSOSDPBS ALW`/`30S`, `SSOSDSCR ON`/`OFF`, `SSOSD219 ON`/`OFF`, `SSLAN DEU`/`ENG` | the same line; `SSOSDPBS OFF` got no answer and changed nothing |
 | Auto Lip Sync | `OPALSSET ON`/`OFF` | the whole `OPALS` block, then the `MVMAX 98` pair; on the X3800H. `OPALSDSP` still has its old value in this answer. The X3600H's `SSALSSET` was never tried |
@@ -299,9 +299,10 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
   not offered) gets no echo and leaves the value unchanged.
 - After every distance or crossover change, a speaker preset switch and most read value sets
   (see the set table) the receiver sends `MVMAX 98` and its real volume limit 0.3–1.9 s later;
-  changes close together share one such pair. No line before the 98 says which set caused it.
-  Denon Control holds a `MVMAX 98` back for 3 s and drops it when another limit follows, so the
-  volume ceiling never jumps; a limit of 98 that stands alone is taken after the 3 s.
+  changes close together share one such pair. The real limit came up to 3.5 s after the 98 when
+  All Zone Stereo started and up to 5.31 s after it when the main zone was switched on (X3800H).
+  No line before the 98 says what caused it. Denon Control holds a `MVMAX 98` back for 6 s and
+  drops it when another limit follows; a limit of 98 that stands alone is taken after the 6 s.
 
 ### Speaker configuration tokens (`SSSPC`)
 
@@ -315,7 +316,7 @@ Not in the sheet. `SSSPC ?` lists the speaker configuration (`SSSPCFRO YES`, `SS
 | `SWF` | `2SP` | Subwoofer: 2 speakers | Receiver menu photo |
 | `SWF` | `NON` | No subwoofer (reading); Denon Control treats `NO` the same | Recordings |
 | `SBK` | `NON` | No surround back speakers (AVR-X3600H, followed by `1SP`; the count does not mean present) | Recordings |
-| `FRO`, `CEN`, `SUA` | `LAR` / `SMA` | Large / small speaker (AVR-X3600H); a Large group without a subwoofer plays Full Band whatever `SSCFR` stores | Recordings, Denon manual |
+| `FRO`, `CEN`, `SUA` | `LAR` / `SMA` | Large / small speaker (AVR-X3600H); a Large group without a subwoofer, or with the subwoofer output on LFE (owner's manual), plays Full Band whatever `SSCFR` stores | Recordings, Denon manual |
 | `SWM` | `STD` | Subwoofer mode: Standard | Receiver menu photo |
 | `SWM` | `DRC` | Subwoofer mode: Directional | Receiver menu, read 2026-12-13 |
 | `SWL` | `2LR` | Subwoofer layout: left/right (menu shows it only in Directional mode) | Receiver menu (Left/Right under "Directional"), recordings |
