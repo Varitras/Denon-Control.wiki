@@ -13,8 +13,7 @@ any line break, as a last line of defence.
 
 ## Not accepted over the network (tested state)
 
-Dynamic EQ, Dynamic Volume, MultEQ, reference level, Cinema EQ, loudness management, dynamic
-compression and ECO: no echo, value unchanged (details in [[Device-Behaviour]]). The same for
+Dynamic EQ, Dynamic Volume, MultEQ, reference level and ECO: no echo, value unchanged (details in [[Device-Behaviour]]). The same for
 eight sound details (Headphone EQ, Audyssey LFC, Containment Amount, Neural:X, Dialog Control,
 the Auro-Matic settings) in the eight basic modes and the three upmixers tried,
 and for video processing (`VSVPMGAME`), speaker selection (`PSSP:FL`) and front speakers
@@ -58,7 +57,8 @@ Also not taken, with no echo and the value unchanged:
   the menu were not watched on the TV. Whether the arrows of the CH Level overlay change
   levels, and whether the receiver reports such levels as lines, was not tried.
 - Any write on a receiver with a calibrated, active Audyssey.
-- Cinema EQ, loudness management and dynamic compression with Dolby or DTS multichannel input.
+- Setting Cinema EQ, loudness management and dynamic compression with anything but Dolby TrueHD
+  (taken) and stereo PCM (ignored), for example DTS, on the AVC-X3800H.
 - Standby with Network Control "Off in standby" (expected: network down).
 - Whether a wake with `PWON` still hangs UPnP (a wake with `ZMON` did not, twice).
 - Setting the sound details without an echo while a DTS:X or Auro-3D stream plays. Both were

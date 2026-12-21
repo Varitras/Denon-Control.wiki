@@ -77,14 +77,15 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   [[Dirac no longer works|Troubleshooting#dirac-no-longer-works]]).
 - Tone control, bass, treble, subwoofer levels and mode, LFE (0 to −10 dB), and the channel
   levels the receiver has reported (steps of 0.5 dB within −12 to +12 dB).
-- Shown only: Dynamic EQ, Dynamic Volume, MultEQ, Reference level offset, Cinema EQ, Dynamic
-  compression, Loudness management. The receiver does not accept these over the network in the
+- Shown only: Dynamic EQ, Dynamic Volume, MultEQ, Reference level offset. The receiver does not accept these over the network in the
   tested state (see [[Limits-and-Untested]]). When Audyssey is not calibrated, one note replaces
   them.
 - Sound details:
   - a choice: Dialogue Enhancer, Speaker Virtualizer, Restorer, Center Spread (in Dolby Surround
     only), Graphic EQ (only while the receiver offers it: measured with Dirac off; left out
-    otherwise) and the IMAX settings;
+    otherwise), the IMAX settings, Dynamic compression, Loudness management and Cinema EQ. Which
+    of the last three the receiver offers depends on the sound signal: with Dolby TrueHD all
+    three, with multichannel PCM only Cinema EQ (AVC-X3800H);
   - steps: Audio delay (1 ms), Bass Sync, Effect level and Delay time (1 ms);
   - shown only, because the receiver takes no set for them (see [[Limits-and-Untested]]):
     Headphone EQ, Audyssey LFC and Containment amount, Neural:X, Dialog control and the
@@ -95,7 +96,7 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 
   A detail the receiver says is not available in the current mode is left out; one it says
   cannot be adjusted now is shown only. This is read again after a change of sound mode, Dirac
-  slot, MultEQ or a sound detail.
+  slot, MultEQ, the sound signal or a sound detail.
 
 ### Signal and picture
 

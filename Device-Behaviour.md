@@ -37,7 +37,7 @@ commands produced **no line at all for 5 s** and the value stayed unchanged:
 | Command | Likely reason |
 |---|---|
 | `PSDYNEQ`, `PSDYNVOL`, `PSMULTEQ:`, `PSREFLEV` | Audyssey not calibrated on this receiver (see [[HTTP-and-Web-Control]]) |
-| `PSCINEMA EQ.`, `PSLOM`, `PSDRC` | not verified; possibly only active with matching multichannel formats |
+| `PSCINEMA EQ.`, `PSLOM`, `PSDRC` | depends on the sound signal: with Dolby TrueHD the same receiver takes all three (see [[Telnet-Protocol]], sound details) |
 | `ECOON`/`ECOAUTO`/`ECOOFF` | not verified |
 
 The same Audyssey commands were also ignored with Dirac Live active.

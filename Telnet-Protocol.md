@@ -78,7 +78,7 @@ nothing: a key counts as done once it is written.
 | `SSHDM ?`, `SSDIN ?`, `SSANA ?` | per source the HDMI (`HD1`…), digital (`CO1`, `OP2`…) and analogue (`AN1`…) connector, `OFF` for none |
 | `SSIPM ?`, `SSSLV ?` | per source the input mode (`AUTO`, `HDMI`, `EARC`…) and the level (`50` = 0 dB, one step per dB) |
 | `PSDIRAC ?`, `OPDLS ?` | active Dirac slot; Dirac slot list |
-| `PSLFE ?`, `PSDRC ?`, `ECO?`, `DIM ?`, `STBY?`, `Z2QUICK ?` | LFE, dynamic compression, ECO, dimmer, auto standby, zone 2 quick select |
+| `PSLFE ?`, `ECO?`, `DIM ?`, `STBY?`, `Z2QUICK ?` | LFE, ECO, dimmer, auto standby, zone 2 quick select |
 | `MNZST?` | All Zone Stereo, `MNZST ON` or `MNZST OFF`, then sound lines. Written without a space; `MNZST ?` gets no answer. Started at the receiver, it sends `MSALL ZONE STEREO`, `MNZST ON` and `OPZSTZ2S ON` and switches zone 2 on with the main zone's source; stopping switches zone 2 off and gives it its old source back |
 | `SSVCTZMA ?`, `SSVCTZ2S ?` | volume settings of the main zone and zone 2: scale (`DIS`, main zone), level (`LEV`, zone 2: `VAR` or a fixed volume), limit (`LIM`), mute level (`MLV`), power-on volume (`PON`). `SSVCTZ ?` alone gets no answer |
 | `SYSDA ?` | input audio format in words |
@@ -94,7 +94,7 @@ nothing: a key counts as done once it is written.
 | `OPSMLALL ?`, `SSSMG ?` | the sound mode menu and its current category (see below) |
 | `VSMONI ?`, `VSAUDIO ?`, `VSVPM ?`, `VSSCH ?`, `SD?`, `BTTX ?`, `SPPR ?`, `PSSP: ?`, `PSFRONT?` | HDMI output, HDMI audio output, video processing, upscaler, input mode, Bluetooth transmitter and output (two lines), speaker preset, speaker selection, front speakers (`PSFRONT?` also sends `SSFRSDST`) |
 | `Z2PSBAS ?`, `Z2PSTRE ?`, `Z2CV?`, `Z2CS?`, `Z2HPF?`, `Z2HDA?`, `Z2STBY?` | zone 2 bass, treble, front left and right level (`Z2CV?` answers both lines), stereo/mono, high-pass filter, HDMI audio, auto standby; all answered with zone 2 off |
-| `PSDEH ?`, `PSDELAY ?`, `PSBSC ?`, `PSGEQ ?`, `PSHEQ ?`, `PSRSTR ?`, `PSLFC ?`, `PSCNTAMT ?`, `PSCES ?`, `PSSPV ?`, `PSNEURAL ?`, `PSDIC ?`, `PSIMAX ?`, `PSIMAXAUD ?`, `PSIMAXHPF ?`, `PSIMAXLPF ?`, `PSIMAXSWO ?`, `PSEFF ?`, `PSDEL ?`, `PSAUROPR ?`, `PSAUROST ?`, `PSAUROMODE ?` | the sound details (see below); `PSRSZ ?` answered nothing |
+| `PSDEH ?`, `PSDELAY ?`, `PSBSC ?`, `PSGEQ ?`, `PSHEQ ?`, `PSRSTR ?`, `PSLFC ?`, `PSCNTAMT ?`, `PSCES ?`, `PSSPV ?`, `PSNEURAL ?`, `PSDIC ?`, `PSIMAX ?`, `PSIMAXAUD ?`, `PSIMAXHPF ?`, `PSIMAXLPF ?`, `PSIMAXSWO ?`, `PSEFF ?`, `PSDEL ?`, `PSAUROPR ?`, `PSAUROST ?`, `PSAUROMODE ?`, `PSDRC ?`, `PSLOM ?`, `PSCINEMA EQ. ?` | the sound details (see below); `PSRSZ ?` answered nothing |
 
 77 of 122 tried queries answered on the X3800H.
 
@@ -144,7 +144,7 @@ were tried, the note says so:
 | Speaker distance | `SSSDE<ch> <nnnn>` | raw in the unit of the Web Control distances page |
 | Crossover | `SSCFR<group> <nnn>` | 40, 60, 70 (not on the AVR-X3600H), 80, 90, 100, 110, 120, 150, 180, 200, 250 Hz; the answer can also be `FUL` (Full Band, after a speaker preset switch), never set |
 | Tactile transducer | `SSTTRLEV <nn>`, `SSTTRLPF <nnn>` | the answer is the whole `SSTTR` block |
-| Sound details | `PSDEH OFF/LOW/MED/HIGH`, `PSDELAY <nnn>`, `PSBSC <nn>`, `PSGEQ ON/OFF`, `PSSPV ON/OFF`, `PSIMAX AUTO/OFF`, `PSIMAXAUD AUTO/MANUAL`, `PSIMAXHPF <nnn>`, `PSIMAXLPF <nnn>`, `PSIMAXSWO LFE/L+M`, `PSEFF <nn>`, `PSDEL <nnn>`, `PSRSTR OFF/LOW/MED/HI`, `PSCES ON/OFF` | the answer form; Audio Delay 0–500 ms, Bass Sync 0–16, the IMAX filters only the frequencies of their query answer, every value of the range tried, and 70 Hz, which the sheet leaves out; Graphic EQ only with Dirac off and MultEQ off; Effect Level only in Rock Arena, Jazz Club, Video Game and Mono Movie, Delay Time only in Matrix (where AppCommand0300 gives `control=2`); Restorer in Dolby Surround, DTS Neural:X and DTS Virtual:X (AppCommand0300 `control=2` there, 1 in the basic modes); Center Spread only in Dolby Surround, as the manual says, although AppCommand0300 reports `cspread` with `control=0` on the X3800H (the X3600H reports `control=2` there) |
+| Sound details | `PSDEH OFF/LOW/MED/HIGH`, `PSDELAY <nnn>`, `PSBSC <nn>`, `PSGEQ ON/OFF`, `PSSPV ON/OFF`, `PSIMAX AUTO/OFF`, `PSIMAXAUD AUTO/MANUAL`, `PSIMAXHPF <nnn>`, `PSIMAXLPF <nnn>`, `PSIMAXSWO LFE/L+M`, `PSEFF <nn>`, `PSDEL <nnn>`, `PSRSTR OFF/LOW/MED/HI`, `PSCES ON/OFF`, `PSDRC OFF/AUTO/LOW/MID/HI`, `PSLOM ON/OFF`, `PSCINEMA EQ.ON/OFF` (no space) | the answer form; Audio Delay 0–500 ms, Bass Sync 0–16, the IMAX filters only the frequencies of their query answer, every value of the range tried, and 70 Hz, which the sheet leaves out; Graphic EQ only with Dirac off and MultEQ off; Effect Level only in Rock Arena, Jazz Club, Video Game and Mono Movie, Delay Time only in Matrix (where AppCommand0300 gives `control=2`); Restorer in Dolby Surround, DTS Neural:X and DTS Virtual:X (AppCommand0300 `control=2` there, 1 in the basic modes); Center Spread only in Dolby Surround, as the manual says, although AppCommand0300 reports `cspread` with `control=0` on the X3800H (the X3600H reports `control=2` there) |
 | Zone 2 settings | `Z2CSST`/`MONO`, `Z2HPFON`/`OFF`, `Z2HDA THR`/`PCM`, `Z2STBY2H`/`4H`/`8H`/`OFF` | works with zone 2 off |
 | HDMI and video | `VSSCHAUTO`/`OFF`, `VSMONIAUTO`/`1`/`2`, `VSAUDIO AMP`/`TV` | |
 | Volume settings | `SSVCTZMADIS ABS`/`REL`, `SSVCTZMAPON LAS`/`MUT`/`<nn>`, `SSVCTZMAMLV MUT`/`040`/`060`, `SSVCTZ2SLIM 070`/`080`, `SSVCTZ2SPON LAS`/`<nn>`, `SSVCTZ2SMLV MUT`/`040`/`060` | the same line after 0.02–0.1 s. Power-on volumes have two digits; `10`, `40`, `45` and `60` were set. `040` is −40 dB, `060` is −20 dB |
@@ -212,7 +212,8 @@ current category only.
 
 Dialogue Enhancer, Audio Delay, Bass Sync, Graphic EQ, Headphone EQ, Restorer, Audyssey LFC and
 Containment Amount, Center Spread, Speaker Virtualizer, Neural:X, Dialog Control, the IMAX
-settings, Effect Level, Delay Time and the Auro-Matic settings each answer their query with one
+settings, Effect Level, Delay Time, the Auro-Matic settings, Dynamic Compression, Loudness
+Management and Cinema EQ each answer their query with one
 line in the sheet's format, for example `PSDEH OFF`, `PSDELAY 000`, `PSIMAXHPF 080`.
 
 - Telnet reports a value even when the function does not apply in the current mode. Whether it
@@ -232,7 +233,11 @@ line in the sheet's format, for example `PSDEH OFF`, `PSDELAY 000`, `PSIMAXHPF 0
   Auro-2D Surround, Dolby Surround, DTS Neural:X and DTS Virtual:X. The manual ties Neural:X to the
   DTS:X mode, Dialog Control to a DTS:X signal, Graphic EQ to MultEQ XT32 off, LFC to Audyssey, and
   Auro-Matic also to Auro-2D Surround, where it was not taken.
-- Restorer sets are followed by the `MVMAX 98` pair too.
+- Dynamic Compression, Loudness Management and Cinema EQ depend on the sound signal. With Dolby
+  TrueHD AppCommand0300 gave all three `control=2`, and every value was echoed after about 30 ms
+  and read back. With multichannel PCM only Cinema EQ had `control=2`, the other two 0. With stereo
+  PCM sets of all three were ignored (of `PSDRC` only `AUTO` was tried). All on the AVC-X3800H; DTS was not tried.
+- Restorer and Loudness Management sets are followed by the `MVMAX 98` pair too.
 - A sound mode set is followed by the `MVMAX 98` pair too. `VSMONI2` switched the sound mode to
   Stereo. `MSMULTI CH IN` got no answer after Auro-2D Surround with a multichannel PCM signal (the
   receiver stayed in Auro-2D Surround).
