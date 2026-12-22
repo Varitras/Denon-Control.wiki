@@ -108,8 +108,10 @@ The X3600H (read only, about 200 queries on 2026-12-17) differs:
   LFC off), which Denon Control shows but never sends, and the IMAX filters at 70 Hz
   (`PSIMAXHPF 070`, `PSIMAXLPF 070`), which the X3800H takes as a set.
 - Its front HDMI input is `FRO` in the connector list (`SSHDMAUX1 FRO`).
-- Its colour space code 1 is YCbCr 4:2:2 (`SSINFSIGCOS 11`), and its HDR value comes with spaces
-  (`SSINFSIGHDR I --- `).
+- Its colour space code 1 is YCbCr 4:2:2 (`SSINFSIGCOS 11`). With an HDR10 film it sent code 9
+  (`SSINFSIGCOS 99`), which its own web page names BT.2020. The X3800H reports BT.2020 separately, as
+  colorimetry (`SSINFSIGECI 55`).
+- Without HDR its HDR value comes with spaces (`SSINFSIGHDR I --- `).
 
 ## Set commands verified on the device
 
