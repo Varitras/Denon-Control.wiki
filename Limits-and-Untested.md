@@ -65,7 +65,8 @@ Also not taken, with no echo and the value unchanged:
   only read; with Auro-3D, AppCommand0300 kept the Auro-Matic preset and strength unavailable
   even in Auro-2D Surround.
 - Headphone EQ with headphones connected.
-- Restorer and Center Spread in the `+DSur` combinations (`Multi In + DSurr` …): not tried.
+- Restorer and Center Spread with Dolby Surround on top of another format: with Dolby TrueHD the
+  AVC-X3800H ignored both. Other combinations (`Multi In + DSurr` …) were not tried.
 - The setup menu values the app can change were set on the AVC-X3800H only. Of the power-on volumes,
   10, 40, 45 and 60, "last used" and (main zone) "mute" were set there; of zone 2's fixed levels only
   40. Other models get the same choices, except for Auto Lip Sync and the main zone's volume limit on
@@ -88,10 +89,11 @@ Also not taken, with no echo and the value unchanged:
   seen in a recording.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.
 - Audio Delay and Bass Sync were set at both ends and one step from the start; Effect Level at
-  its lowest value (1) and one step from 10, Delay Time one step from 0 and from 30. Effect
-  Level 15, Delay Time 300 and the values between were not set.
+  both ends (1 and 15) and one step from 10, Delay Time at its upper end (300) and one step from 0
+  and from 30. The values between were not set.
 - Quick select slot 5: the protocol sheet allows 1–5, the receivers report 4 slots.
-- Read value sets while the main zone is in standby.
+- Settings while the receiver is in standby: five were tried on the AVC-X3800H (audio delay, Cinema
+  EQ, LFE, display brightness, screen saver) and ignored. Others were not tried.
 - Distances in feet on the AVR-X3600H: no recording with feet set; the app shows them and does
   not change them.
 - Setting a crossover to Full Band (`SSCFR<group> FUL`), and setting a frequency for a group that
