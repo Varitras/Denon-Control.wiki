@@ -104,8 +104,11 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   10 seconds while the main zone is on, because the receiver does not report a picture change);
   a value the receiver reports as "no signal" is left out.
 - HDMI output, HDMI audio output and upscaler (a choice); video processing and the input mode of
-  the current source (Auto, HDMI, digital, analogue, ARC, eARC), shown only. So is the video
-  source (the receiver's Video Select: the picture of another source than the sound), or "Off".
+  the current source (Auto, HDMI, digital, analogue, ARC, eARC), shown only.
+- Video select: the picture of another source than the sound, for example of a media player while
+  HEOS plays music, or "Off". On the AVC-X3800H it is a choice of the sources the receiver names,
+  but only while the receiver offers it: it did with HEOS and not with TV, SAT/CBL or Media Player.
+  Otherwise, and on every other model, it is shown only.
 - The input signal and active speakers grids, in the receiver's own arrangement. While the
   receiver is still being read, both stand at their place with a spinner and "Being read from
   the receiver…", so nothing moves when they fill. A model that has no such grids does not
@@ -542,7 +545,8 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
   that would start All Zone Stereo or switch HDMI control on.
 - All Zone Stereo is not started by an undo while the main zone is off, and the settings that need
   HDMI control are not taken back while it is off; the entry says what has to be on. Zone 2's volume
-  limit and power-on volume are not taken back while its volume is fixed.
+  limit and power-on volume are not taken back while its volume is fixed, and Video Select not while
+  the receiver does not offer it.
 - Taking back the removal of a connector also puts back the input mode you had set, which the
   receiver resets to AUTO when the connector returns.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further

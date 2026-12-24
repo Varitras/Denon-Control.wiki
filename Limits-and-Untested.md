@@ -81,12 +81,12 @@ Also not taken, with no echo and the value unchanged:
 - That Auto Lip Sync is kept per source is taken from the owner's manual, not measured.
 - That the mute levels `040` and `060` mean −40 and −20 dB comes from another project's command table;
   how much they lower the sound was not measured.
-- Setting the other values the app shows from the receiver's setup menu: Video Select,
-  ARC, HDMI pass-through and its source, source selection by remote, TV format, trigger, time zone,
+- Setting the other values the app shows from the receiver's setup menu: ARC, HDMI pass-through and its source, source selection by remote, TV format, trigger, time zone,
   network control, LFE and bass settings, speaker outputs, the graphic EQ speakers and curves. They
   were only read. The AVC-X3800H did not take "off" for now playing on screen, so that is not offered.
-- Video Select switched on and an EQ curve that is not flat: never
-  seen in a recording.
+- An EQ curve that is not flat: never seen in a recording.
+- Video Select was set on the AVC-X3800H only, with HEOS as the source and to Media Player and SAT/CBL.
+  Whether the receiver offers it with Bluetooth, tuner, phono or CD is not known.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.
 - Audio Delay and Bass Sync were set at both ends and one step from the start; Effect Level at
   both ends (1 and 15) and one step from 10, Delay Time at its upper end (300) and one step from 0
