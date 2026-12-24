@@ -89,7 +89,9 @@ nothing: a key counts as done once it is written.
 | `SSOSD ?` | on-screen display: `VOL`, `TXT`, `PBS` (now playing: `ALW`, `30S`), `SCR` (screen saver), `219` (21:9), `FMT` (`PAL`); no end line |
 | `SV?` | Video Select: `SVON` or `SVOFF`, on the X3800H then the stored source (`SVSAT/CBL`), also while it is off |
 | `OPVSE ?` | which sources Video Select can show: `OPVSEMPLAY ON`, `OPVSETV OFF`; the X3800H ends with `OPVSELAST AVL` or `NSA` (meaning unknown), the X3600H sends no last line |
-| `OPSTS ?` | 28 digits for the option menu; position 25 is Video Select: `2` with the source NET, `0` with TV, SAT/CBL and Media Player. Not sent after a source change, ask for it. The other positions are not decoded |
+| `OPSTS ?` | 28 digits for the option menu; `2` for an entry that is offered: 15 speaker preset, 16 audio delay, 17 tactile transducer, 18 Dirac, 22 dialogue enhancer, 23 channel levels, 24 tone, 25 Video Select, 27 All Zone Stereo (names taken from the web interface's list). Video Select is offered with the source NET, not with TV, SAT/CBL or Media Player; 23 and 24 were not offered while Dirac was on. An entry that is not offered can still take a command: tone with Dirac on and a Dirac slot in Pure Direct did. Not sent after a source change, ask for it |
+| `OPCLA ?`, `SSEACSTS ?`, `SSLRSSTS ?` | digits for the channels in use: of the channel levels (center, two subwoofers, front, surround), of the graphic EQ one by one (front, center, surround) and in left/right pairs. Worked out from the recordings |
+| `OPTXM ?` | comes with the Bluetooth transmitter, meaning unknown: `NSA` with it off and on in one test, in another `AVL` with it off, `ACT` and `DIS` with it on |
 | `TR?`, `SSTO1 ?` | trigger output 1, and the zones, HDMI outputs and sources that switch it |
 | `SSVDO ?` | analogue video connector per source (`VD1`, `CO1`, `OFF`) |
 | `SSLFL ?`, `SSSWO ?`, `SSLDS ?`, `SSBEL ?`, `SSSCO ?`, `SSPAA ?`, `SSDSS ?` | LFE low-pass, subwoofer output, LFE distribution, bass extraction, speaker outputs, amplifier assignment, ceiling distance of Dolby speakers (cm) |
@@ -131,7 +133,7 @@ were tried, the note says so:
 | Mute | `MUON`/`MUOFF`, `Z2MUON`/`Z2MUOFF` | |
 | Source | `SI<source>`, `Z2<source>` | zone 2: no TV; `Z2SOURCE` follows the main zone |
 | Sound mode | `MS<mode>` | basic modes only (see [Sound mode menu](#sound-mode-menu)); echo after ~1.1 s, none for the mode already active |
-| Tone | `PSTONE CTRL ON/OFF`, `PSBAS <nn>`, `PSTRE <nn>` | −6 to +6 dB (`44`–`56`) |
+| Tone | `PSTONE CTRL ON/OFF`, `PSBAS <nn>`, `PSTRE <nn>` | −6 to +6 dB (`44`–`56`). Bass is ignored while tone control is off. With Dirac on the X3800H took tone control and bass, but whether they are heard then was not checked |
 | Subwoofer | `PSSWL <nn>`, `PSSWL2`–`PSSWL4`, `PSSWR ON/OFF` | half steps (`505`) work |
 | Dirac slot | `PSDIRAC <n>`, `PSDIRAC OFF` | not in the sheet. A taken slot is echoed after ~70 ms, also when changing from one slot straight to another. A refused one is answered with `PSDIRAC OFF` within ~0.2 s, sometimes after an echo of the slot, and Dirac stays off; that was seen only after a change of the speaker layout, until the filters were exported from Dirac Live again. The active slot follows the source or quick select (`SITV` was followed by `PSDIRAC 2`, `SIMPLAY` and `MSQUICK3` by `PSDIRAC OFF`). Refusals first seen with the subwoofer mode set to directional (`SSSPCSWM DRC`) were the same lost filters after a layout change; the filters later survived a switch of the subwoofer mode (2026-12-16) |
 | Dirac slot per source | `PCDIRAC ?` | read only. One line per source and speaker preset: `PCDIRACTVSP1 2`, `PCDIRACCDSP1 OFF`, then `PCDIRAC END`. The list is right about 0.1–0.9 s after a slot is set, but the receiver never sends it by itself. It names a slot for presets without filters too. `PCBSC ?` (Bass Sync) and `PCSCH ?` (upscaler) work the same way, without the preset |
@@ -142,7 +144,7 @@ were tried, the note says so:
 | Quick select recall | `MSQUICK<n>`, `Z2QUICK<n>` | 1–5 in the sheet; the device info gives `MaxQuickSelect` 4 on the X3800H and X3600H |
 | Sleep timer | `SLP<nnn>`/`SLPOFF`, `Z2SLP<nnn>`/`Z2SLPOFF` | 1–120 min |
 | LFE | `PSLFE <nn>` | `00`–`10` = 0 to −10 dB |
-| Channel level step | `CV<ch> UP`, `CV<ch> DOWN` | 0.5 dB; the answer is the whole level list `CV<ch> <nn>` … `CVEND` |
+| Channel level step | `CV<ch> UP`, `CV<ch> DOWN` | 0.5 dB; the answer is the whole level list `CV<ch> <nn>` … `CVEND`. Ignored without an answer while Dirac is on (X3800H, tried once) |
 | Dimmer | `DIM BRI`, `DIM DIM`, `DIM DAR`, `DIM OFF` | |
 | Auto standby | `STBY15M`, `STBY30M`, `STBY60M`, `STBYOFF` | |
 | Zone 2 tone | `Z2PSBAS <nn>`, `Z2PSTRE <nn>` | `40`–`60` = −10 to +10 dB; works with zone 2 off |

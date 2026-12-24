@@ -54,7 +54,8 @@ start it again, then make the change to the receiver list.
 
 ## Values are missing
 
-- Channel levels appear once the receiver reports them, for example after a level step.
+- Channel levels appear once the receiver reports them, for example after a level step. While Dirac
+  is on they cannot be changed.
 - The serial number appears only after the receiver sent it on its own.
 - Now playing appears only while a network source plays.
 - The speaker grids and the Audyssey state are read over Web Control after the connection is

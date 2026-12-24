@@ -574,7 +574,8 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
 - The serial number is known only after the receiver sent it on its own; there is no query for
   it. See [[Identity-and-Discovery]].
 - Channel levels appear once the receiver reports them, for example as the answer to a level step;
-  there is no safe query for them. See [[Telnet-Protocol]].
+  there is no safe query for them. While Dirac is on they are greyed, because the receiver then
+  ignores a level step; hover to read why. See [[Telnet-Protocol]].
 - Zone 2 commands are confirmed after about two seconds, sound modes after about one, a main
   zone source switch after up to 1.2 seconds, a main zone quick select after about two seconds
   and a speaker preset switch after up to two; the app waits for them. A source you choose while
