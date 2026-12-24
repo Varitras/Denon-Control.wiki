@@ -91,12 +91,30 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
     Headphone EQ, Audyssey LFC and Containment amount, Neural:X, Dialog control and the
     Auro-Matic settings;
   - Auto Lip Sync, on or off; shown only on the AVR-X3600H, where setting it was never tried;
-  - shown only, because setting it over the network was never tried: the speakers the graphic EQ
-    works on.
+  - the speakers the graphic EQ works on. On the AVC-X3800H **Adjust EQ…** beside them opens a window
+    with the curves, see [Graphic EQ](#graphic-eq); on other models they are shown only.
 
   A detail the receiver says is not available in the current mode is left out; one it says
   cannot be adjusted now is shown only. This is read again after a change of sound mode, Dirac
   slot, MultEQ, the sound signal or a sound detail.
+
+#### Graphic EQ
+
+- Nine sliders from 63 Hz to 16 kHz, each from −20 to +6 dB in steps of 0.5 dB. Drag a knob, click above or
+  below it, turn the mouse wheel over it or use the up and down keys; a double click sets it to 0.
+- A change is sent when you let go. Quick steps are not lost: the last one follows as soon as the receiver
+  has confirmed the one before.
+- Choose whether a change is for all speakers, for a left/right pair or for a single speaker. Only speakers your
+  receiver has are offered; until the app knows them, every speaker the receiver has a curve for.
+- Every speaker has one curve. A change for all speakers or for a pair therefore replaces the curves these speakers
+  had. If they differ, the window says so and shows the curve of the first one, for a pair the left one.
+- [Undo](#history) brings each speaker's own curve back, one speaker after another; the sliders are locked until
+  that is done.
+- **Set all to 0** sets the curve of the speakers chosen to 0.
+- The receiver's graphic EQ works only while Dirac and MultEQ are off. The window opens then too, but is
+  greyed and says why. While only the EQ itself is off, the curves can already be changed.
+- After a change of the source, the speaker preset or the Dirac slot the curves are read again; until then the
+  sliders are locked.
 
 ### Signal and picture
 
@@ -523,7 +541,7 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
   changed by itself because the undo set a connector of that source back does not count. If the
   receiver already has the input mode from before then, the app does not set it again, but the
   undo entry still lists it, so undoing that undo sets the input mode too.
-- For a source or speaker value and for a value of the receiver's setup menu, the app first reads
+- For a source or speaker value, a graphic EQ curve and a value of the receiver's setup menu, the app first reads
   it from the receiver, then asks if it differs. If the receiver does not answer, the question shows
   the value as unknown. While it reads, the entry says "Reading…". All Zone Stereo is not read
   first, because the receiver reports it by itself.
@@ -534,9 +552,10 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
   preset either. A distance is not taken back either once the receiver uses another distance
   unit; the app finds that out when it reads the values for the undo, and the entry then shows
   the same reason until you undo again or close the History window.
-- The receiver keeps the Dirac slot, the sound mode, Bass Sync and the upscaler separately for
-  each source. They are not taken back while another source is selected; the entry says "Another
-  source is selected now".
+- The receiver keeps the Dirac slot, the sound mode, Bass Sync, the upscaler, Video Select and Auto Lip Sync
+  separately for each source. They are not taken back while another source is selected; the entry says "Another
+  source is selected now". The app treats the curves of the graphic EQ the same way, and as belonging to one
+  speaker preset and Dirac slot, because it is not known how the receiver keeps them.
 - Zone 2's source is not taken back while zone 2 is off or its state is unknown, because the
   receiver would switch zone 2 on; the entry says "Zone 2 is not on".
 - When the last read left a value out, the app does not know what a change replaced, and the
@@ -545,8 +564,9 @@ is emptied and a note says so; a receiver whose identity is not known yet counts
   that would start All Zone Stereo or switch HDMI control on.
 - All Zone Stereo is not started by an undo while the main zone is off, and the settings that need
   HDMI control are not taken back while it is off; the entry says what has to be on. Zone 2's volume
-  limit and power-on volume are not taken back while its volume is fixed, and Video Select not while
-  the receiver does not offer it.
+  limit and power-on volume are not taken back while its volume is fixed, channel levels not while Dirac is on, the
+  graphic EQ not while Dirac or MultEQ is on, and Video Select and sound settings not while the receiver does not
+  offer them.
 - Taking back the removal of a connector also puts back the input mode you had set, which the
   receiver resets to AUTO when the connector returns.
 - **Ctrl+Z** does the same for the newest change that is not undone, and goes one change further

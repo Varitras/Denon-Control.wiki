@@ -58,7 +58,7 @@ Also not taken, with no echo and the value unchanged:
   levels, and whether the receiver reports such levels as lines, was not tried.
 - Any write on a receiver with a calibrated, active Audyssey.
 - Setting Cinema EQ, loudness management and dynamic compression with anything but Dolby TrueHD
-  (taken) and stereo PCM (ignored) on the AVC-X3800H. With DTS it offers only Cinema EQ.
+  and Dolby Digital Plus (taken) and stereo PCM (ignored) on the AVC-X3800H. With DTS it offers only Cinema EQ.
 - Standby with Network Control "Off in standby" (expected: network down).
 - Whether a wake with `PWON` still hangs UPnP (a wake with `ZMON` did not, twice).
 - Setting the sound details without an echo while a DTS:X or Auro-3D stream plays. Both were
@@ -82,9 +82,13 @@ Also not taken, with no echo and the value unchanged:
 - That the mute levels `040` and `060` mean −40 and −20 dB comes from another project's command table;
   how much they lower the sound was not measured.
 - Setting the other values the app shows from the receiver's setup menu: ARC, HDMI pass-through and its source, source selection by remote, TV format, trigger, time zone,
-  network control, LFE and bass settings, speaker outputs, the graphic EQ speakers and curves. They
+  network control, LFE and bass settings, speaker outputs. They
   were only read. The AVC-X3800H did not take "off" for now playing on screen, so that is not offered.
-- An EQ curve that is not flat: never seen in a recording.
+- The graphic EQ curves were set on the AVC-X3800H only, one band at a time by 1 dB, and only with HEOS as the source.
+  With the EQ itself off only a left/right curve was tried. That it needs MultEQ off is taken from what the receiver
+  offers; a set with MultEQ on was not tried.
+  Whether the receiver keeps them per source or speaker preset is not known. For some height and Dolby speakers
+  its own page shows only the five bands up to 1 kHz; the app shows all nine.
 - Video Select was set on the AVC-X3800H only, with HEOS as the source and to Media Player and SAT/CBL.
   Whether the receiver offers it with Bluetooth, tuner, phono or CD is not known.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.

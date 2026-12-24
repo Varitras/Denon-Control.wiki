@@ -95,7 +95,7 @@ nothing: a key counts as done once it is written.
 | `TR?`, `SSTO1 ?` | trigger output 1, and the zones, HDMI outputs and sources that switch it |
 | `SSVDO ?` | analogue video connector per source (`VD1`, `CO1`, `OFF`) |
 | `SSLFL ?`, `SSSWO ?`, `SSLDS ?`, `SSBEL ?`, `SSSCO ?`, `SSPAA ?`, `SSDSS ?` | LFE low-pass, subwoofer output, LFE distribution, bass extraction, speaker outputs, amplifier assignment, ceiling distance of Dolby speakers (cm) |
-| `SSGEQSPS ?`, `SSAEQLRS ?` | speakers the graphic EQ works on, and its curves: nine bands per group, `500` read as 0 dB; ends with `SSAEQLRSEND`. The X3800H answers the first query with the curves too |
+| `SSGEQSPS ?`, `SSAEQALL ?`, `SSAEQLRS ?`, `SSAEQEAC ?` | which speakers a curve of the graphic EQ is for (`ALL`, `LRS` left/right, `EAC` each), and the curves for all, per group (ends with `SSAEQLRSEND`) and per speaker (ends with `SSAEQEACEND`). These are three views of one curve per speaker: `SSAEQALL ?` and the front pair tell the curve of the front left speaker, also when others differ. The X3800H answers the first query with the curves of the way chosen, too. One line of the list of groups and two of the list of speakers arrive without their beginning |
 | `SSLAN ?`, `SSTIZ ?`, `NSNST ?` | menu language, time zone, network control in standby |
 | `OPINFINS ?`, `OPINFASP ?` | input channels (20 digits) and speakers in use (32 digits), see [Channel digits](#channel-digits) |
 | `OPSMLALL ?`, `SSSMG ?` | the sound mode menu and its current category (see below) |
@@ -157,6 +157,7 @@ were tried, the note says so:
 | Zone 2 settings | `Z2CSST`/`MONO`, `Z2HPFON`/`OFF`, `Z2HDA THR`/`PCM`, `Z2STBY2H`/`4H`/`8H`/`OFF` | works with zone 2 off |
 | HDMI and video | `VSSCHAUTO`/`OFF`, `VSMONIAUTO`/`1`/`2`, `VSAUDIO AMP`/`TV` | |
 | Video Select | `SV<source>`, `SVON`, `SVOFF` | X3800H, source NET: a source switches it on, `SVMPLAY` after 0.04 s and `SVON` after 0.11 s; for the source already stored `SVON` comes first. While it is on, only the source comes back. `SVOFF` keeps the stored source. With the source TV nothing is taken and no line comes |
+| Graphic EQ | `SSGEQSPS ALL`/`LRS`/`EAC`, `SSAEQALLALL <curve>`, `SSAEQLRS<group> <curve>`, `SSAEQEAC<channel> <curve>` | X3800H, Dirac off: the same line after about 0.1 s. A curve is nine values for 63 Hz to 16 kHz with colons between them, `500` = 0 dB, `510` = +1 dB; the web page allows −20 to +6 dB. Each way can be set whichever one is chosen, and the choice stays. A set for all or for a pair replaces the curves of all its speakers; only the line that was set is echoed. A left/right curve was taken with the EQ off too. After `SSGEQSPS` the receiver sends the curves of that way as well |
 | Volume settings | `SSVCTZMADIS ABS`/`REL`, `SSVCTZMAPON LAS`/`MUT`/`<nn>`, `SSVCTZMAMLV MUT`/`040`/`060`, `SSVCTZ2SLIM 070`/`080`, `SSVCTZ2SPON LAS`/`<nn>`, `SSVCTZ2SMLV MUT`/`040`/`060` | the same line after 0.02–0.1 s. Power-on volumes have two digits, below 10 with a leading zero; `01`, `05`, `10`, `40`, `45`, `47` and `60` were set. `040` is −40 dB, `060` is −20 dB |
 | Volume limit, main zone | `SSVCTZMALIM 60`/`70`/`80`/`OFF` | two digits, unlike zone 2; `080` got no answer and changed nothing. `MVMAX` with the new limit comes first, the same line 0.03–0.07 s later. Set on the X3800H; the X3600H reports three digits and was not tried |
 | Level, zone 2 | `SSVCTZ2SLEV VAR`/`<nn>` | the same line after 0.11–0.12 s; `40` and `VAR` were set |
@@ -254,7 +255,8 @@ line in the sheet's format, for example `PSDEH OFF`, `PSDELAY 000`, `PSIMAXHPF 0
   | Position | Parameter |
   |---|---|
   | 1 | Cinema EQ |
-  | 2 and 4 | Loudness Management and Dynamic Compression (always together, so which is which is not known) |
+  | 2 | Loudness Management |
+  | 4 | Dynamic Compression, `1` (greyed) while Loudness Management is off. Which of 2 and 4 is which is inferred: Loudness Management could be switched on again while 4 was `1` |
   | 5 | LFE |
   | 7 | Center Spread (seen on the X3600H only) |
   | 14 | Delay Time |
