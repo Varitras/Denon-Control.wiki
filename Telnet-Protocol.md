@@ -97,7 +97,7 @@ nothing: a key counts as done once it is written.
 | `SSLFL ?`, `SSSWO ?`, `SSLDS ?`, `SSBEL ?`, `SSSCO ?`, `SSPAA ?`, `SSDSS ?` | LFE low-pass, subwoofer output, LFE distribution, bass extraction, speaker outputs, amplifier assignment, ceiling distance of Dolby speakers (cm) |
 | `SSGEQSPS ?`, `SSAEQLRS ?` | speakers the graphic EQ works on, and its curves: nine bands per group, `500` read as 0 dB; ends with `SSAEQLRSEND`. The X3800H answers the first query with the curves too |
 | `SSLAN ?`, `SSTIZ ?`, `NSNST ?` | menu language, time zone, network control in standby |
-| `OPINFINS ?`, `OPINFASP ?` | input and active-speaker digit maps (order undocumented) |
+| `OPINFINS ?`, `OPINFASP ?` | input channels (20 digits) and speakers in use (32 digits), see [Channel digits](#channel-digits) |
 | `OPSMLALL ?`, `SSSMG ?` | the sound mode menu and its current category (see below) |
 | `VSMONI ?`, `VSAUDIO ?`, `VSVPM ?`, `VSSCH ?`, `SD?`, `BTTX ?`, `SPPR ?`, `PSSP: ?`, `PSFRONT?` | HDMI output, HDMI audio output, video processing, upscaler, input mode, Bluetooth transmitter and output (two lines), speaker preset, speaker selection, front speakers (`PSFRONT?` also sends `SSFRSDST`) |
 | `Z2PSBAS ?`, `Z2PSTRE ?`, `Z2CV?`, `Z2CS?`, `Z2HPF?`, `Z2HDA?`, `Z2STBY?` | zone 2 bass, treble, front left and right level (`Z2CV?` answers both lines), stereo/mono, high-pass filter, HDMI audio, auto standby; all answered with zone 2 off |
@@ -331,6 +331,22 @@ TV).
   showed. Enter and Left/Right inside the menu were not watched.
 - Denon Control sends `MNMEN` even when it believes the menu already is in the asked state, then
   reads `MNMEN?`; it waits 3 s for the echo.
+
+## Channel digits
+
+`OPINFINS` and `OPINFASP` hold one digit per channel: `2` active, `1` present but idle, `0` not shown.
+The receiver sends them with every change of the signal. Their order is that of the entries in the
+[[Web Control|HTTP-and-Web-Control]] page `info` type 2:
+
+- `OPINFINS`: FL, FR, C, LFE, SL, SR, SBL, SBR, SB, FHL, FHR, FWL, FWR, EXT, CH, SHL, SHR, TS, then two unused digits.
+- `OPINFASP`: FL, FR, C, SW, SL, SR, SBL, SBR, SB, FHL, FHR, FWL, FWR, SHL, SHR, RHL, RHR, FDL, FDR, SDL,
+  SDR, BDL, BDR, TFL, TFR, TML, TMR, TRL, TRR, TS, CH, then one unused digit.
+
+Page and digits were equal in all five recordings of the AVC-X3800H that hold both. The first nine input
+channels also fit the reported channel layout, an Auro-3D signal lit exactly its height and top channels, and
+the digits of an AVR-X3600H fit its speakers. Height speakers and wide channels were never seen in use, so their
+places rest on the order of the page alone. After a speaker preset switch the new speakers came about seven
+seconds later, or only when asked for.
 
 ## Channel levels
 

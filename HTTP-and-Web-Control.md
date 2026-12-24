@@ -84,9 +84,10 @@ such as front height / top front / front Dolby, shares one cell): 0 FL, 1 FR, 2 
 3 LFE (input) / SW (active), 5 SL, 6 SR, 7 SBL, 8 SBR, 9 SB, 10/11 FWL/FWR, 12/13 FHL/FHR, 35 EXT (input only). Checked against the receiver's own
 info screen.
 
-Denon Control reads this page after connecting, and again whenever the receiver reports changed
-input channels or active speakers over Telnet (`OPINFINS`, `OPINFASP`). Entries outside the grid
-or with unknown values are skipped, never guessed.
+Telnet tells the same with the digits of `OPINFINS` and `OPINFASP` (see [[Telnet-Protocol]]), and Denon
+Control takes them from there on the AVC-X3800H and the AVR-X3600H. It reads this page on other
+models, when the digits are missing or unknown, after a speaker preset switch and for the command
+line. Entries outside the grid or with unknown values are skipped, never guessed.
 
 ### Sound mode
 
