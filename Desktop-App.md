@@ -85,7 +85,7 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
     only), Graphic EQ (only while the receiver offers it: measured with Dirac off; left out
     otherwise), the IMAX settings, Dynamic compression, Loudness management and Cinema EQ. Which
     of the last three the receiver offers depends on the sound signal: with Dolby TrueHD all
-    three, with multichannel PCM only Cinema EQ (AVC-X3800H);
+    three, with multichannel PCM or DTS only Cinema EQ (AVC-X3800H);
   - steps: Audio delay (1 ms), Bass Sync, Effect level and Delay time (1 ms);
   - shown only, because the receiver takes no set for them (see [[Limits-and-Untested]]):
     Headphone EQ, Audyssey LFC and Containment amount, Neural:X, Dialog control and the

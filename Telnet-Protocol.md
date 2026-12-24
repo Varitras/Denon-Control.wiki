@@ -82,6 +82,9 @@ nothing: a key counts as done once it is written.
 | `MNZST?` | All Zone Stereo, `MNZST ON` or `MNZST OFF`, then sound lines. Written without a space; `MNZST ?` gets no answer. Started at the receiver, it sends `MSALL ZONE STEREO`, `MNZST ON` and `OPZSTZ2S ON` and switches zone 2 on with the main zone's source; stopping switches zone 2 off and gives it its old source back |
 | `SSVCTZMA ?`, `SSVCTZ2S ?` | volume settings of the main zone and zone 2: scale (`DIS`, main zone), level (`LEV`, zone 2: `VAR` or a fixed volume), limit (`LIM`), mute level (`MLV`), power-on volume (`PON`). `SSVCTZ ?` alone gets no answer |
 | `SYSDA ?` | input audio format in words |
+| `SSINFAISSIG ?` | the same format as a number (see [Audio format codes](#audio-format-codes)) |
+| `SSSDPSTS ?` | which surround parameters apply right now (see [Sound details](#sound-details)) |
+| `NSAPY ?`, `NSSPO ?` | AirPlay and Spotify Connect, `ON` or `OFF` (X3800H) |
 | `SSHOS ?` | HDMI control: `CON` control, `CONARC` ARC, `TAS` TV audio switching, `CONPOF` power-off control (`ALL`, `VDO`, `OFF`), `PAS` pass-through, `CONSTS` pass-through source (`LAS` or a connector), `CONPSV` power saving, `RSS` source selection by remote; ends with `SSHOS END` |
 | `SSOSD ?` | on-screen display: `VOL`, `TXT`, `PBS` (now playing: `ALW`, `30S`), `SCR` (screen saver), `219` (21:9), `FMT` (`PAL`); no end line |
 | `SV?` | Video Select: `SVOFF`, on the X3800H also the stored source (`SVSAT/CBL`) while it is off |
@@ -238,12 +241,54 @@ line in the sheet's format, for example `PSDEH OFF`, `PSDELAY 000`, `PSIMAXHPF 0
 - Dynamic Compression, Loudness Management and Cinema EQ depend on the sound signal. With Dolby
   TrueHD AppCommand0300 gave all three `control=2`, and every value was echoed after about 30 ms
   and read back. With multichannel PCM only Cinema EQ had `control=2`, the other two 0. With stereo
-  PCM sets of all three were ignored (of `PSDRC` only `AUTO` was tried). All on the AVC-X3800H; DTS was not tried.
+  PCM sets of all three were ignored (of `PSDRC` only `AUTO` was tried). With DTS and DTS-HD the
+  receiver offers only Cinema EQ, with Dolby Digital all three (read, not set). All on the AVC-X3800H.
+- `SSSDPSTS` carries the same availability over Telnet: 32 digits, `2` for a parameter that can be
+  set now. Found by comparing recordings, so positions not listed are unknown:
+
+  | Position | Parameter |
+  |---|---|
+  | 1 | Cinema EQ |
+  | 2 and 4 | Loudness Management and Dynamic Compression (always together, so which is which is not known) |
+  | 5 | LFE |
+  | 7 | Center Spread (seen on the X3600H only) |
+  | 14 | Delay Time |
+  | 15 and 16 | Effect Level and Room Size |
+  | 19 | Subwoofer (stereo modes) |
+  | 20 | Dialog Control |
+  | 21 | Neural:X |
+  | 24 | IMAX |
+  | 29 | probably Speaker Virtualizer (Dolby modes) |
+
 - Restorer and Loudness Management sets are followed by the `MVMAX 98` pair too.
 - A sound mode set is followed by the `MVMAX 98` pair too. `VSMONI2` switched the sound mode to
   Stereo. `MSMULTI CH IN` got no answer after Auro-2D Surround with a multichannel PCM signal (the
   receiver stayed in Auro-2D Surround).
 - `PSSURLEV` answers (`HEV`) but is not in the sheet.
+
+## Audio format codes
+
+`SSINFAISSIG` gives the number of the format that `SYSDA` names. Seen so far:
+
+| Code | `SYSDA` |
+|---|---|
+| `01` | Analog |
+| `02` | PCM |
+| `03` | Dolby Audio - DD |
+| `04` | Dolby Audio - DD+ |
+| `05` | Dolby Audio - TrueHD |
+| `06` | DTS |
+| `09` | DTS-HD MSTR (X3600H) |
+| `12` | Unknown, for a moment after a change |
+| `13` | PCM ZERO (silence) |
+| `16` | WAV |
+| `17` | AAC |
+| `18` | FLAC |
+| `23` | Dolby Atmos - TrueHD |
+| `24` | Dolby Atmos - DD+ |
+| `25` | Dolby Atmos |
+| `31` | DTS:X |
+| `38` | DTS-HD (X3800H) |
 
 ## Input mode
 

@@ -36,7 +36,7 @@
   1 probably means shown but not adjustable (see [[Telnet-Protocol]], sound details).
 - Denon Control reads only the queries that say whether a sound detail applies right now (Audio
   Delay, Audyssey, Bass Sync, Dialogue Enhancer, EQ, Restorer, surround parameters), plus
-  AirPlay, Spotify Connect and the menu and setup locks, which exist only here. The others repeat
+  AirPlay, Spotify Connect and the menu and setup locks. The others repeat
   values it already gets over Telnet, Web Control or the Dirac interface.
 - Zone names and quick select names come from `GetZoneName` and `GetQuickSelectName`, read once
   after connecting; Telnet has no query for them.

@@ -58,7 +58,7 @@ Also not taken, with no echo and the value unchanged:
   levels, and whether the receiver reports such levels as lines, was not tried.
 - Any write on a receiver with a calibrated, active Audyssey.
 - Setting Cinema EQ, loudness management and dynamic compression with anything but Dolby TrueHD
-  (taken) and stereo PCM (ignored), for example DTS, on the AVC-X3800H.
+  (taken) and stereo PCM (ignored) on the AVC-X3800H. With DTS it offers only Cinema EQ.
 - Standby with Network Control "Off in standby" (expected: network down).
 - Whether a wake with `PWON` still hangs UPnP (a wake with `ZMON` did not, twice).
 - Setting the sound details without an echo while a DTS:X or Auro-3D stream plays. Both were
