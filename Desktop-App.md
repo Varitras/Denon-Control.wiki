@@ -145,7 +145,7 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
   standby: a choice. All of these work while zone 2 is off and appear once the receiver has
   reported them.
 - From the receiver's setup menu: whether the zone's volume is variable or fixed (at 10 to 60 in
-  steps of 5), volume limit (70 or 80), power-on volume (last used, or 10 to 60 in steps of 5) and
+  steps of 5), volume limit (70 or 80), power-on volume (last used, or 1 to 60) and
   mute level (full mute, −40 dB or −20 dB). While the volume is fixed, the limit and the power-on
   volume are greyed and cannot be changed; hover to read why. The receiver's own menu offers them
   only with a variable volume, too.
@@ -166,7 +166,7 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
 - Also shown only: trigger output 1, what switches it ("13 of 15 on"; hover for the list), the
   time zone and network control in standby.
 - **Volume**, a card of its own with values from the receiver's setup menu: the main zone's volume
-  display (absolute or relative), power-on volume (last used, mute, or 10 to 60 in steps of 5), mute
+  display (absolute or relative), power-on volume (last used, mute, or 1 to 60), mute
   level (full mute, −40 dB or −20 dB) and volume limit (60, 70, 80 or off; shown only on the
   AVR-X3600H). The limit in the device info window is the one in effect now and can be lower.
 - **On-screen display**, a card of its own: where the volume appears (bottom, top or off),

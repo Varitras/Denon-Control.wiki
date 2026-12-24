@@ -68,8 +68,8 @@ Also not taken, with no echo and the value unchanged:
 - Restorer and Center Spread with Dolby Surround on top of another format: with Dolby TrueHD the
   AVC-X3800H ignored both. Other combinations (`Multi In + DSurr` …) were not tried.
 - The setup menu values the app can change were set on the AVC-X3800H only. Of the power-on volumes,
-  10, 40, 45 and 60, "last used" and (main zone) "mute" were set there; of zone 2's fixed levels only
-  40. Other models get the same choices, except for Auto Lip Sync and the main zone's volume limit on
+  1, 5, 10, 40, 45, 47 and 60 (zone 2: 40 and 60), "last used" and (main zone) "mute" were set there;
+  of zone 2's fixed levels only 40. Other models get the same choices, except for Auto Lip Sync and the main zone's volume limit on
   the AVR-X3600H, which are shown only.
 - What zone 2's volume is, and whether it can still be changed, while its level is fixed. The app
   leaves the volume control as it is.
