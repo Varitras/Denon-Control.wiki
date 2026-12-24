@@ -83,7 +83,7 @@ nothing: a key counts as done once it is written.
 | `SSVCTZMA ?`, `SSVCTZ2S ?` | volume settings of the main zone and zone 2: scale (`DIS`, main zone), level (`LEV`, zone 2: `VAR` or a fixed volume), limit (`LIM`), mute level (`MLV`), power-on volume (`PON`). `SSVCTZ ?` alone gets no answer |
 | `SYSDA ?` | input audio format in words |
 | `SSINFAISSIG ?` | the same format as a number (see [Audio format codes](#audio-format-codes)) |
-| `SSSDPSTS ?` | which surround parameters apply right now (see [Sound details](#sound-details)) |
+| `SSSDPSTS ?`, `SSAUDSTS ?` | which surround parameters and audio menu entries apply right now (see [Sound details](#sound-details)) |
 | `NSAPY ?`, `NSSPO ?` | AirPlay and Spotify Connect, `ON` or `OFF` (X3800H) |
 | `SSHOS ?` | HDMI control: `CON` control, `CONARC` ARC, `TAS` TV audio switching, `CONPOF` power-off control (`ALL`, `VDO`, `OFF`), `PAS` pass-through, `CONSTS` pass-through source (`LAS` or a connector), `CONPSV` power saving, `RSS` source selection by remote; ends with `SSHOS END` |
 | `SSOSD ?` | on-screen display: `VOL`, `TXT`, `PBS` (now playing: `ALW`, `30S`), `SCR` (screen saver), `219` (21:9), `FMT` (`PAL`); no end line |
@@ -260,6 +260,12 @@ line in the sheet's format, for example `PSDEH OFF`, `PSDELAY 000`, `PSIMAXHPF 0
   | 24 | IMAX |
   | 29 | probably Speaker Virtualizer (Dolby modes) |
 
+- `SSAUDSTS` does the same for the audio menu, with 16 digits: `2` can be set, `1` greyed out, `0` not
+  there. Position 3 is Bass Sync, 5 Restorer, 9 Audyssey and 10 Graphic EQ. Dialogue Enhancer has no
+  position of its own but goes with Graphic EQ: both only without room correction.
+- Asked right after the echo of a sound mode or Dirac set, the positions named here were already
+  right; position 2 of `SSAUDSTS` can change from `1` to `2` a second or two later (meaning unknown).
+  The receiver also sends both lines on its own, but not after every change.
 - Restorer and Loudness Management sets are followed by the `MVMAX 98` pair too.
 - A sound mode set is followed by the `MVMAX 98` pair too. `VSMONI2` switched the sound mode to
   Stereo. `MSMULTI CH IN` got no answer after Auro-2D Surround with a multichannel PCM signal (the

@@ -34,9 +34,11 @@
   Connect, Bluetooth transmitter, zone 2 tone and levels, Bass Sync, EQ, menu lock and setup
   lock. Each value carries `control`: 0 = not available right now (empty value), 2 = available;
   1 probably means shown but not adjustable (see [[Telnet-Protocol]], sound details).
-- Denon Control reads only the queries that say whether a sound detail applies right now (Audio
-  Delay, Audyssey, Bass Sync, Dialogue Enhancer, EQ, Restorer, surround parameters), plus
-  AirPlay, Spotify Connect and the menu and setup locks. The others repeat
+- Denon Control asks Telnet first whether a sound detail applies right now (see [[Telnet-Protocol]],
+  sound details). It reads the queries for that here (Audio Delay, Audyssey, Bass Sync, Dialogue
+  Enhancer, EQ, Restorer, surround parameters) when Telnet does not answer within a second or says
+  something unknown, on models other than the AVC-X3800H and AVR-X3600H, and for the command line.
+  AirPlay, Spotify Connect and the menu and setup locks always come from here. The others repeat
   values it already gets over Telnet, Web Control or the Dirac interface.
 - Zone names and quick select names come from `GetZoneName` and `GetQuickSelectName`, read once
   after connecting; Telnet has no query for them.

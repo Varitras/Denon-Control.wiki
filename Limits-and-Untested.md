@@ -35,9 +35,9 @@ Also not taken, with no echo and the value unchanged:
 - `CV?` returns nothing; channel levels are known only after the receiver reports them.
 - The serial number is only known after an unsolicited `VIALL` block.
 - AppCommand0300 answers only the parameters it is asked for by name; the names come from the
-  manufacturer app's own requests (see [[HTTP-and-Web-Control]]). Denon Control uses it only to
-  learn whether a sound detail applies right now, and for AirPlay, Spotify Connect and the menu
-  and setup locks, which exist only there.
+  manufacturer app's own requests (see [[HTTP-and-Web-Control]]). Denon Control uses it
+  for AirPlay, Spotify Connect and the menu and setup locks, and to learn whether a sound detail
+  applies right now where Telnet does not tell.
 - The meaning of most Web Control codes must be taken from the web app's JavaScript.
 - Some commands answer only after more than a second: zone 2 power on, zone 2 source and zone 2
   quick select (up to 2.15 s), the start of All Zone Stereo (2.19 s), main zone quick select
