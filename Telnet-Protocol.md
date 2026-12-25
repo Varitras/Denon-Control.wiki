@@ -96,6 +96,7 @@ nothing: a key counts as done once it is written.
 | `SSVDO ?` | analogue video connector per source (`VD1`, `CO1`, `OFF`) |
 | `SSLFL ?`, `SSSWO ?`, `SSLDS ?`, `SSBEL ?`, `SSSCO ?`, `SSPAA ?`, `SSDSS ?` | LFE low-pass, subwoofer output, LFE distribution, bass extraction, speaker outputs, amplifier assignment, ceiling distance of Dolby speakers (cm) |
 | `SSGEQSPS ?`, `SSAEQALL ?`, `SSAEQLRS ?`, `SSAEQEAC ?` | which speakers a curve of the graphic EQ is for (`ALL`, `LRS` left/right, `EAC` each), and the curves for all, per group (ends with `SSAEQLRSEND`) and per speaker (ends with `SSAEQEACEND`). These are three views of one curve per speaker: `SSAEQALL ?` and the front pair tell the curve of the front left speaker, also when others differ. The X3800H answers the first query with the curves of the way chosen, too. One line of the list of groups and two of the list of speakers arrive without their beginning |
+| `SYHDDMAX ?`, `SYHDDHDR ?`, `SYHDDCBT ?`, `SYIPTRES ?`, `SYIPTMAX ?`, `SYDT1 ?` and others | HDMI service menu: limits of what each input offers its player, cable and signal tests, test patterns. Answers only to the whole name, not to `SYHDD ?`. Setting them was never tried |
 | `SSLAN ?`, `SSTIZ ?`, `NSNST ?` | menu language, time zone, network control in standby |
 | `OPINFINS ?`, `OPINFASP ?` | input channels (20 digits) and speakers in use (32 digits), see [Channel digits](#channel-digits) |
 | `OPSMLALL ?`, `SSSMG ?` | the sound mode menu and its current category (see below) |
