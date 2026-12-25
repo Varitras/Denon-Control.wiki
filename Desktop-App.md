@@ -19,7 +19,8 @@ connection returns.
 
 > This page describes the current source code. The download v0.9.24 does not yet have the settings from
 > the receiver's own setup menu: the HDMI control, Volume and On-screen display cards, and the values
-> from that menu on Zone 2, Device, Sound, Speaker setup and Inputs. It has no **About** tab either.
+> from that menu on Zone 2, Device, Sound, Speaker setup and Inputs. It has no **About** tab and no HDMI
+> diagnostics window either.
 
 ## Tabs
 
@@ -150,6 +151,8 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
     dimmed, under "Last read at hh:mm, could not be read since". If the receiver answers none
     of these reads after connecting, only the HDCP and format rows are shown.
 
+  - **HDMI diagnostics…** (AVC-X3800H only) opens the window described
+    [[below|Desktop-App#hdmi-diagnostics]].
 - **HDMI control**, a card of its own:
   - HDMI control, on or off. Switching it on asks first, because the TV can then switch on or off or
     change its source.
@@ -157,6 +160,45 @@ zone 2's volume, mute, source, quick select and sleep timer while zone 2 is off.
     or off) and power saving.
   - Shown only: ARC, pass-through and its source, and source selection by remote in standby.
   - Values the receiver keeps but does not use while HDMI control is off are greyed; hover to read why.
+
+#### HDMI diagnostics
+
+Only on the AVC-X3800H. The window helps to find out why a picture is missing or worse than expected:
+
+- **The way of the signal:** what the player sends, what the receiver outputs and what the TV supports.
+- **Hints**, only when there is something to say: no picture arrives, the TV lacks an HDR format, an
+  input is restricted, or its 4K/8K format is a custom setting.
+- **Inputs:** per input the 4K/8K format, HDCP, highest resolution, restrictions and the last input
+  test. "No passed test" means failed or never tested; the receiver does not tell the two apart.
+- **Copy report:** everything in the window as text, for a forum or the support. It holds model and
+  firmware, but not the receiver's name, serial number or network address.
+
+| Test | What it checks | Time |
+|---|---|---|
+| Picture test, Sound test | The HDMI source playing now | about 3 seconds |
+| Test input | The input playing now: signal in and out | about 15 seconds |
+| Test cable… | An HDMI cable plugged from HDMI 6 to MONITOR 1; no picture needed | about 20 seconds |
+
+One test runs at a time, and the window stays open until it is done. Picture and sound can drop out
+for a moment.
+
+**Test cable…** first shows what to plug where. Leave the receiver switched on. The TV has no picture
+until its own cable is back. The result names the highest level the cable passed, for example "4K
+(18 Gbit/s)", and lists all eight levels below.
+
+For the cable test the receiver lifts the highest resolution of the source playing and does not set
+it back. The app therefore saves the HDMI settings on the computer first, puts them back after the
+test and reads them again.
+
+- If that was not possible (app closed, connection lost, receiver switched off), a note above the
+  tabs says so and leads to **Put back**. Nothing is sent until you press it, and no new cable test
+  starts before that is settled.
+- **Put back** returns the source tested to the saved values, and any other input the test changed.
+  Other inputs stay as they are.
+- If putting back fails, **Keep as they are** drops the saved values after a question that shows what
+  is different now. It sends nothing to the receiver.
+- The cable test is not offered when the app could not restore the source's 4K/8K format afterwards.
+  That is so for TV Audio, CD and formats the app does not know. Play another HDMI source then.
 
 ### Zone 2
 

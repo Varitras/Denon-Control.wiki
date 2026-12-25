@@ -119,6 +119,28 @@ per HDMI output, what the TV takes. On the X3600H it took 5 seconds. Telnet tell
 takes the list of resolutions from this page when Telnet gives none, once per connected TV. The
 X3600H writes `1080p:24/60Hz`, the X3800H `1080p24/60`.
 
+### HDMI tests
+
+The X3800H has a service menu for HDMI under `advanced`. Measured there on 2026-12-25; not tried on
+any other model. A test is started with
+`GET /ajax/advanced/set_config?type=N&data=` + URI-encoded XML and followed with `get_config?type=N`.
+
+| Type | Test | Start | Status | End |
+|---|---|---|---|---|
+| 5, 6 | Picture, sound (3 s) | `<value>0</value>` | 2 running, 3 passed, 4 and up a fault code | `<value>1</value>` |
+| 10 | Which inputs have a device (under 1 s) | `<DeviceDetect><Value>0</Value></DeviceDetect>` | 2 running, 3 done | `<DeviceDetect><Value>1</Value></DeviceDetect>` |
+| 11 | One input (11 s) | `<SourceTest index="n">0</SourceTest>`; read with `&opt1=n` | 2 running, 3 passed | `<SourceTest index="n">4</SourceTest>`, then `<SourceTestCancel>1</SourceTestCancel>` |
+| 7 | Cable from HDMI 6 to MONITOR 1 (14 s) | `<value>0</value>` | 2 running, 3 done, then one digit per level from 8K 40 Gbit/s to 480p: 1 passed, 2 failed | `<value>1</value>` |
+
+- The cable test sets the highest resolution of the source playing to "no limit" and leaves it so.
+  Writing the old value back with type 8 makes the 4K/8K format of that source custom
+  (`SS48K<source> CTM`). Sending the old format afterwards (`SS48K<source> ENH`) put everything back.
+- The other tests left all limits as they were.
+- Telnet reports the progress too, see [[Telnet-Protocol]].
+- A test picture (type 14) was confirmed by the receiver, but nothing appeared on the TV in two tries.
+- Leave the other types of this area alone unless you know what they do: they import or reset
+  settings, or handle log files.
+
 ### All setup values
 
 Web Control prints every setup value on eight pages, read with `get_config`: `audio` type 15, `video`

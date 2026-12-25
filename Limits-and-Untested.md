@@ -89,6 +89,13 @@ Also not taken, with no echo and the value unchanged:
   offers; a set with MultEQ on was not tried.
   Whether the receiver keeps them per source or speaker preset is not known. For some height and Dolby speakers
   its own page shows only the five bands up to 1 kHz; the app shows all nine.
+- The HDMI tests ran on the AVC-X3800H only, each with a good result (the cable passed up to 4K). A
+  failed picture, sound or input test, and an input test of a source other than the one playing, were
+  never seen; the meaning of the fault codes comes from the receiver's own web page.
+- The cable test was measured with a script and not yet run from the app on a receiver; there the app's
+  test and the putting back were only tried against a simulated receiver.
+- Putting the HDMI settings back after a cable test was measured with the 4K/8K format "Enhanced"
+  only, not with "Standard" or a custom setting, and not while the receiver is in standby.
 - Video Select was set on the AVC-X3800H only, with HEOS as the source and to Media Player and SAT/CBL.
   Whether the receiver offers it with Bluetooth, tuner, phono or CD is not known.
 - The input mode (`SD`) and the Bluetooth output mode (`BTTX SP`/`BT`) as sets.
