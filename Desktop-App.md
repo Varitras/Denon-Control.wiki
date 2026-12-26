@@ -19,8 +19,8 @@ connection returns.
 
 > This page describes the current source code. The download v0.9.24 does not yet have the settings from
 > the receiver's own setup menu: the HDMI control, Volume and On-screen display cards, and the values
-> from that menu on Zone 2, Device, Sound, Speaker setup and Inputs. It has no **About** tab and no HDMI
-> diagnostics window either.
+> from that menu on Zone 2, Device, Sound, Speaker setup and Inputs. It has no **About** tab, no HDMI
+> diagnostics window and no **With header** layout either.
 
 ## Tabs
 
@@ -405,6 +405,26 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   Nothing stored changes: Customise mode and narrower windows show two columns. A tab with too
   little for three columns keeps two and stands at the left. While three columns are shown, the
   right-click menu offers only moves that change the order you see.
+
+### With header
+
+**Settings** → **Appearance** → **Layout** offers two layouts: **Classic**, the usual one, and **With
+header**. You can switch at any time; your order and hidden parts stay as they are.
+
+- With the header, a strip above the tabs shows what plays on every tab: cover, title, artist,
+  playback buttons and progress, **Library…**, and the main zone's volume, mute and power.
+- A source that plays no HEOS music (such as Blu-ray) shows its name, the sound mode, the Dirac slot
+  and the incoming signal instead.
+- What the strip shows is left out of the tabs below. A tab that would be empty is not shown.
+- Sections have no frames, and a window from about 1080 points wide shows them in three columns
+  while **Two columns when there is room** is on.
+- The accent colour comes from the cover. **Settings** → **Colours** → **Accent colour from the cover**
+  switches that off; it is off at first if you have chosen an accent colour of your own. Without a
+  cover, or with one in black and white, your accent colour is used.
+- The parts of the strip cannot be hidden or moved. Hiding or moving other parts works as in the
+  classic layout and applies to both.
+- In a small window the cover shrinks and the volume moves below it. In a very low one only the
+  title, play or pause, volume, mute and power remain.
 
 ### Adding parts to a tab
 
