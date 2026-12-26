@@ -73,6 +73,8 @@ start it again, then make the change to the receiver list.
 - It does not apply right now: for example bass and treble while tone control is off, zone 2's
   volume, mute, source, quick select and sleep timer while zone 2 is off, or sound details the
   current mode does not offer.
+- It is in the strip above the tabs: what is playing and the main zone's volume, mute and power
+  are not repeated below it. See [[With header|Desktop-App#with-header]].
 - It was hidden: press **Customise** in the header to see hidden parts faint and tick them
   again, or choose **Default** → **Reset** to show everything. See
   [[Hiding parts|Desktop-App#hiding-parts]].

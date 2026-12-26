@@ -20,9 +20,13 @@ connection returns.
 > This page describes the current source code. The download v0.9.24 does not yet have the settings from
 > the receiver's own setup menu: the HDMI control, Volume and On-screen display cards, and the values
 > from that menu on Zone 2, Device, Sound, Speaker setup and Inputs. It has no **About** tab, no HDMI
-> diagnostics window and no **With header** layout either.
+> diagnostics window either, and it always shows the classic layout.
 
 ## Tabs
+
+The app opens with a strip above the tabs. It shows what is playing and the main zone's volume, mute and
+power on every tab, so these parts are not in the tabs below. The lists here name them where the
+classic layout has them; see [[With header|Desktop-App#with-header]].
 
 Home · Listen · Sound · Signal and picture · Zone 2 (receivers with a second zone) · Device.
 Home holds the main zone and the active speakers until you change it (see
@@ -314,7 +318,7 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   change, also when a title is added elsewhere; reading further pages leaves it open. If further titles cannot be read, the ones shown stay usable and **Read again**
   below them fetches the rest. A queue that could not be read at all, or whose titles were all
   unreadable, says so instead of looking empty.
-- **Library…** in the Now playing card works also while another source plays. Its tabs are
+- **Library…** (in the strip, or in the Now playing card of the classic layout) works also while another source plays. Its tabs are
   Favourites, History (Stations, Tracks), Playlists and Sources; a list is read when it is shown
   and on **Refresh**. Clicking an entry plays it; while the main zone plays another source, the
   app first asks "Switch to NET and play?". If a favourite's place in the list no longer holds
@@ -399,7 +403,7 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
   the right. A tab where you put
   sections in the right column keeps your arrangement. **Settings** → **Appearance** → **Two columns when there is room**
   switches this off.
-- With **Settings** → **Appearance** → **Third column in wide windows** (off at first) a window
+- In the classic layout, with **Settings** → **Appearance** → **Third column in wide windows** (off at first), a window
   wide enough for three sections side by side (about 1420 points) shows the tab in three columns,
   in the same reading order; a large section can show its later parts as sections of their own.
   Nothing stored changes: Customise mode and narrower windows show two columns. A tab with too
@@ -408,8 +412,9 @@ The main zone card is on Listen, the zone 2 card on the Zone 2 tab.
 
 ### With header
 
-**Settings** → **Appearance** → **Layout** offers two layouts: **Classic**, the usual one, and **With
-header**. You can switch at any time; your order and hidden parts stay as they are.
+**Settings** → **Appearance** → **Layout** offers two layouts: **With header**, which the app opens
+with, and **Classic** without the strip. You can switch at any time; your order and hidden parts stay
+as they are.
 
 - With the header, a strip above the tabs shows what plays on every tab: cover, title, artist,
   playback buttons and progress, **Library…**, and the main zone's volume, mute and power.
@@ -467,12 +472,13 @@ licence and the address of the project page, to select and copy. **Close** close
 **Appearance** (for the whole app)
 - **Theme**: **As Windows**, on Linux **As the system** (follows the light or dark mode of Windows
   or the Linux desktop), **Light** or **Dark**.
+- **Layout**: **With header** (at first) or **Classic**, see [[With header|Desktop-App#with-header]].
 - **Zoom** from 80 % to 150 % in steps of 10 %; Ctrl + Plus and Ctrl + Minus work too and are
   remembered.
 - **Labels**: **Symbols and text** (at first) or **Text only**, which shows no symbols.
 - **Two columns when there is room** (on at first) spreads one-column tabs over two columns.
 - **Third column in wide windows** (off at first; needs the choice above) shows tabs in three
-  columns where they fit.
+  columns where they fit. Only for the classic layout; with the header the choice above covers it.
 
 **Colours**
 - Click a colour in the list; the colour wheel (hue around the circle, paler towards the centre),
